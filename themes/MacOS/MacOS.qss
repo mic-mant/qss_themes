@@ -1,12 +1,7 @@
-/*
-Enhanced MacOS Style Sheet for QT Applications
-Author: 7MAM
-Last updated: 2025
-Available at: https://github.com/hammam999/Enhanced-Qt-StyleSheets-Collection/blob/master/MacOS-Enhanced.qss
-Features: Custom SVG icons, enhanced components, better accessibility
-*/
+/* MacOS - Qt Style Sheet
+ * Source: hammam999/Enhanced-Qt-StyleSheets-Collection (MacOS.qss)
+ * License: MIT - original by Jaime A. Quiroga P. (GTRONICK) */
 
-/* Main Window and Dialogs */
 QMainWindow {
     background-color: #ececec;
     color: #272727;
@@ -23,7 +18,6 @@ QWidget {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Text Elements */
 QLabel, QCheckBox, QRadioButton {
     color: #272727;
     font-size: 13px;
@@ -54,9 +48,8 @@ QLineEdit:focus {
     outline: none;
 }
 
-/* Buttons */
 QPushButton {
-    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1,
         stop:0 #ffffff, stop:1 #e8e8e8);
     border: 1px solid #c0c0c0;
     border-radius: 6px;
@@ -67,13 +60,13 @@ QPushButton {
 }
 
 QPushButton:hover {
-    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1,
         stop:0 #f8f8f8, stop:1 #d8d8d8);
     border-color: #48a5fd;
 }
 
 QPushButton:pressed {
-    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1,
         stop:0 #d8d8d8, stop:1 #e8e8e8);
     border-color: #48a5fd;
 }
@@ -85,18 +78,17 @@ QPushButton:disabled {
 }
 
 QPushButton:default {
-    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1,
         stop:0 #5ba7f7, stop:1 #48a5fd);
     color: #ffffff;
     border-color: #48a5fd;
 }
 
 QPushButton:default:hover {
-    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1,
         stop:0 #6bb8ff, stop:1 #58b5ff);
 }
 
-/* Tool Buttons */
 QToolButton {
     background-color: transparent;
     border: 1px solid transparent;
@@ -121,7 +113,6 @@ QToolButton:checked {
     border-color: #48a5fd;
 }
 
-/* Checkboxes with Custom Icons */
 QCheckBox {
     padding: 2px;
     spacing: 6px;
@@ -159,7 +150,6 @@ QCheckBox::indicator:disabled {
     background-color: #f0f0f0;
 }
 
-/* Radio Buttons with Custom Icons */
 QRadioButton {
     padding: 2px;
     spacing: 6px;
@@ -183,7 +173,6 @@ QRadioButton::indicator:checked {
     border: 1px solid #48a5fd;
 }
 
-/* Combo Boxes */
 QComboBox {
     background-color: #ffffff;
     border: 1px solid #c0c0c0;
@@ -227,7 +216,6 @@ QComboBox QAbstractItemView {
     outline: none;
 }
 
-/* Spin Boxes */
 QSpinBox, QDoubleSpinBox {
     background-color: #ffffff;
     border: 1px solid #c0c0c0;
@@ -271,7 +259,6 @@ QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
     height: 8px;
 }
 
-/* Menu Bar */
 QMenuBar {
     background-color: #ececec;
     color: #272727;
@@ -294,7 +281,6 @@ QMenuBar::item:pressed {
     background-color: #3d95ed;
 }
 
-/* Menus */
 QMenu {
     background-color: #ffffff;
     border: 1px solid #c0c0c0;
@@ -320,7 +306,6 @@ QMenu::separator {
     margin: 4px 8px;
 }
 
-/* Tab Widget */
 QTabWidget {
     background-color: #ececec;
 }
@@ -356,7 +341,7 @@ QTabBar::tab:last {
 }
 
 QTabBar::tab:selected {
-    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, 
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1,
         stop:0 #5ba7f7, stop:1 #48a5fd);
     color: #ffffff;
     border-color: #48a5fd;
@@ -366,7 +351,6 @@ QTabBar::tab:hover:!selected {
     background-color: #f0f0f0;
 }
 
-/* Progress Bar */
 QProgressBar {
     background-color: #e0e0e0;
     border: 1px solid #c0c0c0;
@@ -377,13 +361,12 @@ QProgressBar {
 }
 
 QProgressBar::chunk {
-    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, 
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0,
         stop:0 #5ba7f7, stop:1 #48a5fd);
     border-radius: 7px;
     margin: 1px;
 }
 
-/* Sliders */
 QSlider::groove:horizontal {
     background-color: #e0e0e0;
     height: 6px;
@@ -429,7 +412,6 @@ QSlider::sub-page:vertical {
     border-radius: 3px;
 }
 
-/* Scroll Bars */
 QScrollBar:horizontal {
     background-color: transparent;
     height: 12px;
@@ -514,7 +496,6 @@ QScrollBar::add-page, QScrollBar::sub-page {
     background: none;
 }
 
-/* Status Bar */
 QStatusBar {
     background-color: #ececec;
     color: #272727;
@@ -522,7 +503,6 @@ QStatusBar {
     padding: 2px;
 }
 
-/* Tool Box */
 QToolBox {
     background-color: #ececec;
     color: #272727;
@@ -541,7 +521,6 @@ QToolBox::tab:selected {
     color: #ffffff;
 }
 
-/* Group Box */
 QGroupBox {
     background-color: #ffffff;
     border: 1px solid #c0c0c0;
@@ -560,7 +539,6 @@ QGroupBox::title {
     border-radius: 3px;
 }
 
-/* Splitter */
 QSplitter::handle {
     background-color: #c0c0c0;
 }
@@ -577,7 +555,6 @@ QSplitter::handle:pressed {
     background-color: #48a5fd;
 }
 
-/* Tree Widget */
 QTreeWidget, QTreeView {
     background-color: #ffffff;
     border: 1px solid #c0c0c0;
@@ -602,7 +579,6 @@ QTreeWidget::item:hover, QTreeView::item:hover {
     background-color: #e8f4ff;
 }
 
-/* List Widget */
 QListWidget, QListView {
     background-color: #ffffff;
     border: 1px solid #c0c0c0;
@@ -627,7 +603,6 @@ QListWidget::item:hover, QListView::item:hover {
     background-color: #e8f4ff;
 }
 
-/* Table Widget */
 QTableWidget, QTableView {
     background-color: #ffffff;
     border: 1px solid #c0c0c0;
@@ -665,7 +640,6 @@ QHeaderView::section:hover {
     background-color: #e0e0e0;
 }
 
-/* Dock Widget */
 QDockWidget {
     background-color: #ececec;
     color: #272727;
@@ -694,7 +668,6 @@ QDockWidget::close-button:hover, QDockWidget::float-button:hover {
     border-color: #48a5fd;
 }
 
-/* Tooltip */
 QToolTip {
     background-color: #ffffcc;
     border: 1px solid #c0c0c0;
@@ -704,7 +677,6 @@ QToolTip {
     font-size: 12px;
 }
 
-/* Calendar Widget */
 QCalendarWidget {
     background-color: #ffffff;
     color: #272727;

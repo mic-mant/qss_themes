@@ -23,5 +23,12 @@
     "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Aqua.qss",
     "sha256": "33fd07a3677613cd853f2ed82307436165b07aa7fb8c7a27341368ba55b25183",
     "bytes": 31563
-  }
+  },
+  "palette": {
+    "icon": "#000000",
+    "inner": "#ececec"
+  },
+  "standardized": 1,
+  "sha256": "167b907fe523598740c0dd464c5506f0b99acc8e89e0f438ce1ed2731e119eb7",
+  "bytes": 31015
 }

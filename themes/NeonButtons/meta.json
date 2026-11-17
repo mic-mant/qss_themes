@@ -13,5 +13,9 @@
     "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/NeonButtons.qss",
     "sha256": "d904c1513345db519cfb872bde455c9090e0a0c5fe1dfa25f7c61016c4401cfc",
     "bytes": 1932
-  }
+  },
+  "palette": null,
+  "standardized": 1,
+  "sha256": "6f14170c06fefa304fe7bd6ffa7f90419c20bde71bb35827a32fcff02e5b6ef1",
+  "bytes": 1966
 }

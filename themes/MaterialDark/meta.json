@@ -25,5 +25,12 @@
     "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/MaterialDark.qss",
     "sha256": "79ba6d2c70bc1e5388c8c490e197f024b07d5872723d11eb0f9e86baba570b4a",
     "bytes": 11184
-  }
+  },
+  "palette": {
+    "icon": "#a9b7c6",
+    "inner": "#1e1d23"
+  },
+  "standardized": 1,
+  "sha256": "2b8ad1c2888aa990d151bf5119b912491c1a5485da0be3e2b47387dcc6e1c5ba",
+  "bytes": 10815
 }

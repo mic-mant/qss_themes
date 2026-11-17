@@ -1,0 +1,21 @@
+{
+  "name": "the_space",
+  "slug": "the_space",
+  "stylesheet": "the_space.qss",
+  "assets": [],
+  "icon_count": 0,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {
+    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
+    "ref": "main",
+    "path": "the_space.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/the_space.qss",
+    "sha256": "3f42b71f28c5428fec4e0c943f1157e3693eddb9508f2c98e3e78c4127b45732",
+    "bytes": 13708
+  },
+  "palette": null,
+  "standardized": 1,
+  "sha256": "bc3b9f1e46e84ba7ab709d2659b8af2f6a7b74057fe2ca23a2aa3959a5229150",
+  "bytes": 14303
+}

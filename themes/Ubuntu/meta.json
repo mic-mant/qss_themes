@@ -25,5 +25,12 @@
     "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Ubuntu.qss",
     "sha256": "a30b1581dc4e84e525572dc5b11654bb48aa8d06e8b4410b7c40f4da3c20018f",
     "bytes": 13880
-  }
+  },
+  "palette": {
+    "icon": "#272727",
+    "inner": "#f0f0f0"
+  },
+  "standardized": 1,
+  "sha256": "c30616765d5443c514716054de748aca43f60b8827450cab02d44df7cd147076",
+  "bytes": 12861
 }

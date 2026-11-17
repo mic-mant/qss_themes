@@ -25,5 +25,12 @@
     "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/ManjaroMix.qss",
     "sha256": "79ba6d2c70bc1e5388c8c490e197f024b07d5872723d11eb0f9e86baba570b4a",
     "bytes": 11184
-  }
+  },
+  "palette": {
+    "icon": "#a9b7c6",
+    "inner": "#1e1d23"
+  },
+  "standardized": 1,
+  "sha256": "ab805bcdbf1c11f5855aad59f2f7a19283076a8b8178532b4b003839137e7752",
+  "bytes": 10811
 }

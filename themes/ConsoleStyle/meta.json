@@ -13,5 +13,9 @@
     "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/ConsoleStyle.qss",
     "sha256": "b4cbd883587ebd6c362a2f6e9922076cf739a2a9447937c8b0a6b9a9b742acea",
     "bytes": 5923
-  }
+  },
+  "palette": null,
+  "standardized": 1,
+  "sha256": "908a04ea38c6e96854b8d43a66da3d06819fa14d3ec9ced999d602da4b2d63b6",
+  "bytes": 6193
 }

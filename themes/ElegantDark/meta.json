@@ -13,5 +13,9 @@
     "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/ElegantDark.qss",
     "sha256": "f5f15c9027c44d54ee8e35b8187650f59ce0bd59c35379a8f51157f0443a3c82",
     "bytes": 7630
-  }
+  },
+  "palette": null,
+  "standardized": 1,
+  "sha256": "bbe7f48a8873cda700f9c1deab1d43753b3f2e2a5dfbcf1d00b55fdb309d407d",
+  "bytes": 7760
 }
