@@ -1,0 +1,17 @@
+{
+  "name": "AMOLED",
+  "slug": "amoled",
+  "stylesheet": "AMOLED.qss",
+  "assets": [],
+  "icon_count": 0,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {
+    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
+    "ref": "main",
+    "path": "AMOLED.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/AMOLED.qss",
+    "sha256": "3f42b71f28c5428fec4e0c943f1157e3693eddb9508f2c98e3e78c4127b45732",
+    "bytes": 13708
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Aqua",
+  "slug": "aqua",
+  "stylesheet": "Aqua.qss",
+  "assets": [
+    "icons/svg/dropdown.svg",
+    "icons/svg/arrow-right.svg",
+    "icons/svg/arrow-down.svg",
+    "icons/svg/checkbox-checked.svg",
+    "icons/svg/checkbox-unchecked.svg",
+    "icons/svg/radio-checked.svg",
+    "icons/svg/radio-unchecked.svg",
+    "icons/svg/arrow-left.svg",
+    "icons/svg/arrow-up.svg"
+  ],
+  "icon_count": 9,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {
+    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
+    "ref": "main",
+    "path": "Aqua.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Aqua.qss",
+    "sha256": "33fd07a3677613cd853f2ed82307436165b07aa7fb8c7a27341368ba55b25183",
+    "bytes": 31563
+  }
+}

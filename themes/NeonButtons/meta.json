@@ -1,0 +1,17 @@
+{
+  "name": "NeonButtons",
+  "slug": "neonbuttons",
+  "stylesheet": "NeonButtons.qss",
+  "assets": [],
+  "icon_count": 0,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {
+    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
+    "ref": "main",
+    "path": "NeonButtons.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/NeonButtons.qss",
+    "sha256": "d904c1513345db519cfb872bde455c9090e0a0c5fe1dfa25f7c61016c4401cfc",
+    "bytes": 1932
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "ManjaroMix",
+  "slug": "manjaromix",
+  "stylesheet": "ManjaroMix.qss",
+  "assets": [
+    "icons/svg/checkbox-unchecked.svg",
+    "icons/svg/checkbox-checked.svg",
+    "icons/svg/radio-unchecked.svg",
+    "icons/svg/radio-checked.svg",
+    "icons/svg/dropdown.svg",
+    "icons/svg/arrow-up.svg",
+    "icons/svg/arrow-down.svg",
+    "icons/svg/arrow-left.svg",
+    "icons/svg/arrow-right.svg",
+    "icons/svg/close.svg",
+    "icons/svg/maximize.svg"
+  ],
+  "icon_count": 11,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {
+    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
+    "ref": "main",
+    "path": "ManjaroMix.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/ManjaroMix.qss",
+    "sha256": "79ba6d2c70bc1e5388c8c490e197f024b07d5872723d11eb0f9e86baba570b4a",
+    "bytes": 11184
+  }
+}

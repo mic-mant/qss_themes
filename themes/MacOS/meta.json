@@ -1,0 +1,29 @@
+{
+  "name": "MacOS",
+  "slug": "macos",
+  "stylesheet": "MacOS.qss",
+  "assets": [
+    "icons/svg/checkbox-unchecked.svg",
+    "icons/svg/checkbox-checked.svg",
+    "icons/svg/radio-unchecked.svg",
+    "icons/svg/radio-checked.svg",
+    "icons/svg/dropdown.svg",
+    "icons/svg/arrow-up.svg",
+    "icons/svg/arrow-down.svg",
+    "icons/svg/arrow-left.svg",
+    "icons/svg/arrow-right.svg",
+    "icons/svg/close.svg",
+    "icons/svg/maximize.svg"
+  ],
+  "icon_count": 11,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {
+    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
+    "ref": "main",
+    "path": "MacOS.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/MacOS.qss",
+    "sha256": "a68d1524cbfe71a569408a8571b6b025ded31b1f29d5edd794389eb622aa3701",
+    "bytes": 14350
+  }
+}
