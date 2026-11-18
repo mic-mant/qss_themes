@@ -36,7 +36,6 @@ PALETTES: dict[str, dict[str, str]] = {
     "Aqua": {"icon": "#000000", "inner": "#ececec"},
     "MacOS": {"icon": "#272727", "inner": "#ececec"},
     "ManjaroMix": {"icon": "#a9b7c6", "inner": "#1e1d23"},
-    "MaterialDark": {"icon": "#a9b7c6", "inner": "#1e1d23"},
     "Ubuntu": {"icon": "#272727", "inner": "#f0f0f0"},
 }
 
@@ -94,6 +93,16 @@ def sha256(data: bytes) -> str:
 
 def load_meta(theme_dir: Path) -> dict:
     return json.loads((theme_dir / "meta.json").read_text(encoding="utf-8"))
+
+
+def is_upstream_theme(theme_dir: Path) -> bool:
+    """True for themes from the collection this script knows how to rewrite.
+
+    Themes imported from the local PySide apps carry their own attribution and
+    licence, so the upstream header must be left alone for them.
+    """
+    upstream = load_meta(theme_dir).get("upstream") or {}
+    return str(upstream.get("repository", "")).endswith(UPSTREAM)
 
 
 def asset_refs(qss_text: str) -> list[str]:
@@ -167,6 +176,11 @@ def main(argv: list[str] | None = None) -> int:
     theme_dirs = sorted(p for p in THEMES_DIR.iterdir() if (p / "meta.json").is_file())
     if not theme_dirs:
         raise SystemExit(f"no themes found under {THEMES_DIR}")
+
+    app_themes = [d.name for d in theme_dirs if not is_upstream_theme(d)]
+    theme_dirs = [d for d in theme_dirs if is_upstream_theme(d)]
+    if app_themes:
+        print(f"skipping app themes (not from {UPSTREAM}): {', '.join(app_themes)}")
 
     total = sum(process(d, args.check) for d in theme_dirs)
     if args.check:

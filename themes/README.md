@@ -1,8 +1,9 @@
 # Bundled themes
 
-Nine Qt Style Sheets, one directory each, self-contained: the standardized
+Eleven Qt Style Sheets, one directory each, self-contained: the standardized
 stylesheet plus every asset it references, with `meta.json` recording
-provenance.
+provenance. Eight are curated from the collection below; the three app themes at
+the end of this file were extracted from the apps that use them.
 
 Source: [hammam999/Enhanced-Qt-StyleSheets-Collection](https://github.com/hammam999/Enhanced-Qt-StyleSheets-Collection)
 (branch `main`), an enhanced fork of [GTRONICK/QSS](https://github.com/GTRONICK/QSS).
@@ -10,15 +11,18 @@ Fetched verbatim, then standardized by `scripts/standardize.py`.
 
 | Theme | Bytes | Icons | Icon color | Notes |
 | --- | ---: | ---: | --- | --- |
-| AMOLED | 14 293 | 0 | — | colors only |
-| Aqua | 31 015 | 9 | `#000000` | SVG sub-controls |
-| ConsoleStyle | 6 193 | 0 | — | colors only |
-| ElegantDark | 7 760 | 0 | — | colors only |
-| MacOS | 13 779 | 11 | `#272727` | SVG sub-controls |
-| ManjaroMix | 10 811 | 11 | `#a9b7c6` | SVG sub-controls |
-| MaterialDark | 10 815 | 11 | `#a9b7c6` | same rules as ManjaroMix, different header |
-| NeonButtons | 1 966 | 0 | — | buttons only |
-| Ubuntu | 12 861 | 11 | `#272727` | SVG sub-controls |
+| Aqua | 36 771 | 9 | `#000000` | SVG sub-controls |
+| ConsoleStyle | 17 496 | 0 | — | colors only |
+| ElegantDark | 18 476 | 0 | — | colors only |
+| MacOS | 19 303 | 11 | `#272727` | SVG sub-controls |
+| ManjaroMix | 16 733 | 11 | `#a9b7c6` | SVG sub-controls |
+| NeonButtons | 12 501 | 0 | — | colors only |
+| the_space | 21 723 | 0 | — | colors only |
+| Ubuntu | 18 839 | 11 | `#272727` | SVG sub-controls |
+
+Upstream ships `ManjaroMix.qss` and `MaterialDark.qss` with the same rules, so
+only `ManjaroMix` is bundled; the MaterialDark copy was dropped instead of
+shipping a theme identical to another one.
 
 ## Directory contract
 
@@ -42,7 +46,7 @@ writing (exit code 1 when something is not normalized). Steps:
 1. **Comments** — every `/* ... */` block is stripped, including the upstream
    author/URL headers, and one canonical three-line attribution header is
    prepended. Rule bodies are untouched: `{`/`}` counts are identical to
-   upstream for all nine files.
+   upstream for all eight files.
 2. **Whitespace** — leading tabs become four spaces, trailing whitespace is
    removed, blank-line runs collapse to one, each file ends with a single `\n`,
    and line endings are LF.
@@ -63,3 +67,17 @@ Both upstream projects are MIT licensed. The collection declares MIT in its
 README but ships no `LICENSE` file; the stylesheets are the work of
 **Jaime A. Quiroga P. (GTRONICK)** and were enhanced by **hammam999**. Keep
 these notices when redistributing.
+
+## App themes
+
+Three themes were extracted from the PySide apps this collection serves:
+
+| Theme | Source | License |
+| --- | --- | --- |
+| CorporateDark | `video_barcode_gen/themes/corporate_dark.json` | Apache-2.0 |
+| SublimeDark | `video_barcode_gen/themes/sublime_dark.json` | Apache-2.0 |
+| musicLO_1 | `musicLO/ui/styles.py` (`DARK_THEME_STYLESHEET`) | Apache-2.0 |
+
+They keep their own attribution header and `upstream` block (project, source
+path and checksum), so `scripts/standardize.py` skips them and `--check` stays
+green for the curated set.

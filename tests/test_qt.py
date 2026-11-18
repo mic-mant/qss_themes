@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 import pytest
@@ -12,9 +13,13 @@ from PySide6.QtGui import QPixmap  # noqa: E402
 from PySide6.QtWidgets import QPushButton, QWidget  # noqa: E402
 
 from qss_themes import Theme, ThemeRegistry  # noqa: E402
+import qss_theme_editor.app as editor_app  # noqa: E402
 from qss_theme_editor.app import MainWindow, validate_qss  # noqa: E402
 from qss_theme_editor.preview import PreviewPanel  # noqa: E402
 from qss_theme_editor.qss_doc import QssDocument  # noqa: E402
+from qss_theme_editor.starter import starter_stylesheet  # noqa: E402
+
+THEMES = Path(__file__).resolve().parent.parent / "themes"
 
 
 @pytest.fixture(scope="module")
@@ -39,6 +44,22 @@ def theme_with_buttons(registry: ThemeRegistry) -> Theme:
 @pytest.fixture()
 def window(qtbot, registry: ThemeRegistry) -> MainWindow:
     editor = MainWindow(registry, theme_name=theme_with_buttons(registry).name)
+    editor._ask_before_discard = False
+    qtbot.addWidget(editor)
+    return editor
+
+
+@pytest.fixture()
+def scratch_registry(tmp_path: Path) -> ThemeRegistry:
+    """A throwaway copy of the themes, so create/export never touch the repo."""
+    root = tmp_path / "themes"
+    shutil.copytree(THEMES, root)
+    return ThemeRegistry(root)
+
+
+@pytest.fixture()
+def scratch_window(qtbot, scratch_registry: ThemeRegistry) -> MainWindow:
+    editor = MainWindow(scratch_registry, theme_name=theme_with_buttons(scratch_registry).name)
     editor._ask_before_discard = False
     qtbot.addWidget(editor)
     return editor
@@ -174,9 +195,112 @@ def test_switching_theme_with_unsaved_edits(window: MainWindow, registry: ThemeR
     assert window.stylesheet_text == other.stylesheet
 
 
+# -- library and theme menus --------------------------------------------------
+
+
+def test_toolbar_groups_the_actions_into_two_menus(window: MainWindow) -> None:
+    library = [
+        action.text() for action in window.library_menu.actions() if not action.isSeparator()
+    ]
+    theme = [
+        action.text() for action in window.theme_menu.actions() if not action.isSeparator()
+    ]
+
+    assert library == ["Reload from disk", "Export all themes…"]
+    assert theme == ["Create new…", "Save", "Rename…", "Export copy…"]
+    assert window.library_menu.title() == "Library"
+    assert window.theme_menu.title() == "Theme"
+    assert window.library_menu.parent() is window
+    for action in window.theme_menu.actions():
+        assert action.isSeparator() or action.text()
+
+
+class _FakeInput:
+    """Stands in for ``QInputDialog``: PySide types reject setattr."""
+
+    answer: tuple[str, bool] = ("", False)
+
+    @staticmethod
+    def getText(*args, **kwargs):
+        return _FakeInput.answer
+
+
+def test_create_theme_writes_a_complete_starter(
+    scratch_window: MainWindow, monkeypatch, qtbot
+) -> None:
+    _FakeInput.answer = ("FreshTheme", True)
+    monkeypatch.setattr(editor_app, "QInputDialog", _FakeInput)
+
+    name = scratch_window.create_theme_dialog()
+
+    assert name == "FreshTheme"
+    assert scratch_window.current_theme.name == "FreshTheme"
+    names = [
+        scratch_window.theme_list.item(row).text()
+        for row in range(scratch_window.theme_list.count())
+    ]
+    assert "FreshTheme" in names
+
+    theme = scratch_window.registry.require("FreshTheme")
+    assert theme.stylesheet == starter_stylesheet()
+    document = QssDocument.parse(theme.stylesheet)
+    selectors = {
+        part.strip() for rule in document.rules for part in rule.selector.split(",")
+    }
+    assert set(document.components()) <= selectors, "the starter needs a base rule per component"
+    assert len(document.components()) >= 50
+
+
+def test_create_theme_cancelled_changes_nothing(
+    scratch_window: MainWindow, monkeypatch
+) -> None:
+    _FakeInput.answer = ("Ignored", False)
+    monkeypatch.setattr(editor_app, "QInputDialog", _FakeInput)
+    before = scratch_window.registry.names()
+
+    assert scratch_window.create_theme_dialog() is None
+    assert scratch_window.registry.names() == before
+
+
+def test_export_all_themes_copies_every_theme(scratch_window: MainWindow, tmp_path: Path) -> None:
+    target = tmp_path / "exported"
+    written = scratch_window.export_all_themes(target)
+
+    assert len(written) == len(scratch_window.registry)
+    for theme in scratch_window.registry:
+        copied = target / theme.name / theme.stylesheet_path.name
+        assert copied.is_file(), f"missing {copied}"
+        assert (target / theme.name / "meta.json").is_file()
+
+
+def test_export_all_themes_includes_unsaved_edits(
+    scratch_window: MainWindow, tmp_path: Path
+) -> None:
+    scratch_window.editor.setPlainText("QWidget { color: #abcdef; }")
+    theme = scratch_window.current_theme
+
+    target = tmp_path / "out"
+    scratch_window.export_all_themes(target)
+
+    exported = target / theme.name / theme.stylesheet_path.name
+    assert exported.read_text(encoding="utf-8") == "QWidget { color: #abcdef; }"
+
+
 def test_preview_panel_is_a_gallery(qtbot) -> None:
     panel = PreviewPanel()
     qtbot.addWidget(panel)
     panel.set_stylesheet("QPushButton { color: #ff0000; }")
     assert "QPushButton" in panel.styleSheet()
     assert len(panel.findChildren(QPushButton)) >= 3
+
+
+def test_gallery_shows_every_component_the_themes_style(
+    registry: ThemeRegistry, qtbot
+) -> None:
+    panel = PreviewPanel()
+    qtbot.addWidget(panel)
+    styled: set[str] = set()
+    for theme in registry:
+        styled.update(QssDocument.parse(theme.stylesheet).components())
+    missing = sorted(styled - panel.covered_classes)
+    assert not missing, f"the gallery does not show: {missing}"

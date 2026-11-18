@@ -2,6 +2,274 @@
  * Source: hammam999/Enhanced-Qt-StyleSheets-Collection (MacOS.qss)
  * License: MIT - original by Jaime A. Quiroga P. (GTRONICK) */
 
+QSlider {
+    background-color: transparent;
+}
+
+QSlider::groove:horizontal {
+    background: #ffffff;
+    border: 1px solid #c0c0c0;
+    border-radius: 2px;
+    height: 4px;
+}
+
+QSlider::handle:horizontal {
+    background: #48a5fd;
+    border-radius: 6px;
+    width: 12px;
+    height: 12px;
+    margin: -4px 0;
+}
+
+QSlider::groove:vertical {
+    background: #ffffff;
+    border: 1px solid #c0c0c0;
+    border-radius: 2px;
+    width: 4px;
+}
+
+QSlider::handle:vertical {
+    background: #48a5fd;
+    border-radius: 6px;
+    width: 12px;
+    height: 12px;
+    margin: 0 -4px;
+}
+
+QColorDialog {
+    background-color: #ececec;
+    color: #272727;
+}
+
+QDateEdit {
+    background-color: #ffffff;
+    color: #272727;
+    border: 1px solid #c0c0c0;
+    border-radius: 3px;
+    padding: 2px 4px;
+    selection-background-color: #48a5fd;
+}
+
+QDateTimeEdit {
+    background-color: #ffffff;
+    color: #272727;
+    border: 1px solid #c0c0c0;
+    border-radius: 3px;
+    padding: 2px 4px;
+    selection-background-color: #48a5fd;
+}
+
+QDial {
+    background-color: transparent;
+}
+
+QDialogButtonBox {
+    background: transparent;
+}
+
+QDialogButtonBox QPushButton {
+    min-width: 84px;
+}
+
+QFileDialog {
+    background-color: #ececec;
+    color: #272727;
+}
+
+QFileDialog QListView, QFileDialog QTreeView {
+    background-color: #ffffff;
+    color: #272727;
+    border: 1px solid #c0c0c0;
+    selection-background-color: #48a5fd;
+}
+
+QFontComboBox {
+    background-color: #ffffff;
+    color: #272727;
+    border: 1px solid #c0c0c0;
+    border-radius: 3px;
+    padding: 3px 6px;
+    selection-background-color: #48a5fd;
+}
+
+QFrame {
+    background-color: #e0e0e0;
+    color: #272727;
+}
+
+QHeaderView {
+    background-color: #e0e0e0;
+    border: none;
+}
+
+QHeaderView::section {
+    background-color: #e0e0e0;
+    color: #272727;
+    border: none;
+    border-right: 1px solid #c0c0c0;
+    padding: 4px 6px;
+}
+
+QKeySequenceEdit {
+    background-color: #ffffff;
+    color: #272727;
+    border: 1px solid #c0c0c0;
+    border-radius: 3px;
+    padding: 2px 6px;
+    selection-background-color: #48a5fd;
+}
+
+QKeySequenceEdit QLineEdit {
+    background: transparent;
+    border: none;
+}
+
+QLCDNumber {
+    background-color: #ffffff;
+    color: #48a5fd;
+}
+
+QMessageBox {
+    background-color: #e0e0e0;
+    color: #272727;
+}
+
+QScrollArea {
+    background-color: #ececec;
+    border: none;
+}
+
+QScrollBar {
+    background-color: #ffffff;
+    border: none;
+}
+
+QScrollBar:vertical {
+    background: #ffffff;
+    width: 12px;
+    margin: 0;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background: #c0c0c0;
+    border-radius: 4px;
+    min-height: 24px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #48a5fd;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QScrollBar:horizontal {
+    background: #ffffff;
+    height: 12px;
+    margin: 0;
+    border: none;
+}
+
+QScrollBar::handle:horizontal {
+    background: #c0c0c0;
+    border-radius: 4px;
+    min-width: 24px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #48a5fd;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0;
+}
+
+QSlider::groove:horizontal {
+    background: #ffffff;
+    border: 1px solid #c0c0c0;
+    border-radius: 2px;
+    height: 4px;
+}
+
+QSlider::handle:horizontal {
+    background: #48a5fd;
+    border-radius: 6px;
+    width: 12px;
+    height: 12px;
+    margin: -4px 0;
+}
+
+QSlider::groove:vertical {
+    background: #ffffff;
+    border: 1px solid #c0c0c0;
+    border-radius: 2px;
+    width: 4px;
+}
+
+QSlider::handle:vertical {
+    background: #48a5fd;
+    border-radius: 6px;
+    width: 12px;
+    height: 12px;
+    margin: 0 -4px;
+}
+
+QSplitter {
+    background-color: #ececec;
+}
+
+QSplitter::handle {
+    background-color: #c0c0c0;
+}
+
+QTabBar {
+    background: transparent;
+}
+
+QTabBar::tab {
+    background-color: #e0e0e0;
+    color: #272727;
+    border: 1px solid #c0c0c0;
+    padding: 5px 10px;
+}
+
+QTabBar::tab:selected {
+    background-color: #ffffff;
+    color: #48a5fd;
+}
+
+QTextBrowser {
+    background-color: #ffffff;
+    color: #272727;
+    border: 1px solid #c0c0c0;
+    border-radius: 3px;
+    padding: 3px 6px;
+    selection-background-color: #48a5fd;
+}
+
+QTimeEdit {
+    background-color: #ffffff;
+    color: #272727;
+    border: 1px solid #c0c0c0;
+    border-radius: 3px;
+    padding: 2px 4px;
+    selection-background-color: #48a5fd;
+}
+
+QToolBar {
+    background-color: #e0e0e0;
+    border: none;
+    spacing: 4px;
+}
+
+QToolBar::separator {
+    background: #c0c0c0;
+    width: 1px;
+    margin: 2px 4px;
+}
+
 QMainWindow {
     background-color: #ececec;
     color: #272727;
@@ -698,4 +966,56 @@ QCalendarWidget QAbstractItemView {
     background-color: #ffffff;
     selection-background-color: #48a5fd;
     selection-color: #ffffff;
+}
+
+QPushButton:focus {
+    outline: none;
+}
+
+QPushButton:default {
+    border: 1px solid #48a5fd;
+}
+
+QListView {
+    alternate-background-color: #e4e4e4;
+    selection-background-color: #48a5fd;
+    selection-color: #272727;
+}
+
+QListWidget {
+    alternate-background-color: #e4e4e4;
+    selection-background-color: #48a5fd;
+    selection-color: #272727;
+}
+
+QTableView {
+    alternate-background-color: #e4e4e4;
+    selection-background-color: #48a5fd;
+    selection-color: #272727;
+}
+
+QTableWidget {
+    alternate-background-color: #e4e4e4;
+    selection-background-color: #48a5fd;
+    selection-color: #272727;
+}
+
+QTreeView {
+    alternate-background-color: #e4e4e4;
+    selection-background-color: #48a5fd;
+    selection-color: #272727;
+}
+
+QTreeWidget {
+    alternate-background-color: #e4e4e4;
+    selection-background-color: #48a5fd;
+    selection-color: #272727;
+}
+
+QTreeView::branch:selected {
+    background-color: #48a5fd;
+}
+
+QTreeWidget::branch:selected {
+    background-color: #48a5fd;
 }

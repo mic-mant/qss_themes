@@ -1,0 +1,19 @@
+{
+  "name": "SublimeDark",
+  "slug": "sublimedark",
+  "stylesheet": "SublimeDark.qss",
+  "assets": [],
+  "icon_count": 0,
+  "duplicate_of": null,
+  "license": "Apache-2.0",
+  "upstream": {
+    "project": "video_barcode_gen",
+    "path": "video_barcode_gen/themes/sublime_dark.json",
+    "id": "sublime_dark",
+    "sha256": "d043317891f2df04270aa243da75dfd90a3d057eade7b10e1346ac16bbeebe48",
+    "bytes": 2773
+  },
+  "palette": null,
+  "sha256": "305ae3689b713d01dab9c4ceed854af6e21fa103925a89e2d0ad8497b8e376a7",
+  "bytes": 11834
+}

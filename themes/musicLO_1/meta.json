@@ -1,0 +1,19 @@
+{
+  "name": "musicLO_1",
+  "slug": "musiclo_1",
+  "stylesheet": "musicLO_1.qss",
+  "assets": [],
+  "icon_count": 0,
+  "duplicate_of": null,
+  "license": "Apache-2.0",
+  "upstream": {
+    "project": "musicLO",
+    "path": "musicLO/ui/styles.py",
+    "symbol": "DARK_THEME_STYLESHEET",
+    "sha256": "c03bfb553858cc1efd63ac39b268b9724d0791b894a237a721df47781463cb4c",
+    "bytes": 918
+  },
+  "palette": null,
+  "sha256": "54a7feb87a49087210e1d1324050cc4e34588884855be418d2555b8e2655c23b",
+  "bytes": 10301
+}

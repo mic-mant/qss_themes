@@ -2,6 +2,279 @@
  * Source: hammam999/Enhanced-Qt-StyleSheets-Collection (Aqua.qss)
  * License: MIT - original by Jaime A. Quiroga P. (GTRONICK) */
 
+QSlider {
+    background-color: transparent;
+}
+
+QSlider::groove:horizontal {
+    background: rgb(255, 255, 255);
+    border: 1px solid #c4c4c4;
+    border-radius: 2px;
+    height: 4px;
+}
+
+QSlider::handle:horizontal {
+    background: #027f7f;
+    border-radius: 6px;
+    width: 12px;
+    height: 12px;
+    margin: -4px 0;
+}
+
+QSlider::groove:vertical {
+    background: rgb(255, 255, 255);
+    border: 1px solid #c4c4c4;
+    border-radius: 2px;
+    width: 4px;
+}
+
+QSlider::handle:vertical {
+    background: #027f7f;
+    border-radius: 6px;
+    width: 12px;
+    height: 12px;
+    margin: 0 -4px;
+}
+
+QColorDialog {
+    background-color: #ececec;
+    color: #000000;
+}
+
+QDial {
+    background-color: transparent;
+}
+
+QDialogButtonBox {
+    background: transparent;
+}
+
+QDialogButtonBox QPushButton {
+    min-width: 84px;
+}
+
+QFileDialog {
+    background-color: #ececec;
+    color: #000000;
+}
+
+QFileDialog QListView, QFileDialog QTreeView {
+    background-color: rgb(255, 255, 255);
+    color: #000000;
+    border: 1px solid #c4c4c4;
+    selection-background-color: #027f7f;
+}
+
+QFontComboBox {
+    background-color: rgb(255, 255, 255);
+    color: #000000;
+    border: 1px solid #c4c4c4;
+    border-radius: 3px;
+    padding: 3px 6px;
+    selection-background-color: #027f7f;
+}
+
+QHeaderView {
+    background-color: #e0e0e0;
+    border: none;
+}
+
+QHeaderView::section {
+    background-color: #e0e0e0;
+    color: #000000;
+    border: none;
+    border-right: 1px solid #c4c4c4;
+    padding: 4px 6px;
+}
+
+QKeySequenceEdit {
+    background-color: rgb(255, 255, 255);
+    color: #000000;
+    border: 1px solid #c4c4c4;
+    border-radius: 3px;
+    padding: 2px 6px;
+    selection-background-color: #027f7f;
+}
+
+QKeySequenceEdit QLineEdit {
+    background: transparent;
+    border: none;
+}
+
+QListWidget {
+    background-color: rgb(255, 255, 255);
+    alternate-background-color: rgb(248, 248, 248);
+    color: #000000;
+    border: 1px solid #c4c4c4;
+    selection-background-color: #027f7f;
+    selection-color: #000000;
+}
+
+QMenu {
+    background-color: #e0e0e0;
+    color: #000000;
+    border: 1px solid #c4c4c4;
+}
+
+QMenu::item {
+    padding: 5px 18px;
+}
+
+QMenu::item:selected {
+    background-color: #027f7f;
+    color: #000000;
+}
+
+QMessageBox {
+    background-color: #e0e0e0;
+    color: #000000;
+}
+
+QScrollBar {
+    background-color: rgb(255, 255, 255);
+    border: none;
+}
+
+QScrollBar:vertical {
+    background: rgb(255, 255, 255);
+    width: 12px;
+    margin: 0;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background: #c4c4c4;
+    border-radius: 4px;
+    min-height: 24px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #027f7f;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QScrollBar:horizontal {
+    background: rgb(255, 255, 255);
+    height: 12px;
+    margin: 0;
+    border: none;
+}
+
+QScrollBar::handle:horizontal {
+    background: #c4c4c4;
+    border-radius: 4px;
+    min-width: 24px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #027f7f;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0;
+}
+
+QSlider::groove:horizontal {
+    background: rgb(255, 255, 255);
+    border: 1px solid #c4c4c4;
+    border-radius: 2px;
+    height: 4px;
+}
+
+QSlider::handle:horizontal {
+    background: #027f7f;
+    border-radius: 6px;
+    width: 12px;
+    height: 12px;
+    margin: -4px 0;
+}
+
+QSlider::groove:vertical {
+    background: rgb(255, 255, 255);
+    border: 1px solid #c4c4c4;
+    border-radius: 2px;
+    width: 4px;
+}
+
+QSlider::handle:vertical {
+    background: #027f7f;
+    border-radius: 6px;
+    width: 12px;
+    height: 12px;
+    margin: 0 -4px;
+}
+
+QSplitter {
+    background-color: #ececec;
+}
+
+QSplitter::handle {
+    background-color: #c4c4c4;
+}
+
+QTabBar {
+    background: transparent;
+}
+
+QTabBar::tab {
+    background-color: #e0e0e0;
+    color: #000000;
+    border: 1px solid #c4c4c4;
+    padding: 5px 10px;
+}
+
+QTabBar::tab:selected {
+    background-color: rgb(255, 255, 255);
+    color: #027f7f;
+}
+
+QTableWidget {
+    background-color: rgb(255, 255, 255);
+    alternate-background-color: rgb(248, 248, 248);
+    color: #000000;
+    border: 1px solid #c4c4c4;
+    selection-background-color: #027f7f;
+    selection-color: #000000;
+}
+
+QTextBrowser {
+    background-color: rgb(255, 255, 255);
+    color: #000000;
+    border: 1px solid #c4c4c4;
+    border-radius: 3px;
+    padding: 3px 6px;
+    selection-background-color: #027f7f;
+}
+
+QToolBar {
+    background-color: #e0e0e0;
+    border: none;
+    spacing: 4px;
+}
+
+QToolBar::separator {
+    background: #c4c4c4;
+    width: 1px;
+    margin: 2px 4px;
+}
+
+QTreeWidget {
+    background-color: rgb(255, 255, 255);
+    alternate-background-color: rgb(248, 248, 248);
+    color: #000000;
+    border: 1px solid #c4c4c4;
+    selection-background-color: #027f7f;
+    selection-color: #000000;
+}
+
+QWidget {
+    background-color: #ececec;
+    color: #000000;
+}
+
 QMainWindow {
     background-color:#ececec;
 }
@@ -61,7 +334,7 @@ QPushButton{
     border-radius: 5px;
     color: rgb(0,0,0);
     padding: 2px;
-    background-color: rgb(255,255,255);
+    background-color: rgb(255, 255, 255);
 }
 QPushButton::default{
     border-style: solid;
@@ -296,7 +569,7 @@ QCheckBox::indicator:unchecked {
     color: #000000;
 }
 QRadioButton {
-    color: 000000;
+    color: #000000;
     padding: 1px;
 }
 QRadioButton::indicator:checked {
@@ -901,4 +1174,56 @@ QPushButton, QToolButton {
 
 QComboBox, QLineEdit, QTextEdit, QPlainTextEdit {
     transition: border-color 0.2s ease-in-out;
+}
+
+QPushButton:focus {
+    outline: none;
+}
+
+QLCDNumber {
+    background-color: rgb(255, 255, 255);
+    color: #027f7f;
+}
+
+QCheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #c4c4c4;
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+QRadioButton::indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    border: 1px solid #c4c4c4;
+    background-color: rgb(255, 255, 255);
+}
+
+QPushButton:default {
+    border: 1px solid #027f7f;
+}
+
+QListWidget::item:selected {
+    background-color: #027f7f;
+    color: #000000;
+}
+
+QTableWidget::item:selected {
+    background-color: #027f7f;
+    color: #000000;
+}
+
+QTreeWidget::item:selected {
+    background-color: #027f7f;
+    color: #000000;
+}
+
+QTreeView::branch:selected {
+    background-color: #027f7f;
+}
+
+QTreeWidget::branch:selected {
+    background-color: #027f7f;
 }

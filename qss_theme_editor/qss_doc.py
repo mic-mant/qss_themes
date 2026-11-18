@@ -143,11 +143,19 @@ class QssDocument:
         return None
 
     def components(self) -> dict[str, list[int]]:
-        """Widget class -> indexes of the rules that style it, in file order."""
-        groups: dict[str, list[int]] = {}
+        """Widget class -> indexes of the rules that style it, in file order.
+
+        Every selector of a comma-separated rule counts, so ``QTreeView,
+        QListView { ... }`` shows up under both components instead of only the
+        first one.
+        """
+        groups: dict[str, set[int]] = {}
         for index, rule in enumerate(self.rules):
-            groups.setdefault(base_widget(rule.selector), []).append(index)
-        return groups
+            for selector in SELECTOR_SPLIT_RE.split(rule.selector):
+                widget = base_widget(selector.strip())
+                if widget:
+                    groups.setdefault(widget, set()).add(index)
+        return {name: sorted(indexes) for name, indexes in groups.items()}
 
     @property
     def selectors(self) -> tuple[str, ...]:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -13,16 +14,27 @@ pytest.importorskip("PySide6")
 
 from PySide6.QtCore import Qt  # noqa: E402
 from PySide6.QtGui import QColor  # noqa: E402
-from PySide6.QtWidgets import QPushButton  # noqa: E402
+from PySide6.QtWidgets import (  # noqa: E402
+    QColorDialog,
+    QDialogButtonBox,
+    QFileDialog,
+    QMessageBox,
+    QPushButton,
+    QTextBrowser,
+)
 
 from qss_themes import Theme, ThemeRegistry  # noqa: E402
+from qss_theme_editor.components import SUPPORTED_CLASSES, sample_widget  # noqa: E402
 from qss_theme_editor.app import MainWindow  # noqa: E402
 from qss_theme_editor.designer import (  # noqa: E402
     BorderField,
     DesignerPanel,
+    GradientField,
     PropertyField,
     format_color,
+    format_gradient,
     parse_color,
+    parse_gradient,
     split_border,
 )
 from qss_theme_editor.qss_doc import QssDocument, base_widget  # noqa: E402
@@ -123,6 +135,74 @@ def test_themes_style_the_usual_widgets(registry: ThemeRegistry) -> None:
         assert expected in seen
 
 
+def test_every_styled_component_has_a_sample_widget(registry: ThemeRegistry) -> None:
+    styled: set[str] = set()
+    for theme in registry:
+        styled.update(QssDocument.parse(theme.stylesheet).components())
+    missing = sorted(styled - set(SUPPORTED_CLASSES))
+    assert not missing, f"the designer cannot render: {missing}"
+
+
+def test_editor_covers_the_widgets_the_apps_use() -> None:
+    # The PySide apps this theme set serves: artstation_downloader, musicLO and
+    # video_barcode_gen. Every class they build is selectable in the designer.
+    expected = {
+        "QMainWindow",
+        "QDialog",
+        "QWidget",
+        "QFrame",
+        "QGroupBox",
+        "QLabel",
+        "QPushButton",
+        "QToolButton",
+        "QToolBar",
+        "QMenuBar",
+        "QMenu",
+        "QStatusBar",
+        "QLineEdit",
+        "QTextEdit",
+        "QTextBrowser",
+        "QPlainTextEdit",
+        "QComboBox",
+        "QSpinBox",
+        "QCheckBox",
+        "QProgressBar",
+        "QScrollBar",
+        "QScrollArea",
+        "QSplitter",
+        "QTabWidget",
+        "QTabBar",
+        "QTableWidget",
+        "QTableView",
+        "QTreeView",
+        "QListView",
+        "QHeaderView",
+        "QDialogButtonBox",
+        "QMessageBox",
+        "QFileDialog",
+    }
+    missing = sorted(expected - set(SUPPORTED_CLASSES))
+    assert not missing, f"no designer sample for: {missing}"
+
+
+@pytest.mark.parametrize(
+    ("class_name", "widget_type"),
+    [
+        ("QTextBrowser", QTextBrowser),
+        ("QDialogButtonBox", QDialogButtonBox),
+        ("QMessageBox", QMessageBox),
+        ("QFileDialog", QFileDialog),
+        ("QColorDialog", QColorDialog),
+    ],
+)
+def test_dialog_and_browser_samples_are_real_widgets(
+    qtbot, class_name: str, widget_type: type
+) -> None:
+    sample = sample_widget(class_name)
+    qtbot.addWidget(sample)
+    assert isinstance(sample, widget_type) or sample.findChildren(widget_type)
+
+
 def test_colour_notations() -> None:
     rgba = parse_color("rgba(10, 20, 30, 0.5)")
     assert rgba is not None
@@ -141,7 +221,12 @@ def test_split_border_shorthand() -> None:
     assert split_border("1px solid #FF00FF") == ("1px", "solid", "#FF00FF")
     assert split_border("#FF00FF solid 1px") == ("1px", "solid", "#FF00FF")
     assert split_border("solid #fff") == ("", "solid", "#fff")
-    assert split_border("1px dashed rgba(0, 0, 0, 0.5)") is None
+    assert split_border("1px dashed rgba(0, 0, 0, 0.5)") == (
+        "1px",
+        "dashed",
+        "rgba(0, 0, 0, 0.5)",
+    )
+    assert split_border(f"2px solid {GRADIENT}") == ("2px", "solid", GRADIENT)
     assert split_border("1px transparent") is None  # no style keyword
     assert split_border("none") is None
 
@@ -184,6 +269,177 @@ def test_border_colour_commit_reaches_the_stylesheet(qtbot) -> None:
 
     assert panel.pending_count == 1
     assert "border: 1px solid #00ff00;" in panel.committed_text()
+
+
+# -- gradients ---------------------------------------------------------------
+
+#: the value from the Aqua/Ubuntu sheets, used as the round-trip fixture
+GRADIENT = (
+    "qlineargradient(spread:pad, x1:0.5, y1:1, x2:0.5, y2:0, "
+    "stop:0 rgba(0, 113, 255, 255), stop:1 rgba(91, 171, 252, 255))"
+)
+
+
+def test_parse_gradient_round_trips_the_value() -> None:
+    gradient = parse_gradient(GRADIENT)
+    assert gradient is not None
+    assert gradient.spread == "pad"
+    assert gradient.start == (0.5, 1.0)
+    assert gradient.end == (0.5, 0.0)
+    assert [stop.color.name() for stop in gradient.stops] == ["#0071ff", "#5babfc"]
+    # an untouched gradient keeps its notation, alpha scale included
+    assert format_gradient(gradient) == GRADIENT
+    assert parse_gradient("1px solid #FF00FF") is None
+    assert parse_gradient("qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #fff)") is None
+
+
+def test_every_bundled_gradient_is_understood(registry: ThemeRegistry) -> None:
+    """The editor must open every gradient the themes ship, not just the simple ones."""
+    pattern = re.compile(r"qlineargradient\((?:[^()]|\([^()]*\))*\)", re.IGNORECASE)
+    found = 0
+    for theme in registry:
+        path = THEMES / theme.name / str(theme.meta["stylesheet"])
+        for match in pattern.finditer(path.read_text(encoding="utf-8")):
+            found += 1
+            gradient = parse_gradient(match.group(0))
+            assert gradient is not None, f"{theme.name}: {match.group(0)[:90]}"
+            # rendering is canonical, but never loses a stop or a colour
+            rendered = parse_gradient(format_gradient(gradient))
+            assert rendered is not None
+            assert [stop.color.name() for stop in rendered.stops] == [
+                stop.color.name() for stop in gradient.stops
+            ]
+            assert rendered.coords == gradient.coords
+    assert found > 100, "expected the bundled sheets to hold gradients"
+
+
+def test_gradient_property_uses_the_gradient_editor(qtbot) -> None:
+    field = PropertyField("background-color", GRADIENT)
+    qtbot.addWidget(field)
+    assert field.mode == "gradient"
+    assert field.value() == GRADIENT
+
+    field.gradient.set_stop_color(0, QColor("#ff0000"))
+    assert "stop:0 rgba(255, 0, 0, 255)" in field.value()
+
+    field.gradient.set_points(0, 1, 1, 0)
+    assert field.value().startswith(
+        "qlineargradient(spread:pad, x1:0, y1:1, x2:1, y2:0,"
+    )
+    assert field.gradient.points() == (0.0, 1.0, 1.0, 0.0)
+
+    field.gradient.add_stop()
+    assert len(field.gradient.stop_colors()) == 3
+    field.gradient.remove_stop(1)
+    assert len(field.gradient.stop_colors()) == 2
+
+
+def test_gradient_field_can_be_created_from_scratch(qtbot) -> None:
+    field = GradientField("qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #000000, stop:1 #ffffff)")
+    qtbot.addWidget(field)
+    field.set_stop_position(0, 0.25)
+    assert "stop:0.25 #000000" in field.value()
+    # a pasted value replaces the controls
+    field.raw.setText("qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff0000, stop:1 #00ff00)")
+    field.raw.editingFinished.emit()
+    assert field.value() == (
+        "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff0000, stop:1 #00ff00)"
+    )
+    assert [colour.name() for colour in field.stop_colors()] == ["#ff0000", "#00ff00"]
+
+
+def test_border_property_can_hold_a_gradient(qtbot) -> None:
+    value = f"2px solid {GRADIENT}"
+    field = PropertyField("border", value)
+    qtbot.addWidget(field)
+    assert field.mode == "border"
+    assert field.value() == value
+
+    border = field.border
+    assert border.colour_mode == "gradient"
+    border.gradient.set_stop_color(1, QColor("#000000"))
+    assert border.value().startswith("2px solid qlineargradient(")
+    assert "stop:1 rgba(0, 0, 0, 255)" in border.value()
+
+    # folding the gradient back into one colour keeps width and style
+    border.mode_combo.setCurrentIndex(0)
+    assert border.colour_mode == "colour"
+    assert border.value() == "2px solid #0071ff"
+
+    # and switching again starts a gradient from that colour
+    border.mode_combo.setCurrentIndex(1)
+    assert border.colour_mode == "gradient"
+    assert border.value().startswith("2px solid qlineargradient(spread:pad")
+    assert "rgba(0, 113, 255, 255)" in border.value()
+
+
+def test_border_with_an_rgba_colour_uses_the_border_editor(qtbot) -> None:
+    field = PropertyField("border-left", "1px solid rgba(0, 113, 255, 100)")
+    qtbot.addWidget(field)
+    assert field.mode == "border"
+    assert field.border.colour_mode == "colour"
+    assert field.value() == "1px solid rgba(0, 113, 255, 100)"
+
+
+def test_every_border_gradient_in_the_themes_is_editable(qtbot, registry: ThemeRegistry) -> None:
+    """No bundled rule may leave ``border: … qlineargradient(...)`` as plain text."""
+    pattern = re.compile(r"qlineargradient\((?:[^()]|\([^()]*\))*\)", re.IGNORECASE)
+    checked = 0
+    for theme in registry:
+        path = THEMES / theme.name / str(theme.meta["stylesheet"])
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", path.read_text(encoding="utf-8")):
+            for chunk in body.split(";"):
+                prop, _, value = chunk.partition(":")
+                prop = prop.strip()
+                value = " ".join(value.split())
+                if not prop.startswith("border") or prop.endswith("-color"):
+                    continue
+                if not pattern.search(value):
+                    continue
+                checked += 1
+                field = PropertyField(prop, value)
+                qtbot.addWidget(field)
+                assert field.mode == "border", (
+                    f"{theme.name} {selector}: {value[:70]} is not editable"
+                )
+    assert checked >= 8, f"expected border shorthands with gradients, found {checked}"
+
+
+def test_border_gradient_commit_reaches_the_stylesheet(qtbot) -> None:
+    qss = f"QGroupBox {{\n    border: 2px solid {GRADIENT};\n}}\n"
+    panel = DesignerPanel()
+    qtbot.addWidget(panel)
+    panel.load(QssDocument.parse(qss))
+    panel.select_component("QGroupBox")
+
+    field = panel.fields()["border"]
+    assert field.mode == "border"
+    field.border.gradient.set_points(0, 0, 0, 1)
+
+    assert panel.pending_count == 1
+    assert (
+        "border: 2px solid qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1,"
+        in panel.committed_text()
+    )
+
+
+def test_gradient_edit_commits_into_the_stylesheet(qtbot) -> None:
+    qss = f"QPushButton {{\n    background-color: {GRADIENT};\n    color: #ffffff;\n}}\n"
+    panel = DesignerPanel()
+    qtbot.addWidget(panel)
+    panel.load(QssDocument.parse(qss))
+    panel.select_component("QPushButton")
+    panel.select_rule("QPushButton")
+
+    field = panel.fields()["background-color"]
+    assert field.mode == "gradient"
+    field.gradient.set_stop_color(1, QColor("#000000"))
+
+    assert panel.pending_count == 1
+    committed = panel.committed_text()
+    assert "stop:0 rgba(0, 113, 255, 255)" in committed
+    assert "stop:1 rgba(0, 0, 0, 255)" in committed
+    assert "color: #ffffff;" in committed
 
 
 # -- designer panel ----------------------------------------------------------
@@ -279,7 +535,10 @@ def test_finder_jumps_to_a_hover_rule_in_the_themes(registry: ThemeRegistry, qtb
 
     field = panel.fields()["border-bottom-color"]
     assert field.value() == declaration.value
-    assert field.mode == ("color" if parse_color(declaration.value) else "text")
+    expected = "color" if parse_color(declaration.value) else "text"
+    if parse_gradient(declaration.value) is not None:
+        expected = "gradient"
+    assert field.mode == expected
 
     # searching by value also finds it
     assert panel.find_property(declaration.value) is not None
@@ -350,6 +609,29 @@ def test_commit_writes_into_the_text_and_preview(window: MainWindow, qtbot) -> N
     reopened = MainWindow(ThemeRegistry(window.registry.root), theme_name=window.current_theme.name)
     qtbot.addWidget(reopened)
     assert "#00ff00" in reopened.stylesheet_text
+
+
+def test_pending_edits_reach_both_previews_before_the_commit(window: MainWindow, qtbot) -> None:
+    window.designer.select_component("QPushButton")
+    window.designer.select_rule("QPushButton")
+    _prop, field = first_colour_field(window.designer.fields())
+    on_disk = window.current_theme.stylesheet_path.read_text(encoding="utf-8")
+
+    field.set_value("#00ff00")
+
+    # the component sample follows at once, the gallery within the debounce
+    assert "#00ff00" in window.designer.sample_qss
+    qtbot.waitUntil(lambda: "#00ff00" in window.preview.styleSheet(), timeout=3000)
+
+    # nothing is committed yet: the file and the source editor still hold the old value
+    assert window.designer.pending_count == 1
+    assert "#00ff00" not in window.stylesheet_text
+    assert window.current_theme.stylesheet_path.read_text(encoding="utf-8") == on_disk
+
+    # discarding puts both previews back on the committed text
+    window.designer.clear_pending()
+    assert "#00ff00" not in window.designer.sample_qss
+    qtbot.waitUntil(lambda: "#00ff00" not in window.preview.styleSheet(), timeout=3000)
 
 
 def test_source_edits_refresh_the_designer(window: MainWindow) -> None:

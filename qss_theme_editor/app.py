@@ -7,6 +7,7 @@ Run it with ``qss-theme-editor`` (after ``pip install -e ".[editor]"``) or with
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
 from pathlib import Path
 
@@ -20,11 +21,13 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QMainWindow,
+    QMenu,
     QMessageBox,
     QPlainTextEdit,
     QScrollArea,
     QSplitter,
     QTabWidget,
+    QToolButton,
     QVBoxLayout,
     QWidget,
 )
@@ -33,6 +36,7 @@ from qss_themes import ThemeRegistry, ThemeNotFoundError, rewrite_urls
 from qss_theme_editor.designer import DesignerPanel
 from qss_theme_editor.preview import PreviewPanel
 from qss_theme_editor.qss_doc import QssDocument
+from qss_theme_editor.starter import starter_stylesheet
 
 __all__ = ["MainWindow", "main", "validate_qss", "PREVIEW_DELAY_MS"]
 
@@ -80,7 +84,7 @@ class MainWindow(QMainWindow):
         self._ask_before_discard = True
 
         self.setWindowTitle("QSS Theme Editor")
-        self.resize(1360, 820)
+        self.resize(1580, 960)
 
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
@@ -156,7 +160,7 @@ class MainWindow(QMainWindow):
         splitter.setStretchFactor(0, 1)
         splitter.setStretchFactor(1, 3)
         splitter.setStretchFactor(2, 3)
-        splitter.setSizes([230, 640, 530])
+        splitter.setSizes([220, 600, 760])
 
         self.setCentralWidget(splitter)
         self.statusBar().showMessage("Ready")
@@ -166,26 +170,58 @@ class MainWindow(QMainWindow):
         toolbar.setObjectName("toolbar")
         toolbar.setMovable(False)
 
+        self.library_menu = QMenu("Library", self)
+
         self.reload_action = QAction("Reload from disk", self)
         self.reload_action.setShortcut(QKeySequence.StandardKey.Refresh)
+        self.reload_action.setToolTip("Re-read the open theme from disk, dropping edits")
         self.reload_action.triggered.connect(self.reload_theme)
-        toolbar.addAction(self.reload_action)
+        self.library_menu.addAction(self.reload_action)
 
-        self.rename_action = QAction("Rename theme…", self)
-        self.rename_action.triggered.connect(self.rename_theme_dialog)
-        toolbar.addAction(self.rename_action)
+        self.export_all_action = QAction("Export all themes…", self)
+        self.export_all_action.setToolTip("Copy every theme into a folder of your choice")
+        self.export_all_action.triggered.connect(self.export_all_themes_dialog)
+        self.library_menu.addAction(self.export_all_action)
 
-        self.save_theme_action = QAction("Save theme", self)
+        self.theme_menu = QMenu("Theme", self)
+
+        self.create_action = QAction("Create new…", self)
+        self.create_action.setShortcut(QKeySequence.StandardKey.New)
+        self.create_action.setToolTip(
+            "Add a theme that already styles every supported component"
+        )
+        self.create_action.triggered.connect(self.create_theme_dialog)
+        self.theme_menu.addAction(self.create_action)
+        self.theme_menu.addSeparator()
+
+        self.save_theme_action = QAction("Save", self)
         self.save_theme_action.setShortcut(QKeySequence.StandardKey.Save)
         self.save_theme_action.setToolTip("Write the stylesheet into the theme file on disk")
         self.save_theme_action.triggered.connect(self.save_theme)
-        toolbar.addAction(self.save_theme_action)
+        self.theme_menu.addAction(self.save_theme_action)
+
+        self.rename_action = QAction("Rename…", self)
+        self.rename_action.triggered.connect(self.rename_theme_dialog)
+        self.theme_menu.addAction(self.rename_action)
 
         self.export_action = QAction("Export copy…", self)
         self.export_action.setShortcut(QKeySequence("Ctrl+Shift+S"))
         self.export_action.setToolTip("Write a standalone .qss somewhere else")
         self.export_action.triggered.connect(self.save_copy)
-        toolbar.addAction(self.export_action)
+        self.theme_menu.addAction(self.export_action)
+
+        self.library_button = self._menu_button(toolbar, self.library_menu)
+        self.theme_button = self._menu_button(toolbar, self.theme_menu)
+
+    def _menu_button(self, toolbar, menu: QMenu) -> QToolButton:
+        """Add ``menu`` to the toolbar as a drop-down button."""
+        button = QToolButton(toolbar)
+        button.setText(menu.title())
+        button.setMenu(menu)
+        button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+        toolbar.addWidget(button)
+        return button
 
     # -- theme handling -------------------------------------------------------
 
@@ -309,6 +345,72 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(f"Renamed {old_name} to {renamed.name}")
         return renamed.name
 
+    # -- creating -------------------------------------------------------------
+
+    def create_theme_dialog(self) -> str | None:
+        """Ask for a name and add a theme built from the starter stylesheet."""
+        name, accepted = QInputDialog.getText(self, "Create theme", "New theme name:")
+        if not accepted:
+            return None
+        try:
+            theme = self.registry.create(name, starter_stylesheet())
+        except (ValueError, OSError) as exc:
+            QMessageBox.warning(self, "Create failed", str(exc))
+            return None
+
+        self._populate_themes()
+        self.select_theme(theme.name)
+        self.statusBar().showMessage(
+            f"Created {theme.name} with "
+            f"{len(self.designer.component_names())} supported components"
+        )
+        return theme.name
+
+    # -- exporting ------------------------------------------------------------
+
+    def export_all_themes(self, directory: str | Path) -> list[Path]:
+        """Copy every theme directory into ``directory``; return the copies.
+
+        The open theme is written with the text in the editor, so exporting does
+        not silently leave unsaved edits behind.
+        """
+        root = Path(directory)
+        root.mkdir(parents=True, exist_ok=True)
+        written: list[Path] = []
+        for theme in self.registry:
+            destination = root / theme.name
+            if destination.resolve() == theme.directory.resolve():
+                # exporting into the live themes folder: nothing to copy
+                continue
+            shutil.copytree(theme.directory, destination, dirs_exist_ok=True)
+            written.append(destination)
+        if self.current_theme is not None and self._dirty:
+            target = root / self.current_theme.name / self.current_theme.stylesheet_path.name
+            with target.open("w", encoding="utf-8", newline="\n") as fh:
+                fh.write(self.stylesheet_text)
+        return written
+
+    def export_all_themes_dialog(self) -> list[Path] | None:
+        """Ask for a folder and export every theme into it."""
+        directory = QFileDialog.getExistingDirectory(
+            self, "Export all themes", str(self.registry.root)
+        )
+        if not directory:
+            return None
+        try:
+            written = self.export_all_themes(directory)
+        except OSError as exc:
+            QMessageBox.warning(self, "Export failed", str(exc))
+            return None
+
+        self.statusBar().showMessage(f"Exported {len(written)} themes to {directory}")
+        QMessageBox.information(
+            self,
+            "Export complete",
+            f"Exported {len(written)} themes to\n{directory}",
+        )
+        return written
+
     # -- editing --------------------------------------------------------------
 
     @property
@@ -347,9 +449,21 @@ class MainWindow(QMainWindow):
         self.designer.load(document, self._icon_refs())
 
     def _on_pending_changed(self, count: int) -> None:
+        """Mirror the pending values into both previews, before any commit."""
+        if self.current_theme is None:
+            return
+        self.designer.set_stylesheet(
+            rewrite_urls(
+                self.designer.committed_text(),
+                self.current_theme.directory,
+                strict=False,
+            )
+        )
+        self._timer.start()
         if count:
             self.statusBar().showMessage(
-                f"{count} pending change{'s' if count != 1 else ''} — press Commit to write them"
+                f"{count} pending change{'s' if count != 1 else ''} — "
+                "the previews show them, Commit writes them into the file"
             )
 
     def _commit_designer(self) -> None:
@@ -384,7 +498,9 @@ class MainWindow(QMainWindow):
         """Push the stylesheet to the preview gallery and the designer sample."""
         if self.current_theme is None:
             return
-        text = self.stylesheet_text
+        pending = self.designer.pending_count
+        # uncommitted edits win: the previews are how you judge them
+        text = self.designer.committed_text() if pending else self.stylesheet_text
         problem = validate_qss(text)
         qss = rewrite_urls(text, self.current_theme.directory, strict=False)
         self.preview.set_stylesheet(qss)
@@ -394,7 +510,12 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(f"Warning: {problem}")
         else:
             lines = text.count("\n") + 1
-            self.statusBar().showMessage(f"Preview updated — {lines} lines")
+            note = (
+                f" with {pending} pending change{'s' if pending != 1 else ''}"
+                if pending
+                else ""
+            )
+            self.statusBar().showMessage(f"Preview updated{note} — {lines} lines")
         self.preview_applied.emit()
 
     # -- saving ---------------------------------------------------------------

@@ -58,6 +58,55 @@ class ThemeRegistry:
         self.refresh()
         return self.require(theme.name)
 
+    def create(self, name: str, stylesheet: str, *, license: str = "MIT") -> Theme:
+        """Add a theme directory holding ``stylesheet``, then reload.
+
+        Writes ``<root>/<Name>/<Name>.qss`` plus a ``meta.json`` in the same
+        shape as the bundled themes, so the new theme is editable, savable and
+        loadable exactly like the rest. Raises ``ValueError`` for an unusable or
+        already-used name and ``FileExistsError`` if the directory is taken.
+        """
+        import hashlib
+        import json
+
+        from .rename import validate_theme_name
+
+        theme_name = validate_theme_name(name)
+        if self.get(theme_name) is not None:
+            raise ValueError(f"a theme named {theme_name!r} already exists")
+
+        directory = self._root / theme_name
+        if directory.exists():
+            raise FileExistsError(f"{directory} already exists")
+
+        text = stylesheet.replace("\r\n", "\n").replace("\r", "\n")
+        if not text.endswith("\n"):
+            text += "\n"
+        data = text.encode("utf-8")
+
+        directory.mkdir(parents=True)
+        qss_path = directory / f"{theme_name}.qss"
+        qss_path.write_bytes(data)
+        meta = {
+            "name": theme_name,
+            "slug": theme_name.lower(),
+            "stylesheet": qss_path.name,
+            "assets": [],
+            "icon_count": 0,
+            "duplicate_of": None,
+            "license": license,
+            "upstream": {},
+            "palette": None,
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "bytes": len(data),
+        }
+        (directory / "meta.json").write_bytes(
+            (json.dumps(meta, indent=2) + "\n").encode("utf-8")
+        )
+
+        self.refresh()
+        return self.require(theme_name)
+
     def rename(self, old: str, new: str) -> Theme:
         """Rename a theme on disk, then reload the registry.
 

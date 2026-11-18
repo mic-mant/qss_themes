@@ -1,0 +1,19 @@
+{
+  "name": "CorporateDark",
+  "slug": "corporatedark",
+  "stylesheet": "CorporateDark.qss",
+  "assets": [],
+  "icon_count": 0,
+  "duplicate_of": null,
+  "license": "Apache-2.0",
+  "upstream": {
+    "project": "video_barcode_gen",
+    "path": "video_barcode_gen/themes/corporate_dark.json",
+    "id": "corporate_dark",
+    "sha256": "77452569ebfd375196656e85000f0109a5329d97ee01a7a5deb928ab4a43c684",
+    "bytes": 2777
+  },
+  "palette": null,
+  "sha256": "a21a726ac1ed7c596ce91f9196a8896335c0345bda0f779961cdd6e78eebe3f3",
+  "bytes": 11838
+}

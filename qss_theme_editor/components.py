@@ -5,19 +5,24 @@ from __future__ import annotations
 from typing import Callable
 
 from PySide6.QtCore import QDate, Qt
+from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import (
     QCalendarWidget,
     QCheckBox,
+    QColorDialog,
     QComboBox,
     QDateEdit,
     QDateTimeEdit,
     QDial,
+    QDialogButtonBox,
     QDockWidget,
     QDoubleSpinBox,
+    QFileDialog,
     QFontComboBox,
     QFrame,
     QGroupBox,
     QHBoxLayout,
+    QKeySequenceEdit,
     QLCDNumber,
     QLabel,
     QLineEdit,
@@ -25,6 +30,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMenu,
     QMenuBar,
+    QMessageBox,
     QPlainTextEdit,
     QProgressBar,
     QPushButton,
@@ -39,6 +45,7 @@ from PySide6.QtWidgets import (
     QTableWidgetItem,
     QTabBar,
     QTabWidget,
+    QTextBrowser,
     QTextEdit,
     QTimeEdit,
     QToolBar,
@@ -139,6 +146,13 @@ def _plain_text_edit() -> QPlainTextEdit:
     edit.setPlainText("Sample plain text\nsecond line")
     edit.setMinimumHeight(90)
     return edit
+
+
+def _text_browser() -> QTextBrowser:
+    browser = QTextBrowser()
+    browser.setHtml("<p>Sample <b>rich text</b> content</p><p>Second paragraph</p>")
+    browser.setMinimumHeight(90)
+    return browser
 
 
 def _tab_widget() -> QTabWidget:
@@ -286,6 +300,10 @@ def _font_combo() -> QFontComboBox:
     return QFontComboBox()
 
 
+def _key_sequence_edit() -> QKeySequenceEdit:
+    return QKeySequenceEdit(QKeySequence("Ctrl+Shift+P"))
+
+
 def _calendar() -> QCalendarWidget:
     calendar = QCalendarWidget()
     calendar.setMinimumHeight(120)
@@ -307,6 +325,60 @@ def _container() -> QWidget:
     return holder
 
 
+def _dialog_button_box() -> QDialogButtonBox:
+    box = QDialogButtonBox(
+        QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+    )
+    return box
+
+
+def _message_box() -> QMessageBox:
+    box = QMessageBox()
+    box.setWindowFlags(Qt.WindowType.Widget)
+    box.setIcon(QMessageBox.Icon.Information)
+    box.setText("Sample message")
+    box.setInformativeText("A short explanation under the text.")
+    box.setStandardButtons(
+        QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel
+    )
+    return box
+
+
+def _scrollable(widget: QWidget, height: int = 200) -> QWidget:
+    """Wrap a large dialog so its size cannot stretch the designer panel."""
+    scroll = QScrollArea()
+    scroll.setWidgetResizable(True)
+    scroll.setWidget(widget)
+    scroll.setMinimumHeight(height)
+    return scroll
+
+
+def _color_dialog() -> QWidget:
+    dialog = QColorDialog()
+    dialog.setOptions(QColorDialog.ColorDialogOption.DontUseNativeDialog)
+    dialog.setWindowFlags(Qt.WindowType.Widget)
+    return _scrollable(dialog)
+
+
+def _file_dialog() -> QWidget:
+    dialog = QFileDialog()
+    dialog.setOptions(QFileDialog.Option.DontUseNativeDialog)
+    dialog.setWindowFlags(Qt.WindowType.Widget)
+    dialog.setFileMode(QFileDialog.FileMode.ExistingFile)
+    dialog.setNameFilter("Videos (*.mp4 *.mkv);;All files (*)")
+    return _scrollable(dialog)
+
+
+def _tool_tip() -> QWidget:
+    """Qt paints tooltips in their own window; show a stand-in that carries one."""
+    label = QLabel("Hover this sample to see the real QToolTip")
+    label.setWordWrap(True)
+    label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    label.setMinimumHeight(60)
+    label.setToolTip("A tooltip styled by the theme")
+    return label
+
+
 _FACTORIES: dict[str, Callable[[], QWidget]] = {
     "QWidget": _container,
     "QDialog": _container,
@@ -326,6 +398,7 @@ _FACTORIES: dict[str, Callable[[], QWidget]] = {
     "QProgressBar": _progress,
     "QScrollBar": _scrollbar,
     "QTextEdit": _text_edit,
+    "QTextBrowser": _text_browser,
     "QPlainTextEdit": _plain_text_edit,
     "QTabWidget": _tab_widget,
     "QTabBar": _tab_bar,
@@ -352,6 +425,12 @@ _FACTORIES: dict[str, Callable[[], QWidget]] = {
     "QToolBox": _tool_box,
     "QLCDNumber": _lcd,
     "QFontComboBox": _font_combo,
+    "QKeySequenceEdit": _key_sequence_edit,
+    "QDialogButtonBox": _dialog_button_box,
+    "QMessageBox": _message_box,
+    "QFileDialog": _file_dialog,
+    "QColorDialog": _color_dialog,
+    "QToolTip": _tool_tip,
     # abstract bases used by some themes: show a concrete relative instead
     "QAbstractButton": _button,
     "QAbstractSpinBox": _spin_box,

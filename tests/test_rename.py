@@ -57,9 +57,14 @@ def test_rename_rewrites_header_and_metadata(root: Path) -> None:
 
 
 def test_rename_updates_references_from_other_themes(root: Path) -> None:
-    assert read_meta(root / "MaterialDark")["duplicate_of"] == "ManjaroMix"
+    # no bundled theme duplicates another one any more, so make one in the copy
+    meta_path = root / "Ubuntu" / "meta.json"
+    meta = read_meta(root / "Ubuntu")
+    meta["duplicate_of"] = "ManjaroMix"
+    meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+
     rename_theme(root, "ManjaroMix", "Manjaro")
-    assert read_meta(root / "MaterialDark")["duplicate_of"] == "Manjaro"
+    assert read_meta(root / "Ubuntu")["duplicate_of"] == "Manjaro"
 
 
 def test_registry_rename_reloads_its_themes(root: Path) -> None:
@@ -69,7 +74,8 @@ def test_registry_rename_reloads_its_themes(root: Path) -> None:
     assert theme.name == "UbuntuFlat"
     assert "UbuntuFlat" in registry
     assert "Ubuntu" not in registry
-    assert len(registry) == 9
+    on_disk = [p for p in root.iterdir() if (p / "meta.json").is_file()]
+    assert len(registry) == len(on_disk)
     assert theme.stylesheet.startswith("/* UbuntuFlat - Qt Style Sheet")
 
 
