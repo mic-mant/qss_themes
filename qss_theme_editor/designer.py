@@ -1,14 +1,14 @@
 """Structured QSS designer: pick a component, edit its properties, commit.
 
 Every widget class the theme styles gets a component entry with a live sample and
-a form of controls: a colour swatch for colours, three controls (width, style,
-colour) for ``border``-style shorthands, a gradient editor (live preview, two
-draggable direction handles, a colour stop per row) for ``qlineargradient(...)``,
-a spin box for lengths, a combo box for enumerated keywords, an icon picker for
-``image: url(...)`` and a plain field for everything else. Edits stay pending until
-the user commits them; the app re-applies the pending text to both previews on
-every change, and a commit patches only the edited values into the stylesheet
-text and saves the theme file.
+a form of controls: a type selector listing the kinds the property accepts
+(colour, gradient, ``none``, a length, four sides, a keyword, an icon) over the
+editor for that kind, a colour swatch for colours, three controls (width, style,
+colour) for ``border``-style shorthands, and a gradient editor (live preview, two
+draggable direction handles, a colour stop per row) for ``qlineargradient(...)``.
+Edits stay pending until the user commits them; the app re-applies the pending
+text to both previews on every change, and a commit patches only the edited
+values into the stylesheet text and saves the theme file.
 """
 
 from __future__ import annotations
@@ -42,26 +42,33 @@ from qss_theme_editor.qss_doc import QssDocument, base_widget
 
 __all__ = [
     "BorderField",
+    "BoxField",
     "ColorField",
     "DesignerPanel",
     "GradientDirection",
     "GradientField",
     "GradientPreview",
     "GradientStop",
+    "KINDS",
+    "KIND_LABELS",
     "LinearGradient",
     "PropertyField",
     "format_color",
     "format_gradient",
+    "infer_kind",
+    "parse_box",
     "parse_color",
     "parse_gradient",
     "split_border",
 ]
 
 _RGB_RE = re.compile(
-    r"^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([\d.]+)\s*)?\)$",
+    r"^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([\d.]+%?)\s*)?\)$",
     re.IGNORECASE,
 )
-_NUMBER_RE = re.compile(r"^(-?\d+)\s*(px)?$", re.IGNORECASE)
+_NUMBER_RE = re.compile(r"^(-?\d+)\s*([a-z%]*)$", re.IGNORECASE)
+_BOX_RE = re.compile(r"^-?\d+\s*[a-z%]*(?:\s+-?\d+\s*[a-z%]*){0,3}$", re.IGNORECASE)
+_NUMBER_PART_RE = re.compile(r"(-?\d+)\s*([a-z%]*)", re.IGNORECASE)
 _URL_RE = re.compile(r"^url\(\s*(['\"]?)([^)'\"]+)\1\s*\)$", re.IGNORECASE)
 
 _GRADIENT_RE = re.compile(r"^qlineargradient\s*\((.*)\)$", re.IGNORECASE | re.DOTALL)
@@ -78,6 +85,135 @@ CHOICES: dict[str, tuple[str, ...]] = {
 BORDER_PROPERTIES = frozenset({"border", "border-top", "border-right", "border-bottom", "border-left"})
 BORDER_STYLES = ("none", "hidden", "solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset")
 
+#: Which kinds of value each property accepts, in the order the type selector
+#: shows them. A Qt "Brush" is a colour *or* a gradient (and ``none`` where the
+#: property can be cleared), which is why one property is edited several ways.
+KINDS: dict[str, tuple[str, ...]] = {
+    "background": ("color", "gradient", "none"),
+    "background-color": ("color", "gradient"),
+    "background-image": ("icon", "none"),
+    "alternate-background-color": ("color", "gradient"),
+    "selection-background-color": ("color", "gradient"),
+    "selection-color": ("color",),
+    "color": ("color",),
+    "border-color": ("color", "gradient"),
+    "border-top-color": ("color", "gradient"),
+    "border-right-color": ("color", "gradient"),
+    "border-bottom-color": ("color", "gradient"),
+    "border-left-color": ("color", "gradient"),
+    "gridline-color": ("color", "gradient"),
+    "outline-color": ("color",),
+    "border": ("border",),
+    "border-top": ("border",),
+    "border-right": ("border",),
+    "border-bottom": ("border",),
+    "border-left": ("border",),
+    "image": ("icon", "none"),
+    "border-image": ("icon", "none"),
+    "titlebar-close-icon": ("icon",),
+    "titlebar-normal-icon": ("icon",),
+    "padding": ("number", "box"),
+    "margin": ("number", "box"),
+    "border-width": ("number", "box"),
+    "border-radius": ("number", "box"),
+    "outline-radius": ("number", "box"),
+    "spacing": ("number",),
+    "width": ("number",),
+    "height": ("number",),
+    "min-width": ("number",),
+    "min-height": ("number",),
+    "max-width": ("number",),
+    "max-height": ("number",),
+    "font-size": ("number",),
+    "line-height": ("number",),
+    "padding-top": ("number",),
+    "padding-right": ("number",),
+    "padding-bottom": ("number",),
+    "padding-left": ("number",),
+    "margin-top": ("number",),
+    "margin-right": ("number",),
+    "margin-bottom": ("number",),
+    "margin-left": ("number",),
+    "border-top-width": ("number",),
+    "border-right-width": ("number",),
+    "border-bottom-width": ("number",),
+    "border-left-width": ("number",),
+    "border-top-left-radius": ("number",),
+    "border-top-right-radius": ("number",),
+    "border-bottom-left-radius": ("number",),
+    "border-bottom-right-radius": ("number",),
+    "font-weight": ("choice", "number"),
+    "border-style": ("choice",),
+    "font-style": ("choice",),
+    "text-align": ("choice",),
+    "background-repeat": ("choice",),
+}
+
+KIND_LABELS: dict[str, str] = {
+    "color": "Colour",
+    "gradient": "Gradient",
+    "none": "None",
+    "border": "Border",
+    "number": "Number",
+    "box": "Sides",
+    "choice": "Keyword",
+    "icon": "Image",
+    "text": "Text",
+}
+
+URL_PROPERTIES = frozenset(
+    {"image", "background-image", "border-image", "titlebar-close-icon", "titlebar-normal-icon"}
+)
+
+_WEIGHT_KEYWORDS = {400: "normal", 700: "bold"}
+
+
+def parse_box(value: str) -> list[tuple[int, str]] | None:
+    """One to four lengths (``0 8px 0 8px``) as ``(number, unit)`` pairs."""
+    text = value.strip()
+    if not text or _BOX_RE.match(text) is None:
+        return None
+    return [(int(number), unit.lower()) for number, unit in _NUMBER_PART_RE.findall(text)]
+
+
+def _alpha_byte(text: str) -> int | None:
+    """A QSS alpha as a 0-255 byte: ``128``, ``0.5`` or ``50%``."""
+    text = text.strip()
+    try:
+        if text.endswith("%"):
+            return round(max(0.0, min(1.0, float(text[:-1]) / 100)) * 255)
+        number = float(text)
+    except ValueError:
+        return None
+    # QSS alpha in rgba() is an integer 0-255; a decimal is a 0-1 fraction.
+    if "." in text:
+        return round(max(0.0, min(1.0, number)) * 255)
+    return max(0, min(255, round(number)))
+
+
+def infer_kind(prop: str, value: str) -> str:
+    """The kind ``value`` currently has for ``prop`` (the selector's default)."""
+    text = value.strip()
+    if not text:
+        return "text"
+    if _URL_RE.match(text) and prop in URL_PROPERTIES:
+        return "icon"
+    if parse_gradient(text) is not None:
+        return "gradient"
+    if prop in BORDER_PROPERTIES and split_border(text) is not None:
+        return "border"
+    if text.lower() == "none":
+        return "none"
+    if parse_color(text) is not None:
+        return "color"
+    if _NUMBER_RE.match(text):
+        return "number"
+    if parse_box(text) is not None:
+        return "box"
+    if prop in CHOICES:
+        return "choice"
+    return "text"
+
 
 def parse_color(value: str) -> QColor | None:
     """Parse ``#rgb``, ``#rrggbb``, ``#aarrggbb``, ``rgb()``/``rgba()`` or a name."""
@@ -88,8 +224,8 @@ def parse_color(value: str) -> QColor | None:
     if match:
         red, green, blue = (int(group) for group in match.groups()[:3])
         alpha = match.group(4)
-        alpha_value = 255 if alpha is None else max(0, min(255, round(float(alpha) * 255)))
-        if not all(0 <= channel <= 255 for channel in (red, green, blue)):
+        alpha_value = 255 if alpha is None else _alpha_byte(alpha)
+        if alpha_value is None or not all(0 <= channel <= 255 for channel in (red, green, blue)):
             return None
         return QColor(red, green, blue, alpha_value)
     color = QColor(text)
@@ -97,11 +233,14 @@ def parse_color(value: str) -> QColor | None:
 
 
 def format_color(color: QColor, template: str) -> str:
-    """Render ``color`` in the notation ``template`` used (rgba, rgb or hex)."""
+    """Render ``color`` in the notation ``template`` used (rgba, rgb or hex).
+
+    QSS spells ``rgba()`` alpha as 0-255 (``rgba(0, 113, 255, 100)`` is 39%
+    opaque), so the editor writes bytes there and hex or names elsewhere.
+    """
     lowered = template.strip().lower()
     if lowered.startswith("rgba"):
-        alpha = f"{color.alpha() / 255:.2f}".rstrip("0").rstrip(".")
-        return f"rgba({color.red()}, {color.green()}, {color.blue()}, {alpha})"
+        return f"rgba({color.red()}, {color.green()}, {color.blue()}, {color.alpha()})"
     if lowered.startswith("rgb("):
         return f"rgb({color.red()}, {color.green()}, {color.blue()})"
     if color.alpha() < 255:
@@ -161,57 +300,61 @@ def split_border(value: str) -> tuple[str, str, str] | None:
 
 
 class ColorField(QWidget):
-    """A swatch button plus a text field holding the colour value as written."""
+    """A swatch that opens the colour picker: no text copy of what it holds."""
 
     changed = Signal()
 
     def __init__(self, value: str = "", parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._template = value
+        self._value = value
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(4)
 
         self.swatch = QPushButton()
-        self.swatch.setFixedSize(24, 24)
+        self.swatch.setFixedSize(64, 22)
+        self.swatch.setCursor(Qt.CursorShape.PointingHandCursor)
         self.swatch.setToolTip("Pick a colour")
         self.swatch.clicked.connect(self._pick_color)
-
-        self.line = QLineEdit(value)
-        self.line.textChanged.connect(self._on_text_changed)
-
-        layout.addWidget(self.swatch)
-        layout.addWidget(self.line, 1)
+        layout.addWidget(self.swatch, 0)
+        layout.addStretch(1)
         self._update_swatch()
 
     def value(self) -> str:
-        return self.line.text().strip()
+        return self._value
 
     def set_value(self, text: str) -> None:
-        self.line.setText(text)
-        self._update_swatch()
-
-    def _on_text_changed(self) -> None:
+        self._value = text
+        self._template = text or self._template
         self._update_swatch()
         self.changed.emit()
 
     def _update_swatch(self) -> None:
-        color = parse_color(self.value())
+        color = parse_color(self._value)
         if color is None:
-            self.swatch.setStyleSheet("background: #cccccc; border: 1px solid #888;")
-            self.swatch.setToolTip("Not a colour value")
+            self.swatch.setStyleSheet(
+                "QPushButton { background: #cccccc; border: 1px solid #888; }"
+            )
+            self.swatch.setToolTip(f"{self._value or 'no colour'} (not a colour value)")
             return
         self.swatch.setStyleSheet(
-            "border: 1px solid #666; background: "
-            f"rgba({color.red()}, {color.green()}, {color.blue()}, {color.alpha()});"
+            "QPushButton { border: 1px solid #666; background: "
+            f"rgba({color.red()}, {color.green()}, {color.blue()}, {color.alpha()}); }}"
         )
-        self.swatch.setToolTip(color.name())
+        self.swatch.setToolTip(f"{self._value} — click to pick a colour")
 
     def _pick_color(self) -> None:
-        initial = parse_color(self.value()) or QColor("#ffffff")
-        chosen = QColorDialog.getColor(initial, self, "Pick a colour")
+        initial = parse_color(self._value) or QColor("#ffffff")
+        chosen = QColorDialog.getColor(
+            initial,
+            self,
+            "Pick a colour",
+            QColorDialog.ColorDialogOption.ShowAlphaChannel,
+        )
         if chosen.isValid():
-            self.set_value(format_color(chosen, self._template or "#000000"))
+            self._value = format_color(chosen, self._template or "#000000")
+            self._update_swatch()
             self.changed.emit()
 
 
@@ -334,11 +477,9 @@ class BorderField(QWidget):
     def focus_first(self) -> None:
         """Put the caret where the "Find" box expects it."""
         if self._colour_mode == "gradient":
-            self.gradient.raw.setFocus()
-            self.gradient.raw.selectAll()
+            self.gradient.focus_first()
         else:
-            self.color_field.line.setFocus()
-            self.color_field.line.selectAll()
+            self.color_field.swatch.setFocus()
 
 
 def _split_arguments(text: str) -> list[str]:
@@ -603,6 +744,7 @@ class GradientField(QWidget):
     def __init__(self, value: str = "", parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._gradient = parse_gradient(value)
+        self._text = value
         self._updating = False
 
         layout = QVBoxLayout(self)
@@ -644,13 +786,6 @@ class GradientField(QWidget):
         middle.addLayout(column, 1)
         layout.addLayout(middle)
 
-        self.raw = QLineEdit(value)
-        self.raw.setToolTip(
-            "The value as written; edit it and press Enter to reload the controls"
-        )
-        self.raw.editingFinished.connect(self._on_raw_edited)
-        layout.addWidget(self.raw)
-
         self._rebuild_stops()
         self._refresh()
 
@@ -658,11 +793,11 @@ class GradientField(QWidget):
 
     def value(self) -> str:
         if self._gradient is None:
-            return self.raw.text().strip()
+            return self._text
         return format_gradient(self._gradient)
 
     def set_value(self, text: str) -> None:
-        self.raw.setText(text)
+        self._text = text
         gradient = parse_gradient(text)
         if gradient is not None:
             self._gradient = gradient
@@ -820,7 +955,6 @@ class GradientField(QWidget):
             self.direction.set_gradient(self._gradient)
             if self._gradient is not None:
                 self.spread_combo.setCurrentText(self._gradient.spread)
-            self.raw.setText(self.value())
         finally:
             self._updating = False
 
@@ -864,27 +998,88 @@ class GradientField(QWidget):
         if chosen.isValid():
             self.set_stop_color(index, chosen)
 
-    def _on_raw_edited(self) -> None:
-        if self._updating:
-            return
-        text = self.raw.text().strip()
-        if not text:
-            return
-        gradient = parse_gradient(text)
-        if gradient is None:
-            self.raw.setToolTip("Not a linear gradient; the value is kept as written")
-            return
-        self.raw.setToolTip(
-            "The value as written; edit it and press Enter to reload the controls"
+    def focus_first(self) -> None:
+        """Put the caret on the gradient's direction canvas."""
+        self.direction.setFocus()
+
+
+class BoxField(QWidget):
+    """Four spin boxes for a one-to-four value length shorthand.
+
+    ``padding: 4px`` fills all four boxes with the same value; ``0 8px`` is
+    expanded to top/bottom and left/right. Rendering collapses equal sides back
+    to the shortest equivalent value, so untouched themes keep their notation.
+    """
+
+    changed = Signal()
+
+    def __init__(self, value: str = "", parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._suffixes = ["", "", "", ""]
+        self.spins: list[QSpinBox] = []
+
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(4)
+        for side in ("Top", "Right", "Bottom", "Left"):
+            spin = QSpinBox()
+            spin.setRange(-999, 999)
+            spin.setMaximumWidth(64)
+            spin.setToolTip(f"{side} length")
+            self.spins.append(spin)
+            layout.addWidget(spin)
+        self.unit = QLabel()
+        self.unit.setObjectName("boxUnit")
+        layout.addWidget(self.unit, 0)
+        layout.addStretch(1)
+
+        self.set_value(value)
+        for spin in self.spins:
+            spin.valueChanged.connect(self._on_changed)
+
+    def set_value(self, text: str) -> None:
+        parts = parse_box(text) or [(0, "")]
+        if len(parts) == 1:
+            parts = parts * 4
+        elif len(parts) == 2:
+            vertical, horizontal = parts
+            parts = [vertical, horizontal, vertical, horizontal]
+        elif len(parts) == 3:
+            top, horizontal, bottom = parts
+            parts = [top, horizontal, bottom, horizontal]
+        self._suffixes = [unit for _number, unit in parts]
+        units = set(self._suffixes)
+        self.unit.setText(self._suffixes[0] if len(units) == 1 else "")
+        for spin, (number, _unit) in zip(self.spins, parts):
+            spin.blockSignals(True)
+            spin.setValue(int(number))
+            spin.blockSignals(False)
+
+    def value(self) -> str:
+        top, right, bottom, left = (spin.value() for spin in self.spins)
+        suffixes = self._suffixes
+        if top == right == bottom == left:
+            return f"{top}{suffixes[0]}"
+        if top == bottom and right == left:
+            return f"{top}{suffixes[0]} {right}{suffixes[1]}"
+        return " ".join(
+            f"{number}{suffix}"
+            for number, suffix in zip((top, right, bottom, left), suffixes)
         )
-        self._gradient = gradient
-        self._rebuild_stops()
-        self._refresh()
+
+    def _on_changed(self) -> None:
         self.changed.emit()
 
 
 class PropertyField(QWidget):
-    """One editable QSS value, with a control suited to what it holds."""
+    """One QSS value: a type selector plus the control that kind needs.
+
+    The selector lists only the kinds the property accepts (``KINDS``) and
+    starts on the kind the value already has, so opening a theme never rewrites
+    its notation. Picking another kind rewrites the value into that notation and
+    swaps the editor; the text of each kind is remembered, so switching back
+    restores it instead of an approximation.
+    """
 
     changed = Signal()
 
@@ -897,121 +1092,263 @@ class PropertyField(QWidget):
     ) -> None:
         super().__init__(parent)
         self.property_name = prop
-        self._template = value
-        self._mode = "text"
+        self._icons = tuple(icons)
+        self._stash: dict[str, str] = {}
         self._suffix = ""
+        self._none_text = "none"
+        self._kind = infer_kind(prop, value)
+        kinds = KINDS.get(prop) or ()
+        if self._kind not in kinds:
+            kinds = kinds + (self._kind,)
+        self._kinds = kinds
+
         self.line: QLineEdit | None = None
         self.combo: QComboBox | None = None
         self.spin: QSpinBox | None = None
         self.color: ColorField | None = None
         self.border: BorderField | None = None
         self.gradient: GradientField | None = None
+        self.box: BoxField | None = None
 
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(4)
 
-        url_match = _URL_RE.match(value.strip())
-        number_match = _NUMBER_RE.match(value.strip())
-        border_parts = split_border(value) if prop in BORDER_PROPERTIES else None
-        gradient_value = parse_gradient(value)
+        self.kind_combo = QComboBox()
+        self.kind_combo.setObjectName("kindCombo")
+        self.kind_combo.setToolTip("The kind of value this property holds here")
+        self.kind_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+        self.kind_combo.setMaximumWidth(130)
+        for kind in self._kinds:
+            self.kind_combo.addItem(KIND_LABELS.get(kind, kind), kind)
+        self.kind_combo.setCurrentIndex(max(0, self.kind_combo.findData(self._kind)))
+        self.kind_combo.setVisible(len(self._kinds) > 1)
+        layout.addWidget(self.kind_combo, 0)
 
-        if url_match and prop == "image":
-            self._mode = "icon"
-            self.combo = QComboBox()
-            icons = tuple(icons)
-            for reference in icons:
-                self.combo.addItem(reference, reference)
-            current = url_match.group(2).strip()
-            if current not in icons:
-                self.combo.insertItem(0, current, current)
-            self.combo.setCurrentIndex(max(0, self.combo.findData(current)))
-            self.combo.currentIndexChanged.connect(self.changed)
-            layout.addWidget(self.combo, 1)
-        elif gradient_value is not None:
-            self._mode = "gradient"
-            self.gradient = GradientField(value)
-            self.gradient.changed.connect(self.changed)
-            layout.addWidget(self.gradient, 1)
-        elif border_parts is not None:
-            self._mode = "border"
-            self.border = BorderField(value)
-            self.border.changed.connect(self.changed)
-            layout.addWidget(self.border, 1)
-        elif parse_color(value) is not None:
-            self._mode = "color"
-            self.color = ColorField(value)
-            self.color.changed.connect(self.changed)
-            layout.addWidget(self.color, 1)
-        elif number_match:
-            self._mode = "number"
-            self._suffix = " px" if number_match.group(2) else ""
-            self.spin = QSpinBox()
-            self.spin.setRange(-999, 999)
-            self.spin.setSuffix(self._suffix)
-            self.spin.setValue(int(number_match.group(1)))
-            self.spin.valueChanged.connect(self.changed)
-            layout.addWidget(self.spin, 1)
-        elif prop in CHOICES:
-            self._mode = "choice"
-            self.combo = QComboBox()
-            self.combo.setEditable(True)
-            for option in CHOICES[prop]:
-                self.combo.addItem(option)
-            self.combo.setCurrentText(value)
-            self.combo.currentTextChanged.connect(self.changed)
-            layout.addWidget(self.combo, 1)
-        else:
-            self.line = QLineEdit(value)
-            self.line.textChanged.connect(self.changed)
-            layout.addWidget(self.line, 1)
+        self._host = QWidget()
+        self._host_layout = QHBoxLayout(self._host)
+        self._host_layout.setContentsMargins(0, 0, 0, 0)
+        self._host_layout.setSpacing(4)
+        layout.addWidget(self._host, 1)
 
-    # -- value ----------------------------------------------------------------
+        self._show_editor(self._kind, value)
+        self._stash[self._kind] = value
+        self.kind_combo.currentIndexChanged.connect(self._on_kind_changed)
+
+    # -- type -----------------------------------------------------------------
 
     @property
     def mode(self) -> str:
-        """Which control this field uses: icon, gradient, border, color, number, choice, text."""
-        return self._mode
+        """The editor in use: colour, gradient, border, box, number, choice, icon…"""
+        return self._kind
+
+    @property
+    def kind(self) -> str:
+        return self._kind
+
+    @property
+    def kinds(self) -> tuple[str, ...]:
+        """Every kind this property can be edited as."""
+        return self._kinds
+
+    def _show_editor(self, kind: str, text: str) -> None:
+        """Replace the inner editor with the widget ``kind`` needs."""
+        while self._host_layout.count():
+            item = self._host_layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.setParent(None)
+                widget.deleteLater()
+        self.line = self.combo = self.spin = None
+        self.color = self.border = self.gradient = self.box = None
+        self._kind = kind
+        self._suffix = ""
+
+        if kind == "color":
+            self.color = ColorField(text)
+            editor: QWidget = self.color
+        elif kind == "gradient":
+            self.gradient = GradientField(text)
+            editor = self.gradient
+        elif kind == "border":
+            self.border = BorderField(text)
+            editor = self.border
+        elif kind == "box":
+            self.box = BoxField(text)
+            editor = self.box
+        elif kind == "number":
+            match = _NUMBER_RE.match(text.strip())
+            self._suffix = (match.group(2) or "") if match else ""
+            self.spin = QSpinBox()
+            self.spin.setRange(-999, 999)
+            self.spin.setSuffix(f" {self._suffix}" if self._suffix else "")
+            self.spin.setValue(int(match.group(1)) if match else 0)
+            editor = self.spin
+        elif kind == "choice":
+            self.combo = QComboBox()
+            self.combo.setEditable(True)
+            for option in CHOICES.get(self.property_name, ()):
+                self.combo.addItem(option)
+            self.combo.setCurrentText(text)
+            editor = self.combo
+        elif kind == "icon":
+            match = _URL_RE.match(text.strip())
+            if self._icons:
+                self.combo = QComboBox()
+                for reference in self._icons:
+                    self.combo.addItem(reference, reference)
+                current = match.group(2).strip() if match else text.strip()
+                if current not in self._icons:
+                    self.combo.insertItem(0, current, current)
+                self.combo.setCurrentIndex(max(0, self.combo.findData(current)))
+                editor = self.combo
+            else:
+                self.line = QLineEdit(text)
+                editor = self.line
+        elif kind == "none":
+            self._none_text = "none"
+            label = QLabel(self._none_text)
+            label.setObjectName("noneValue")
+            label.setToolTip("Cleared: this property paints nothing")
+            editor = label
+        else:
+            self.line = QLineEdit(text)
+            editor = self.line
+
+        self._editor = editor
+        self._host_layout.addWidget(editor, 1)
+        if isinstance(editor, (ColorField, GradientField, BorderField, BoxField)):
+            editor.changed.connect(self._on_edited)
+        elif isinstance(editor, QComboBox):
+            if kind == "icon":
+                editor.currentIndexChanged.connect(self._on_edited)
+            else:
+                editor.currentTextChanged.connect(self._on_edited)
+        elif isinstance(editor, QSpinBox):
+            editor.valueChanged.connect(self._on_edited)
+        elif isinstance(editor, QLineEdit):
+            editor.textChanged.connect(self._on_edited)
+
+    def _on_kind_changed(self, index: int) -> None:
+        if index < 0:
+            return
+        kind = self.kind_combo.itemData(index)
+        if kind == self._kind:
+            return
+        current = self.value()
+        self._stash[self._kind] = current
+        text = self._stash.get(kind)
+        if text is None:
+            text = self.convert(kind, current)
+            self._stash[kind] = text
+        self._show_editor(kind, text)
+        self._on_edited()
+
+    # -- conversion -----------------------------------------------------------
+
+    def convert(self, kind: str, current: str) -> str:
+        """``current`` rewritten in ``kind``'s notation, as far as it makes sense."""
+        current = current.strip()
+        if kind == "color":
+            gradient = parse_gradient(current)
+            if gradient is not None and gradient.stops:
+                return format_color(gradient.stops[0].color, "#000000")
+            color = parse_color(current)
+            return format_color(color, "#000000") if color is not None else "#000000"
+        if kind == "gradient":
+            color = parse_color(current) or QColor("#808080")
+            stop = _format_gradient_color(color, "rgba(0, 0, 0, 255)")
+            return (
+                "qlineargradient(spread:pad, x1:0, y1:0, x2:0, y2:1, "
+                f"stop:0 {stop}, stop:1 {stop})"
+            )
+        if kind == "none":
+            return "none"
+        if kind == "number":
+            if self.property_name == "font-weight":
+                for number, keyword in _WEIGHT_KEYWORDS.items():
+                    if current.lower() == keyword:
+                        return str(number)
+            parts = parse_box(current)
+            if parts:
+                number, unit = parts[0]
+                return f"{number}{unit}"
+            match = _NUMBER_RE.match(current)
+            return f"{match.group(1)}{match.group(2) or ''}" if match else "0"
+        if kind == "box":
+            return current if parse_box(current) is not None else "0"
+        if kind == "choice":
+            match = _NUMBER_RE.match(current)
+            if match is not None and self.property_name == "font-weight":
+                number = int(match.group(1))
+                return _WEIGHT_KEYWORDS.get(number, str(number))
+            options = CHOICES.get(self.property_name) or (current,)
+            return current if current in options else options[0]
+        if kind == "icon":
+            icons = [ref for ref in self._icons if str(ref).lower().endswith(".svg")]
+            return f"url({icons[0]})" if icons else "none"
+        if kind == "border":
+            color = current if parse_color(current) is not None else "#000000"
+            return f"1px solid {color}"
+        return current
+
+    # -- value ----------------------------------------------------------------
 
     def value(self) -> str:
-        if self._mode == "icon" and self.combo is not None:
+        if self._kind == "icon" and self.combo is not None:
             reference = self.combo.currentData() or self.combo.currentText()
             return f"url({reference})"
-        if self._mode == "gradient" and self.gradient is not None:
+        if self._kind == "gradient" and self.gradient is not None:
             return self.gradient.value()
-        if self._mode == "border" and self.border is not None:
+        if self._kind == "border" and self.border is not None:
             return self.border.value()
-        if self._mode == "color" and self.color is not None:
+        if self._kind == "color" and self.color is not None:
             return self.color.value()
-        if self._mode == "number" and self.spin is not None:
+        if self._kind == "box" and self.box is not None:
+            return self.box.value()
+        if self._kind == "number" and self.spin is not None:
             return f"{self.spin.value()}{self._suffix}"
-        if self._mode == "choice" and self.combo is not None:
+        if self._kind == "choice" and self.combo is not None:
             return self.combo.currentText().strip()
+        if self._kind == "none":
+            return self._none_text
         if self.line is not None:
             return self.line.text().strip()
         return ""
 
     def set_value(self, text: str) -> None:
-        """Programmatically set the value (used by tests and resets)."""
-        if self._mode == "icon" and self.combo is not None:
-            match = _URL_RE.match(text.strip())
-            reference = match.group(2).strip() if match else text
-            index = self.combo.findData(reference)
-            if index < 0:
-                self.combo.insertItem(0, reference, reference)
-                index = 0
-            self.combo.setCurrentIndex(index)
-        elif self._mode == "border" and self.border is not None:
-            self.border.set_value(text)
-        elif self._mode == "color" and self.color is not None:
-            self.color.set_value(text)
-        elif self._mode == "number" and self.spin is not None:
-            match = _NUMBER_RE.match(text.strip())
-            self.spin.setValue(int(match.group(1)) if match else 0)
-        elif self._mode == "choice" and self.combo is not None:
-            self.combo.setCurrentText(text)
+        """Load ``text``, switching to the kind it belongs to (emits changed)."""
+        kind = infer_kind(self.property_name, text)
+        if kind not in self._kinds:
+            kind = self._kind
+        self._show_editor(kind, text)
+        self.kind_combo.blockSignals(True)
+        self.kind_combo.setCurrentIndex(max(0, self.kind_combo.findData(kind)))
+        self.kind_combo.blockSignals(False)
+        self._stash[kind] = text
+        self.changed.emit()
+
+    def _on_edited(self) -> None:
+        self._stash[self._kind] = self.value()
+        self.changed.emit()
+
+    def focus_editor(self) -> None:
+        """Focus the control that edits the current kind."""
+        if self.color is not None:
+            self.color.swatch.setFocus()
+        elif self.gradient is not None:
+            self.gradient.focus_first()
+        elif self.border is not None:
+            self.border.focus_first()
+        elif self.box is not None:
+            self.box.spins[0].setFocus()
+        elif self.spin is not None:
+            self.spin.setFocus()
+        elif self.combo is not None:
+            self.combo.setFocus()
         elif self.line is not None:
-            self.line.setText(text)
+            self.line.setFocus()
+            self.line.selectAll()
 
 
 class DesignerPanel(QWidget):
@@ -1211,18 +1548,7 @@ class DesignerPanel(QWidget):
             if index != declaration_index:
                 continue
             self.form_scroll.ensureWidgetVisible(field)
-            field.setFocus()
-            if field.color is not None:
-                field.color.line.setFocus()
-                field.color.line.selectAll()
-            elif field.gradient is not None:
-                field.gradient.raw.setFocus()
-                field.gradient.raw.selectAll()
-            elif field.border is not None:
-                field.border.focus_first()
-            elif field.line is not None:
-                field.line.setFocus()
-                field.line.selectAll()
+            field.focus_editor()
             return
 
     def component_names(self) -> list[str]:

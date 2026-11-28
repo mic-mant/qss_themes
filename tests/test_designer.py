@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (  # noqa: E402
     QColorDialog,
     QDialogButtonBox,
     QFileDialog,
+    QLineEdit,
     QMessageBox,
     QPushButton,
     QTextBrowser,
@@ -28,11 +29,13 @@ from qss_theme_editor.components import SUPPORTED_CLASSES, sample_widget  # noqa
 from qss_theme_editor.app import MainWindow  # noqa: E402
 from qss_theme_editor.designer import (  # noqa: E402
     BorderField,
+    ColorField,
     DesignerPanel,
     GradientField,
     PropertyField,
     format_color,
     format_gradient,
+    infer_kind,
     parse_color,
     parse_gradient,
     split_border,
@@ -204,14 +207,43 @@ def test_dialog_and_browser_samples_are_real_widgets(
 
 
 def test_colour_notations() -> None:
-    rgba = parse_color("rgba(10, 20, 30, 0.5)")
+    rgba = parse_color("rgba(10, 20, 30, 128)")
     assert rgba is not None
     assert (rgba.red(), rgba.green(), rgba.blue()) == (10, 20, 30)
-    assert format_color(rgba, "rgba(0, 0, 0, 0.4)") == "rgba(10, 20, 30, 0.5)"
+    assert rgba.alpha() == 128
+    assert format_color(rgba, "rgba(0, 0, 0, 128)") == "rgba(10, 20, 30, 128)"
     assert format_color(QColor("#ff0000"), "#000000") == "#ff0000"
     assert format_color(QColor("#ff0000"), "rgb(0, 0, 0)") == "rgb(255, 0, 0)"
     assert parse_color("qlineargradient(spread:pad, x1:0)") is None
     assert parse_color("") is None
+
+
+def test_rgba_alpha_is_the_qss_scale() -> None:
+    # QSS reads an integer rgba() alpha as 0-255: the theme's 100 is 39% opaque
+    # (Qt paints rgba(255, 0, 0, 128) as roughly half red over white).
+    colour = parse_color("rgba(0, 113, 255, 100)")
+    assert colour is not None
+    assert colour.alpha() == 100
+    assert parse_color("rgba(0, 113, 255, 50%)").alpha() == 128
+    assert format_color(colour, "rgba(0, 0, 0, 0)") == "rgba(0, 113, 255, 100)"
+
+
+def test_colour_field_has_no_text_copy(qtbot) -> None:
+    field = ColorField("#ff0000")
+    qtbot.addWidget(field)
+    assert field.value() == "#ff0000"
+    assert not field.findChildren(QLineEdit), "the swatch must not repeat its value as text"
+
+
+def test_gradient_field_has_no_text_copy(qtbot) -> None:
+    field = GradientField(GRADIENT)
+    qtbot.addWidget(field)
+    assert field.value() == GRADIENT
+    # spin boxes and the editable combo keep internal line edits; the gradient
+    # itself must not add a text copy of the value
+    assert not [
+        line for line in field.findChildren(QLineEdit) if line.parent() is field
+    ], "the gradient controls must not repeat the value"
 
 
 # -- border shorthands -------------------------------------------------------
@@ -339,13 +371,125 @@ def test_gradient_field_can_be_created_from_scratch(qtbot) -> None:
     qtbot.addWidget(field)
     field.set_stop_position(0, 0.25)
     assert "stop:0.25 #000000" in field.value()
-    # a pasted value replaces the controls
-    field.raw.setText("qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff0000, stop:1 #00ff00)")
-    field.raw.editingFinished.emit()
+    # loading another value replaces the controls
+    field.set_value(
+        "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff0000, stop:1 #00ff00)"
+    )
     assert field.value() == (
         "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff0000, stop:1 #00ff00)"
     )
     assert [colour.name() for colour in field.stop_colors()] == ["#ff0000", "#00ff00"]
+
+
+# -- type selector -----------------------------------------------------------
+
+
+def test_kind_selector_lists_what_the_property_accepts(qtbot) -> None:
+    field = PropertyField("background-color", GRADIENT)
+    qtbot.addWidget(field)
+    kinds = [field.kind_combo.itemData(index) for index in range(field.kind_combo.count())]
+    assert kinds == ["color", "gradient"]
+    assert field.mode == "gradient"
+    assert not field.kind_combo.isHidden()
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("color"))
+    assert field.mode == "color"
+    assert field.gradient is None and field.color is not None
+    assert field.value() == "#0071ff"
+
+    # going back restores the theme's own text, not a rebuilt one
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("gradient"))
+    assert field.mode == "gradient"
+    assert field.value() == GRADIENT
+
+
+def test_kind_selector_converts_between_keyword_and_number(qtbot) -> None:
+    field = PropertyField("font-weight", "bold")
+    qtbot.addWidget(field)
+    assert field.mode == "choice"
+    assert [field.kind_combo.itemData(index) for index in range(field.kind_combo.count())] == [
+        "choice",
+        "number",
+    ]
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("number"))
+    assert field.mode == "number"
+    assert field.value() == "700"
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("choice"))
+    assert field.mode == "choice"
+    assert field.value() == "bold"
+
+
+def test_kind_selector_switches_between_one_value_and_four(qtbot) -> None:
+    field = PropertyField("padding", "0 8px 0 8px")
+    qtbot.addWidget(field)
+    assert field.mode == "box"
+    assert field.value() == "0 8px"
+
+    field.box.spins[1].setValue(12)
+    field.box.spins[3].setValue(12)
+    assert field.value() == "0 12px"
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("number"))
+    assert field.mode == "number"
+    assert field.value() == "0"
+
+
+def test_kind_selector_offers_none_for_a_background(qtbot) -> None:
+    field = PropertyField("background", "#101010")
+    qtbot.addWidget(field)
+    kinds = [field.kind_combo.itemData(index) for index in range(field.kind_combo.count())]
+    assert kinds == ["color", "gradient", "none"]
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("none"))
+    assert field.mode == "none"
+    assert field.value() == "none"
+
+
+def test_kind_selector_keeps_a_theme_value_untouched(qtbot) -> None:
+    """Opening a theme must select its kind without rewriting the value."""
+    value = "rgba(0, 113, 255, 100)"
+    field = PropertyField("border-color", value)
+    qtbot.addWidget(field)
+    assert field.mode == "color"
+    assert field.value() == value
+
+
+def test_kind_switch_commits_the_new_notation(qtbot) -> None:
+    qss = (
+        "QPushButton {\n    background-color: "
+        "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff0000, stop:1 #00ff00);\n}\n"
+    )
+    panel = DesignerPanel()
+    qtbot.addWidget(panel)
+    panel.load(QssDocument.parse(qss))
+    panel.select_component("QPushButton")
+
+    field = panel.fields()["background-color"]
+    assert field.kind == "gradient"
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("color"))
+    assert panel.pending_count == 1
+    assert "background-color: #ff0000;" in panel.committed_text()
+
+    # back to the theme's own notation: the original text returns, nothing pending
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("gradient"))
+    assert panel.pending_count == 0
+    assert "background-color: qlineargradient(" in panel.committed_text()
+
+
+def test_infer_kind_matches_the_theme_notation() -> None:
+    assert infer_kind("background-color", "#000000") == "color"
+    assert infer_kind("background-color", GRADIENT) == "gradient"
+    assert infer_kind("background-color", "transparent") == "color"
+    assert infer_kind("background", "none") == "none"
+    assert infer_kind("border", "1px solid #FF00FF") == "border"
+    assert infer_kind("image", "url(icons/svg/checkbox-checked.svg)") == "icon"
+    assert infer_kind("padding", "4px") == "number"
+    assert infer_kind("padding", "0 8px 0 8px") == "box"
+    assert infer_kind("font-weight", "500") == "number"
+    assert infer_kind("font-weight", "bold") == "choice"
+    assert infer_kind("font-family", '"Segoe UI"') == "text"
 
 
 def test_border_property_can_hold_a_gradient(qtbot) -> None:

@@ -79,6 +79,11 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
+# Documentation: README.md is the only versioned Markdown file.
+# AGENTS.md and roadmap.md are local, gitignored working documents.
+*.md
+!README.md
+
 # IPython
 profile_default/
 ipython_config.py
