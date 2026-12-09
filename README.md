@@ -9,7 +9,7 @@ The curated stylesheets come from
 [hammam999/Enhanced-Qt-StyleSheets-Collection](https://github.com/hammam999/Enhanced-Qt-StyleSheets-Collection),
 an enhanced collection built on the original
 [GTRONICK/QSS](https://github.com/GTRONICK/QSS) by Jaime A. Quiroga P. Both are
-MIT licensed; see [themes/README.md](themes/README.md) for per-theme provenance,
+MIT licensed; see the Themes section below for per-theme provenance,
 checksums and attribution.
 
 ## Install
@@ -162,6 +162,19 @@ stylesheet applied.
 `Clear_Light`, `Corporate_Blue`, `Dark_Night`, `Grey`, `Green_Accents`,
 `Lime_Neon`, `MacOS`, `Sublime`, `The_Space`, `Ubuntu`.
 
+| Theme | Bytes | Icons | Icon color | Notes |
+| --- | ---: | ---: | --- | --- |
+| Clear_Light | 36 787 | 9 | `#000000` | SVG sub-controls |
+| Corporate_Blue | 11 839 | 0 | — | |
+| Dark_Night | 10 302 | 0 | — | |
+| Green_Accents | 16 739 | 11 | `#a9b7c6` | SVG sub-controls |
+| Grey | 18 462 | 0 | — | |
+| Lime_Neon | 12 497 | 0 | — | |
+| MacOS | 19 303 | 11 | `#272727` | SVG sub-controls |
+| Sublime | 11 830 | 0 | — | |
+| The_Space | 21 723 | 0 | — | |
+| Ubuntu | 18 839 | 11 | `#272727` | SVG sub-controls |
+
 `Corporate_Blue` and `Sublime` are the JSON themes of `video_barcode_gen`;
 `Dark_Night` is the inline `DARK_THEME_STYLESHEET` of `musicLO`. They are
 Apache-2.0 and `scripts/standardize.py` leaves them alone because their
@@ -211,6 +224,27 @@ in the attribution header, so the library keeps one of them (`Green_Accents`);
 `duplicate_of` in `meta.json` is still supported for genuinely duplicated
 themes.
 
+## Directory contract
+
+```
+<Theme>/
+  <Theme>.qss       standardized stylesheet (LF, UTF-8)
+  icons/svg/*.svg   assets referenced by url(...) in the stylesheet
+  meta.json         name, slug, assets, palette, sha256, license, duplicate_of
+```
+
+`url(...)` targets stay relative to the theme directory (`icons/svg/...`). Qt
+resolves relative `url()` paths against the process working directory, not
+against the `.qss` file, so the loader must rewrite them to absolute paths (or
+`QDir.setCurrent`) before applying the stylesheet.
+
+## License and attribution
+
+Both upstream projects are MIT licensed. The collection declares MIT in its
+README but ships no `LICENSE` file; the stylesheets are the work of
+**Jaime A. Quiroga P. (GTRONICK)** and were enhanced by **hammam999**. Keep
+these notices when redistributing.
+
 ## Standardization
 
 ```bash
@@ -221,7 +255,7 @@ python scripts/standardize.py --check  # exit 1 if not normalized
 Comments are replaced with one canonical header, whitespace is normalized to
 LF and four spaces, and SVG icons get a concrete colour instead of
 `currentColor` (which Qt paints black). Details and the per-theme palette are in
-[themes/README.md](themes/README.md).
+the Themes section above.
 
 ## Tests
 
