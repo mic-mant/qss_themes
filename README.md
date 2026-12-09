@@ -12,6 +12,20 @@ an enhanced collection built on the original
 MIT licensed; see the Themes section below for per-theme provenance,
 checksums and attribution.
 
+## Tech Stack & Architecture
+
+- **Library**: Python package `qss_themes`, which provides theme loading,
+  discovery, metadata and editing APIs.
+- **Theme data**: self-contained QSS theme directories under `themes/`, each
+  with a stylesheet, referenced SVG icons and metadata.
+- **Editor**: the separate `qss_theme_editor` package provides the visual Qt
+  editor and document model; PySide6 is installed through the optional `editor`
+  dependency group.
+- **Tests**: pytest and pytest-qt are installed through the optional `dev`
+  dependency group.
+- **Current declared minimums**: Python 3.10, PySide6 6.6 and pytest 8, as
+  specified by `pyproject.toml`.
+
 ## Install
 
 ```bash
