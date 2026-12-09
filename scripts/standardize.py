@@ -35,7 +35,7 @@ TAB = "    "
 PALETTES: dict[str, dict[str, str]] = {
     "Aqua": {"icon": "#000000", "inner": "#ececec"},
     "MacOS": {"icon": "#272727", "inner": "#ececec"},
-    "ManjaroMix": {"icon": "#a9b7c6", "inner": "#1e1d23"},
+    "Green_Accents": {"icon": "#a9b7c6", "inner": "#1e1d23"},
     "Ubuntu": {"icon": "#272727", "inner": "#f0f0f0"},
 }
 

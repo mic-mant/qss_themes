@@ -1,7 +1,7 @@
 {
-  "name": "NeonButtons",
-  "slug": "neonbuttons",
-  "stylesheet": "NeonButtons.qss",
+  "name": "Lime_Neon",
+  "slug": "lime_neon",
+  "stylesheet": "Lime_Neon.qss",
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
@@ -9,13 +9,13 @@
   "upstream": {
     "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
     "ref": "main",
-    "path": "NeonButtons.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/NeonButtons.qss",
+    "path": "Lime_Neon.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Lime_Neon.qss",
     "sha256": "d904c1513345db519cfb872bde455c9090e0a0c5fe1dfa25f7c61016c4401cfc",
     "bytes": 1932
   },
   "palette": null,
   "standardized": 1,
-  "sha256": "024932fe0db18ca89f6637a2e28507074074871b7ce35c2d8861c46b4c8a56f7",
-  "bytes": 12501
+  "sha256": "33b450396c0d10de404fc98bfae136e222c9f6ee076f4a9c24210d6f73d226cb",
+  "bytes": 12497
 }

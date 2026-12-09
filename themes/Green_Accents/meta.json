@@ -1,7 +1,7 @@
 {
-  "name": "ManjaroMix",
-  "slug": "manjaromix",
-  "stylesheet": "ManjaroMix.qss",
+  "name": "Green_Accents",
+  "slug": "green_accents",
+  "stylesheet": "Green_Accents.qss",
   "assets": [
     "icons/svg/checkbox-unchecked.svg",
     "icons/svg/checkbox-checked.svg",
@@ -21,8 +21,8 @@
   "upstream": {
     "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
     "ref": "main",
-    "path": "ManjaroMix.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/ManjaroMix.qss",
+    "path": "Green_Accents.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Green_Accents.qss",
     "sha256": "79ba6d2c70bc1e5388c8c490e197f024b07d5872723d11eb0f9e86baba570b4a",
     "bytes": 11184
   },
@@ -31,6 +31,6 @@
     "inner": "#1e1d23"
   },
   "standardized": 1,
-  "sha256": "3a2f44ae43ec35806b8837bba4f8d0060bffe424ee13169e392c98dd0fe1984f",
-  "bytes": 16733
+  "sha256": "19979234341dd504e59a0e2686e2c3b669d77193a25c01a62331d7465e2e39f0",
+  "bytes": 16739
 }

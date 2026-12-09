@@ -1,7 +1,7 @@
 {
-  "name": "ElegantDark",
-  "slug": "elegantdark",
-  "stylesheet": "ElegantDark.qss",
+  "name": "Grey",
+  "slug": "grey",
+  "stylesheet": "Grey.qss",
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
@@ -9,13 +9,13 @@
   "upstream": {
     "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
     "ref": "main",
-    "path": "ElegantDark.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/ElegantDark.qss",
+    "path": "Grey.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Grey.qss",
     "sha256": "f5f15c9027c44d54ee8e35b8187650f59ce0bd59c35379a8f51157f0443a3c82",
     "bytes": 7630
   },
   "palette": null,
   "standardized": 1,
-  "sha256": "b5265d1b93ce93d427282fa7a3a37e8be5fee1b85e81fb5ba395c50ce5e7df81",
-  "bytes": 18476
+  "sha256": "3b0c757a703d41db352fb00b15b4af90ad8826866f5662b930011850779b8005",
+  "bytes": 18462
 }

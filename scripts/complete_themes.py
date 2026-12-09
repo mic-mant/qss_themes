@@ -1,8 +1,7 @@
 """Give every theme the component rules it is missing.
 
 The bundled themes come from different sources and started life as partial
-stylesheets: NeonButtons only styles buttons, ConsoleStyle a handful of
-containers. An app that lets the user switch themes needs every theme to style
+stylesheets: Lime_Neon only styles buttons. An app that lets the user switch themes needs every theme to style
 every component, otherwise the widgets a theme never mentions fall back to the
 platform look and the window ends up half skinned.
 
@@ -176,7 +175,7 @@ def most_saturated(flattened: Iterable[tuple[str, str, str]], base: str) -> str 
 def neutral_border(flattened: Iterable[tuple[str, str, str]], base: str) -> str:
     """A border colour that reads as a divider, not as an accent.
 
-    Some themes draw coloured borders on buttons (ManjaroMix has a green one);
+    Some themes draw coloured borders on buttons (Green_Accents has a green one);
     using that for every panel and input would turn the skin neon, so saturated
     candidates are skipped in favour of a neutral one or a derived shade.
     """

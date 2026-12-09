@@ -231,7 +231,7 @@ class MainWindow(QMainWindow):
         for theme in self.registry:
             item = QListWidgetItem(theme.name)
             item.setData(Qt.ItemDataRole.UserRole, theme.name)
-            note = " (same rules as ManjaroMix)" if theme.duplicate_of else ""
+            note = f" (same rules as {theme.duplicate_of})" if theme.duplicate_of else ""
             item.setToolTip(f"{theme.name}{note}\n{theme.directory}")
             self.theme_list.addItem(item)
         self.theme_list.blockSignals(False)

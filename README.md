@@ -64,8 +64,8 @@ provenance through `theme.meta`, `theme.license`, `theme.duplicate_of` and
 Renaming and in-place edits update every reference:
 
 ```python
-registry.rename("ManjaroMix", "Manjaro")      # directory, .qss, header, meta
-rename_theme(root, "Aqua", "AquaFresh")      # same, without a registry
+registry.rename("Green_Accents", "Manjaro")      # directory, .qss, header, meta
+rename_theme(root, "Clear_Light", "AquaFresh")   # same, without a registry
 registry.save("MacOS", edited_qss)           # write in place + refresh the checksum
 ```
 
@@ -75,7 +75,7 @@ Applying a theme needs a Qt binding (PySide6, PyQt6 or PyQt5).
 
 ```bash
 qss-theme-editor                        # or: python -m qss_theme_editor
-qss-theme-editor --theme ManjaroMix     # start on a given theme (name or slug)
+qss-theme-editor --theme Green_Accents     # start on a given theme (name or slug)
 qss-theme-editor --themes-dir themez    # browse another directory of themes
 ```
 
@@ -159,11 +159,11 @@ stylesheet applied.
 
 ## Themes
 
-`Aqua`, `ConsoleStyle`, `CorporateDark`, `ElegantDark`, `MacOS`, `ManjaroMix`,
-`musicLO_1`, `NeonButtons`, `SublimeDark`, `Ubuntu`, `the_space`.
+`Clear_Light`, `Corporate_Blue`, `Dark_Night`, `Grey`, `Green_Accents`,
+`Lime_Neon`, `MacOS`, `Sublime`, `The_Space`, `Ubuntu`.
 
-`CorporateDark` and `SublimeDark` are the JSON themes of `video_barcode_gen`;
-`musicLO_1` is the inline `DARK_THEME_STYLESHEET` of `musicLO`. They are
+`Corporate_Blue` and `Sublime` are the JSON themes of `video_barcode_gen`;
+`Dark_Night` is the inline `DARK_THEME_STYLESHEET` of `musicLO`. They are
 Apache-2.0 and `scripts/standardize.py` leaves them alone because their
 attribution belongs to those projects.
 
@@ -177,7 +177,7 @@ python scripts/complete_themes.py --check  # exit 1 while any theme has a gap
 
 The appended rules use the theme's own palette (base, panel, field, text,
 border, accent, inferred from existing rules), so a partial stylesheet such as
-`NeonButtons` grows into a full skin instead of a mismatched one. A class counts
+`Lime_Neon` grows into a full skin instead of a mismatched one. A class counts
 as supported only when the theme has a plain base rule for it: styling just
 `QLabel#title` leaves other labels on the platform palette. Sub-control rules
 (`::tab`, `::handle`, `::section`, `::indicator`, `::pane`, `::chunk`) always
@@ -196,7 +196,7 @@ The Windows 11 style paints the current row with `QPalette::Accent` and adds a
 2 px accent bar beside the current tree row, ignoring
 `selection-background-color` in both cases. The appended `::item:selected` and
 `::branch:selected` backgrounds take that painting back, so a theme with an
-accent different from its selection colour (`Aqua`, `the_space`) no longer shows
+accent different from its selection colour (`Clear_Light`, `The_Space`) no longer shows
 the desktop green. That style also underlines a focused text field with the
 accent when the field has no frame of its own: `QLineEdit`, `QTextEdit`,
 `QPlainTextEdit`, the spin and date editors and both combo boxes get a 1 px
@@ -205,9 +205,9 @@ frame in the theme's border colour when missing one.
 Two parts cannot be fixed from a stylesheet: the label Qt draws over a filled
 progress bar uses the palette's highlighted text, and some styles draw a 1 px
 base line under a tab bar (an app can turn it off with
-`tab_bar.setDrawBase(False)`). Upstream ships `ManjaroMix.qss` and
+`tab_bar.setDrawBase(False)`). Upstream ships `Green_Accents.qss` and
 `MaterialDark.qss` with the same rules: after standardization they differed only
-in the attribution header, so the library keeps one of them (`ManjaroMix`);
+in the attribution header, so the library keeps one of them (`Green_Accents`);
 `duplicate_of` in `meta.json` is still supported for genuinely duplicated
 themes.
 

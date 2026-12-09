@@ -26,24 +26,24 @@ def read_meta(theme_dir: Path) -> dict:
 
 
 def test_rename_moves_directory_and_stylesheet(root: Path) -> None:
-    new_dir = rename_theme(root, "ManjaroMix", "Manjaro")
+    new_dir = rename_theme(root, "Green_Accents", "Manjaro")
 
     assert new_dir == root / "Manjaro"
-    assert not (root / "ManjaroMix").exists()
+    assert not (root / "Green_Accents").exists()
     assert (root / "Manjaro" / "Manjaro.qss").is_file()
-    assert not (root / "Manjaro" / "ManjaroMix.qss").exists()
+    assert not (root / "Manjaro" / "Green_Accents.qss").exists()
     # assets stay where they are, still referenced relatively
     assert (root / "Manjaro" / "icons" / "svg" / "dropdown.svg").is_file()
 
 
 def test_rename_rewrites_header_and_metadata(root: Path) -> None:
-    rename_theme(root, "ManjaroMix", "Manjaro")
+    rename_theme(root, "Green_Accents", "Manjaro")
     qss = root / "Manjaro" / "Manjaro.qss"
     text = qss.read_text(encoding="utf-8")
 
     assert text.startswith("/* Manjaro - Qt Style Sheet")
     assert "(Manjaro.qss)" in text
-    assert "ManjaroMix" not in text
+    assert "Green_Accents" not in text
 
     meta = read_meta(root / "Manjaro")
     assert meta["name"] == "Manjaro"
@@ -60,10 +60,10 @@ def test_rename_updates_references_from_other_themes(root: Path) -> None:
     # no bundled theme duplicates another one any more, so make one in the copy
     meta_path = root / "Ubuntu" / "meta.json"
     meta = read_meta(root / "Ubuntu")
-    meta["duplicate_of"] = "ManjaroMix"
+    meta["duplicate_of"] = "Green_Accents"
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
-    rename_theme(root, "ManjaroMix", "Manjaro")
+    rename_theme(root, "Green_Accents", "Manjaro")
     assert read_meta(root / "Ubuntu")["duplicate_of"] == "Manjaro"
 
 
@@ -82,7 +82,7 @@ def test_registry_rename_reloads_its_themes(root: Path) -> None:
 @pytest.mark.parametrize("name", ["", "  ", "with space", "bad/name", "1starts", "Qss.qss"])
 def test_invalid_names_are_rejected(root: Path, name: str) -> None:
     with pytest.raises(ValueError):
-        rename_theme(root, "Aqua", name)
+        rename_theme(root, "Clear_Light", name)
 
 
 def test_unknown_theme_is_rejected(root: Path) -> None:
@@ -92,12 +92,12 @@ def test_unknown_theme_is_rejected(root: Path) -> None:
 
 def test_existing_target_is_refused(root: Path) -> None:
     with pytest.raises(FileExistsError):
-        rename_theme(root, "Aqua", "MacOS")
+        rename_theme(root, "Clear_Light", "MacOS")
 
 
 def test_unchanged_name_is_refused(root: Path) -> None:
     with pytest.raises(ValueError):
-        rename_theme(root, "Aqua", "Aqua")
+        rename_theme(root, "Clear_Light", "Clear_Light")
 
 
 def test_validate_theme_name_trims() -> None:

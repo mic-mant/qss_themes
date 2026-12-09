@@ -1,7 +1,7 @@
 {
-  "name": "Aqua",
-  "slug": "aqua",
-  "stylesheet": "Aqua.qss",
+  "name": "Clear_Light",
+  "slug": "clear_light",
+  "stylesheet": "Clear_Light.qss",
   "assets": [
     "icons/svg/dropdown.svg",
     "icons/svg/arrow-right.svg",
@@ -19,8 +19,8 @@
   "upstream": {
     "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
     "ref": "main",
-    "path": "Aqua.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Aqua.qss",
+    "path": "Clear_Light.qss",
+    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Clear_Light.qss",
     "sha256": "33fd07a3677613cd853f2ed82307436165b07aa7fb8c7a27341368ba55b25183",
     "bytes": 31563
   },
@@ -29,6 +29,6 @@
     "inner": "#ececec"
   },
   "standardized": 1,
-  "sha256": "9e701e625887fd1f052f8561984840059956c450fb6732ef2e779cf911a148e9",
-  "bytes": 36773
+  "sha256": "b04a6dc6bf42a05b07c89a0c83f0f1a3ba281173a1a3c7f229df2856c6d3b8d6",
+  "bytes": 36787
 }
