@@ -23,8 +23,8 @@ checksums and attribution.
   dependency group.
 - **Tests**: pytest and pytest-qt are installed through the optional `dev`
   dependency group.
-- **Current declared minimums**: Python 3.10, PySide6 6.6 and pytest 8, as
-  specified by `pyproject.toml`.
+- **Minimums**: Python 3.12, PySide6 6.7 and pytest 8.2, as specified by
+  `pyproject.toml`.
 
 ## Install
 

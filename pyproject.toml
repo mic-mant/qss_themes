@@ -7,7 +7,7 @@ name = "qss-themes"
 version = "0.1.0"
 description = "Eight curated Qt Style Sheets, normalized, with a small Python API and a live visual editor"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "mic-mant" }]
 keywords = ["qt", "qss", "qtstylesheet", "themes", "pyside6", "pyqt6"]
@@ -16,16 +16,14 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Software Development :: User Interfaces",
 ]
 dependencies = []
 
 [project.optional-dependencies]
-editor = ["PySide6>=6.6"]
-dev = ["pytest>=8", "pytest-qt>=4.4"]
+editor = ["PySide6>=6.7"]
+dev = ["pytest>=8.2", "pytest-qt>=4.4"]
 
 [project.scripts]
 qss-theme-editor = "qss_theme_editor.app:main"
