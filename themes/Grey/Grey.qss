@@ -196,7 +196,7 @@ QListView {
     color: rgb(255,255,255);
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: rgb(187, 187, 187);
-    selection-color: rgb(255,255,255);
+    selection-color: rgb(0,0,0);
 }
 
 QListWidget {
@@ -205,7 +205,7 @@ QListWidget {
     color: rgb(255,255,255);
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: rgb(187, 187, 187);
-    selection-color: rgb(255,255,255);
+    selection-color: rgb(0,0,0);
 }
 
 QMessageBox {
@@ -348,7 +348,7 @@ QTableView {
     color: rgb(255,255,255);
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: rgb(187, 187, 187);
-    selection-color: rgb(255,255,255);
+    selection-color: rgb(0,0,0);
 }
 
 QTableWidget {
@@ -357,7 +357,7 @@ QTableWidget {
     color: rgb(255,255,255);
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: rgb(187, 187, 187);
-    selection-color: rgb(255,255,255);
+    selection-color: rgb(0,0,0);
 }
 
 QTextBrowser {
@@ -436,7 +436,7 @@ QTreeView {
     color: rgb(255,255,255);
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: rgb(187, 187, 187);
-    selection-color: rgb(255,255,255);
+    selection-color: rgb(0,0,0);
 }
 
 QTreeWidget {
@@ -445,7 +445,7 @@ QTreeWidget {
     color: rgb(255,255,255);
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: rgb(187, 187, 187);
-    selection-color: rgb(255,255,255);
+    selection-color: rgb(0,0,0);
 }
 
 QWidget {
@@ -510,7 +510,7 @@ QPushButton:disabled{
     border-style: solid;
     color: rgb(0, 0, 0);
     padding: 2px;
-    background-color: qlineargradient(spread:pad, x1:0.5, y1:1, x2:0.5, y2:0, stop:0 rgba(57, 57, 57, 255), stop:1 rgba(77, 77, 77, 255));
+    background-color: qlineargradient(spread:pad, x1:0.5, y1:1, x2:0.5, y2:0, stop:0 rgba(190, 190, 190, 255), stop:1 rgba(215, 215, 215, 255));
 }
 QLineEdit {
     border-width: 1px; border-radius: 4px;
@@ -674,32 +674,32 @@ QPushButton:default {
 
 QListView::item:selected {
     background-color: rgb(187, 187, 187);
-    color: rgb(255,255,255);
+    color: rgb(0,0,0);
 }
 
 QListWidget::item:selected {
     background-color: rgb(187, 187, 187);
-    color: rgb(255,255,255);
+    color: rgb(0,0,0);
 }
 
 QTableView::item:selected {
     background-color: rgb(187, 187, 187);
-    color: rgb(255,255,255);
+    color: rgb(0,0,0);
 }
 
 QTableWidget::item:selected {
     background-color: rgb(187, 187, 187);
-    color: rgb(255,255,255);
+    color: rgb(0,0,0);
 }
 
 QTreeView::item:selected {
     background-color: rgb(187, 187, 187);
-    color: rgb(255,255,255);
+    color: rgb(0,0,0);
 }
 
 QTreeWidget::item:selected {
     background-color: rgb(187, 187, 187);
-    color: rgb(255,255,255);
+    color: rgb(0,0,0);
 }
 
 QTreeView::branch:selected {

@@ -129,7 +129,7 @@ QListView {
     color: #a9b7c6;
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: #f39c12;
-    selection-color: #a9b7c6;
+    selection-color: #101010;
 }
 
 QListWidget {
@@ -138,7 +138,7 @@ QListWidget {
     color: #a9b7c6;
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: #f39c12;
-    selection-color: #a9b7c6;
+    selection-color: #101010;
 }
 
 QMessageBox {
@@ -253,7 +253,7 @@ QTableView {
     color: #a9b7c6;
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: #f39c12;
-    selection-color: #a9b7c6;
+    selection-color: #101010;
 }
 
 QTableWidget {
@@ -262,7 +262,7 @@ QTableWidget {
     color: #a9b7c6;
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: #f39c12;
-    selection-color: #a9b7c6;
+    selection-color: #101010;
 }
 
 QTextBrowser {
@@ -299,7 +299,7 @@ QTreeView {
     color: #a9b7c6;
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: #f39c12;
-    selection-color: #a9b7c6;
+    selection-color: #101010;
 }
 
 QTreeWidget {
@@ -308,7 +308,7 @@ QTreeWidget {
     color: #a9b7c6;
     border: 1px solid rgb(58, 58, 58);
     selection-background-color: #f39c12;
-    selection-color: #a9b7c6;
+    selection-color: #101010;
 }
 
 QWidget {
@@ -424,7 +424,7 @@ QLineEdit {
     color: #a9b7c6;
     background:#000000;
     selection-background-color:#e67e22;
-    selection-color: #FFFFFF;
+    selection-color: #101010;
 }
 QLabel {
     color: #a9b7c6;
@@ -500,7 +500,7 @@ QMenu::item {
     background-color:#000000;
 }
 QTabWidget {
-    color:rgb(0,0,0);
+    color:#a9b7c6;
     background-color:#000000;
 }
 QTabWidget::pane {
@@ -565,7 +565,7 @@ QCheckBox::indicator:checked {
     border-style:solid;
     border-width: 1px;
     border-color: #e67e22;
-    color: #a9b7c6;
+    color: #101010;
     background-color: #e67e22;
 }
 QCheckBox::indicator:unchecked {
@@ -590,7 +590,7 @@ QRadioButton::indicator:checked {
     border-radius:5px;
     border-width: 1px;
     border-color: #e67e22;
-    color: #a9b7c6;
+    color: #101010;
     background-color: #e67e22;
 }
 QRadioButton::indicator:!checked {
@@ -917,32 +917,32 @@ QPushButton:default {
 
 QListView::item:selected {
     background-color: #f39c12;
-    color: #a9b7c6;
+    color: #101010;
 }
 
 QListWidget::item:selected {
     background-color: #f39c12;
-    color: #a9b7c6;
+    color: #101010;
 }
 
 QTableView::item:selected {
     background-color: #f39c12;
-    color: #a9b7c6;
+    color: #101010;
 }
 
 QTableWidget::item:selected {
     background-color: #f39c12;
-    color: #a9b7c6;
+    color: #101010;
 }
 
 QTreeView::item:selected {
     background-color: #f39c12;
-    color: #a9b7c6;
+    color: #101010;
 }
 
 QTreeWidget::item:selected {
     background-color: #f39c12;
-    color: #a9b7c6;
+    color: #101010;
 }
 
 QTreeView::branch:selected {

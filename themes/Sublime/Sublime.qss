@@ -155,7 +155,7 @@ QKeySequenceEdit QLineEdit {
 
 QLCDNumber {
     background-color: #3e3d32;
-    color: #75715e;
+    color: #f8f8f2;
 }
 
 QLabel {
@@ -297,7 +297,7 @@ QTabBar::tab {
 
 QTabBar::tab:selected {
     background-color: #3e3d32;
-    color: #75715e;
+    color: #f8f8f2;
 }
 
 QTabWidget {
@@ -557,7 +557,7 @@ QPushButton:hover {
 
 QPushButton:disabled {
     background: #302f2a;
-    color: #77776d;
+    color: #f8f8f2;
     border-color: #3e3d32;
 }
 

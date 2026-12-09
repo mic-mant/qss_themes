@@ -379,12 +379,12 @@ QPushButton:disabled{
     border-left-color: qlineargradient(spread:pad, x1:0, y1:0.5, x2:1, y2:0.5, stop:0 rgb(227, 227, 227), stop:1 rgb(217, 217, 217));
     border-bottom-color: qlineargradient(spread:pad, x1:0.5, y1:1, x2:0.5, y2:0, stop:0 rgb(215, 215, 215), stop:1 rgb(222, 222, 222));
     border-width: 1px;
-    border-radius: 5px;
-    color: #808086;
-    padding: 2px;
-    background-color: rgb(142,142,142);
-}
-QLineEdit {
+       border-radius: 5px;
+       color: #222222;
+       padding: 2px;
+       background-color: rgb(142,142,142);
+   }
+   QLineEdit {
     border-width: 1px; border-radius: 4px;
     border-style: solid;
     border-color: qlineargradient(spread:pad, x1:0.5, y1:1, x2:0.5, y2:0, stop:0 rgba(0, 113, 255, 255), stop:1 rgba(91, 171, 252, 255));
@@ -397,7 +397,7 @@ QLCDNumber {
 }
 QProgressBar {
     text-align: center;
-    color: rgb(240, 240, 240);
+    color: rgb(40, 40, 40);
     border-width: 1px;
     border-radius: 10px;
     border-color: rgb(230, 230, 230);
@@ -450,7 +450,7 @@ QMenu::item {
 }
 QTabWidget {
     color:rgb(0,0,0);
-    background-color:#000000;
+    background-color:#eaeaea;
 }
 QTabWidget::pane {
         border-color: rgb(223,223,223);
@@ -579,7 +579,7 @@ QRadioButton::indicator:checked {
     border-radius:5px;
     border-width: 1px;
     border-color: qlineargradient(spread:pad, x1:0.5, y1:1, x2:0.5, y2:0, stop:0 rgba(0, 113, 255, 255), stop:1 rgba(91, 171, 252, 255));
-    color: #a9b7c6;
+    color: #ffffff;
     background-color: qlineargradient(spread:pad, x1:0.5, y1:1, x2:0.5, y2:0, stop:0 rgba(0, 113, 255, 255), stop:1 rgba(91, 171, 252, 255));
 }
 QRadioButton::indicator:!checked {
@@ -1164,7 +1164,7 @@ QWidget:focus {
 }
 
 QWidget:disabled {
-    color: #808086;
+    color: #222222;
     background-color: rgba(200, 200, 200, 100);
 }
 

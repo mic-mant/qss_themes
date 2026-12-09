@@ -214,7 +214,7 @@ QListView {
     color: #d3dae3;
     border: 1px solid #2e2c37;
     selection-background-color: #C0DB50;
-    selection-color: #d3dae3;
+    selection-color: #201e29;
 }
 
 QListWidget {
@@ -223,7 +223,7 @@ QListWidget {
     color: #d3dae3;
     border: 1px solid #2e2c37;
     selection-background-color: #C0DB50;
-    selection-color: #d3dae3;
+    selection-color: #201e29;
 }
 
 QMainWindow {
@@ -242,7 +242,7 @@ QMenu::item {
 
 QMenu::item:selected {
     background-color: #C0DB50;
-    color: #d3dae3;
+    color: #201e29;
 }
 
 QMenuBar {
@@ -257,6 +257,7 @@ QMenuBar::item {
 
 QMenuBar::item:selected {
     background-color: #C0DB50;
+    color: #201e29;
 }
 
 QMessageBox {
@@ -426,7 +427,7 @@ QTableView {
     color: #d3dae3;
     border: 1px solid #2e2c37;
     selection-background-color: #C0DB50;
-    selection-color: #d3dae3;
+    selection-color: #201e29;
 }
 
 QTableWidget {
@@ -435,7 +436,7 @@ QTableWidget {
     color: #d3dae3;
     border: 1px solid #2e2c37;
     selection-background-color: #C0DB50;
-    selection-color: #d3dae3;
+    selection-color: #201e29;
 }
 
 QTextBrowser {
@@ -523,7 +524,7 @@ QTreeView {
     color: #d3dae3;
     border: 1px solid #2e2c37;
     selection-background-color: #C0DB50;
-    selection-color: #d3dae3;
+    selection-color: #201e29;
 }
 
 QTreeWidget {
@@ -532,7 +533,7 @@ QTreeWidget {
     color: #d3dae3;
     border: 1px solid #2e2c37;
     selection-background-color: #C0DB50;
-    selection-color: #d3dae3;
+    selection-color: #201e29;
 }
 
 QWidget {
@@ -617,32 +618,32 @@ QPushButton:default {
 
 QListView::item:selected {
     background-color: #C0DB50;
-    color: #d3dae3;
+    color: #201e29;
 }
 
 QListWidget::item:selected {
     background-color: #C0DB50;
-    color: #d3dae3;
+    color: #201e29;
 }
 
 QTableView::item:selected {
     background-color: #C0DB50;
-    color: #d3dae3;
+    color: #201e29;
 }
 
 QTableWidget::item:selected {
     background-color: #C0DB50;
-    color: #d3dae3;
+    color: #201e29;
 }
 
 QTreeView::item:selected {
     background-color: #C0DB50;
-    color: #d3dae3;
+    color: #201e29;
 }
 
 QTreeWidget::item:selected {
     background-color: #C0DB50;
-    color: #d3dae3;
+    color: #201e29;
 }
 
 QTreeView::branch:selected {

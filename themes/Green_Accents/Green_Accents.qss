@@ -313,7 +313,7 @@ QTextEdit, QPlainTextEdit {
     border-radius: 4px;
     padding: 8px;
     selection-background-color: #04b97f;
-    selection-color: #ffffff;
+    selection-color: #1e1d23;
 }
 
 QLineEdit {
@@ -324,7 +324,7 @@ QLineEdit {
     border-radius: 0px;
     padding: 8px 4px;
     selection-background-color: #04b97f;
-    selection-color: #ffffff;
+    selection-color: #1e1d23;
 }
 
 QLineEdit:focus {
@@ -367,7 +367,7 @@ QPushButton:disabled {
 
 QPushButton:default {
     background-color: #04b97f;
-    color: #ffffff;
+    color: #1e1d23;
     border: none;
 }
 
@@ -397,7 +397,7 @@ QToolButton:pressed {
 
 QToolButton:checked {
     background-color: #04b97f;
-    color: #ffffff;
+    color: #1e1d23;
     border-bottom-color: #04b97f;
 }
 
@@ -511,7 +511,7 @@ QComboBox QAbstractItemView {
     border: 1px solid #04b97f;
     border-radius: 4px;
     selection-background-color: #04b97f;
-    selection-color: #ffffff;
+    selection-color: #1e1d23;
     outline: none;
 }
 
@@ -571,7 +571,7 @@ QMenuBar::item {
 
 QMenuBar::item:selected {
     background-color: #04b97f;
-    color: #ffffff;
+    color: #1e1d23;
 }
 
 QMenu {
@@ -796,7 +796,7 @@ QTreeWidget, QTreeView, QListWidget, QListView, QTableWidget, QTableView {
     border-radius: 8px;
     color: #a9b7c6;
     selection-background-color: #04b97f;
-    selection-color: #ffffff;
+    selection-color: #1e1d23;
     outline: none;
 }
 
@@ -808,7 +808,7 @@ QTreeWidget::item, QTreeView::item, QListWidget::item, QListView::item {
 QTreeWidget::item:selected, QTreeView::item:selected,
 QListWidget::item:selected, QListView::item:selected {
     background-color: #04b97f;
-    color: #ffffff;
+    color: #1e1d23;
 }
 
 QTreeWidget::item:hover, QTreeView::item:hover,
@@ -827,7 +827,7 @@ QHeaderView::section {
 
 QHeaderView::section:hover {
     background-color: #04b97f;
-    color: #ffffff;
+    color: #1e1d23;
 }
 
 QDockWidget {
@@ -862,47 +862,47 @@ QPushButton:focus {
 QListView {
     alternate-background-color: #26252b;
     selection-background-color: #04b97f;
-    selection-color: #a9b7c6;
+    selection-color: #1e1d23;
 }
 
 QListWidget {
     alternate-background-color: #26252b;
     selection-background-color: #04b97f;
-    selection-color: #a9b7c6;
+    selection-color: #1e1d23;
 }
 
 QTableView {
     alternate-background-color: #26252b;
     selection-background-color: #04b97f;
-    selection-color: #a9b7c6;
+    selection-color: #1e1d23;
 }
 
 QTableWidget {
     alternate-background-color: #26252b;
     selection-background-color: #04b97f;
-    selection-color: #a9b7c6;
+    selection-color: #1e1d23;
 }
 
 QTreeView {
     alternate-background-color: #26252b;
     selection-background-color: #04b97f;
-    selection-color: #a9b7c6;
+    selection-color: #1e1d23;
 }
 
 QTreeWidget {
     alternate-background-color: #26252b;
     selection-background-color: #04b97f;
-    selection-color: #a9b7c6;
+    selection-color: #1e1d23;
 }
 
 QTableView::item:selected {
     background-color: #04b97f;
-    color: #a9b7c6;
+    color: #1e1d23;
 }
 
 QTableWidget::item:selected {
     background-color: #04b97f;
-    color: #a9b7c6;
+    color: #1e1d23;
 }
 
 QTreeView::branch:selected {

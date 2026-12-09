@@ -131,7 +131,7 @@ QKeySequenceEdit QLineEdit {
 
 QLCDNumber {
     background-color: #ffffff;
-    color: #f6865a;
+    color: #272727;
 }
 
 QMessageBox {
@@ -242,7 +242,7 @@ QTabBar::tab {
 
 QTabBar::tab:selected {
     background-color: #ffffff;
-    color: #f6865a;
+    color: #272727;
 }
 
 QTextBrowser {
@@ -318,7 +318,7 @@ QTextEdit, QPlainTextEdit {
     border-radius: 4px;
     padding: 8px;
     selection-background-color: #f6865a;
-    selection-color: #ffffff;
+    selection-color: #272727;
 }
 
 QLineEdit {
@@ -328,7 +328,7 @@ QLineEdit {
     border-radius: 4px;
     padding: 6px 8px;
     selection-background-color: #f6865a;
-    selection-color: #ffffff;
+    selection-color: #272727;
 }
 
 QLineEdit:focus {
@@ -361,7 +361,7 @@ QPushButton:pressed {
 QPushButton:disabled {
     background-color: qlineargradient(spread:pad, x1:0.5, y1:1, x2:0.5, y2:0,
         stop:0 rgba(200, 200, 200, 255), stop:1 rgba(230, 230, 230, 255));
-    color: #808080;
+    color: #4a4a4a;
     border-color: #c0c0c0;
 }
 
@@ -397,7 +397,7 @@ QToolButton:pressed {
 
 QToolButton:checked {
     background-color: #f6865a;
-    color: #ffffff;
+    color: #272727;
     border-color: #f6865a;
 }
 
@@ -512,7 +512,7 @@ QComboBox QAbstractItemView {
     border: 1px solid #d0d0d0;
     border-radius: 4px;
     selection-background-color: #f6865a;
-    selection-color: #ffffff;
+    selection-color: #272727;
     outline: none;
 }
 
@@ -574,7 +574,7 @@ QMenuBar::item {
 
 QMenuBar::item:selected {
     background-color: #f6865a;
-    color: #ffffff;
+    color: #272727;
 }
 
 QMenuBar::item:pressed {
@@ -840,7 +840,7 @@ QTreeWidget, QTreeView, QListWidget, QListView, QTableWidget, QTableView {
     border-radius: 4px;
     color: #272727;
     selection-background-color: #f6865a;
-    selection-color: #ffffff;
+    selection-color: #272727;
     outline: none;
 }
 
@@ -852,7 +852,7 @@ QTreeWidget::item, QTreeView::item, QListWidget::item, QListView::item {
 QTreeWidget::item:selected, QTreeView::item:selected,
 QListWidget::item:selected, QListView::item:selected {
     background-color: #f6865a;
-    color: #ffffff;
+    color: #272727;
 }
 
 QTreeWidget::item:hover, QTreeView::item:hover,
@@ -870,7 +870,7 @@ QHeaderView::section {
 
 QHeaderView::section:hover {
     background-color: #f6865a;
-    color: #ffffff;
+    color: #272727;
 }
 
 QDockWidget {
