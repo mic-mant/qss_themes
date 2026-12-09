@@ -1,7 +1,7 @@
 # qss_themes
 
 Self-contained Qt Style Sheet (QSS) themes, a small Python API to load and edit
-them, and a visual editor with a live preview. The library bundles eight curated
+them, and a visual editor with a live preview. The library bundles seven curated
 stylesheets plus three extracted from the PySide applications they were written
 for.
 
@@ -58,7 +58,7 @@ scripts/complete_themes.py  fills a theme's missing component rules, with --chec
 from qss_themes import ThemeRegistry
 
 registry = ThemeRegistry()        # the bundled themes
-registry.names()                  # ('AMOLED', 'Aqua', ...)
+registry.names()                  # ('Clear_Light', 'Corporate_Blue', ..., 'Ubuntu')
 theme = registry["MacOS"]         # name or slug, case-insensitive
 
 theme.qss                         # stylesheet with absolute url() paths
@@ -110,7 +110,7 @@ the open theme, so icons keep working while editing.
 
 No hand-written QSS is needed:
 
-1. Pick a component (every widget class the theme styles, 25 in MacOS), with a
+1. Pick a component (every widget class the theme styles, 50 in MacOS), with a
    sample rendered using the current theme.
 2. Pick the rule or state (`QPushButton:hover`,
    `QCheckBox::indicator:checked`, …). Every state is its own rule and the
