@@ -1,0 +1,28 @@
+{
+  "name": "The_Viewport",
+  "slug": "the_viewport",
+  "stylesheet": "The_Viewport.qss",
+  "assets": [
+    "icons/svg/arrow-down.svg",
+    "icons/svg/arrow-up.svg",
+    "icons/svg/checkbox-checked.svg",
+    "icons/svg/checkbox-unchecked-hover.svg",
+    "icons/svg/checkbox-unchecked.svg",
+    "icons/svg/close.svg",
+    "icons/svg/dropdown.svg",
+    "icons/svg/maximize.svg",
+    "icons/svg/radio-checked.svg",
+    "icons/svg/radio-unchecked-hover.svg",
+    "icons/svg/radio-unchecked.svg"
+  ],
+  "icon_count": 11,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {},
+  "palette": {
+    "icon": "#b7ef09",
+    "inner": "#070a07"
+  },
+  "sha256": "de95c637a9c0a93e9c79876d2020318d5c4f6e2db4f14a58b7f48bea81fa0510",
+  "bytes": 18714
+}
