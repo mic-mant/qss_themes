@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "qss-themes"
 version = "0.1.0"
-description = "Eight curated Qt Style Sheets, normalized, with a small Python API and a live visual editor"
+description = "Eleven Qt Style Sheets, normalized, with a small Python API and a live visual editor"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

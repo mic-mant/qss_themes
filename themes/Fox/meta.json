@@ -1,0 +1,28 @@
+{
+  "name": "Fox",
+  "slug": "fox",
+  "stylesheet": "Fox.qss",
+  "assets": [
+    "icons/svg/checkbox-unchecked.svg",
+    "icons/svg/checkbox-unchecked-hover.svg",
+    "icons/svg/checkbox-checked.svg",
+    "icons/svg/radio-unchecked.svg",
+    "icons/svg/radio-unchecked-hover.svg",
+    "icons/svg/radio-checked.svg",
+    "icons/svg/dropdown.svg",
+    "icons/svg/arrow-up.svg",
+    "icons/svg/arrow-down.svg",
+    "icons/svg/close.svg",
+    "icons/svg/maximize.svg"
+  ],
+  "icon_count": 11,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {},
+  "palette": {
+    "icon": "#f0d27d",
+    "inner": "#0b1320"
+  },
+  "sha256": "0f7d9e7020b4471508a16710afcae54083a8e2180a5d24730dfafbfa068bebbf",
+  "bytes": 18409
+}

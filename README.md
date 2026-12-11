@@ -1,11 +1,11 @@
 # qss_themes
 
 Self-contained Qt Style Sheet (QSS) themes, a small Python API to load and edit
-them, and a visual editor with a live preview. The library bundles seven curated
-stylesheets plus three extracted from the PySide applications they were written
-for.
+them, and a visual editor with a live preview. The library bundles eleven
+themes: eight curated stylesheets (one original, `Fox`) plus three extracted
+from the PySide applications they were written for.
 
-The curated stylesheets come from
+The imported curated stylesheets come from
 [hammam999/Enhanced-Qt-StyleSheets-Collection](https://github.com/hammam999/Enhanced-Qt-StyleSheets-Collection),
 an enhanced collection built on the original
 [GTRONICK/QSS](https://github.com/GTRONICK/QSS) by Jaime A. Quiroga P. Both are
@@ -173,7 +173,7 @@ stylesheet applied.
 
 ## Themes
 
-`Clear_Light`, `Corporate_Blue`, `Dark_Night`, `Grey`, `Green_Accents`,
+`Clear_Light`, `Corporate_Blue`, `Dark_Night`, `Fox`, `Grey`, `Green_Accents`,
 `Lime_Neon`, `MacOS`, `Sublime`, `The_Space`, `Ubuntu`.
 
 | Theme | Bytes | Icons | Icon color | Notes |
@@ -181,6 +181,7 @@ stylesheet applied.
 | Clear_Light | 36 787 | 9 | `#000000` | SVG sub-controls |
 | Corporate_Blue | 11 839 | 0 | — | |
 | Dark_Night | 10 302 | 0 | — | |
+| Fox | 18 409 | 11 | `#f0d27d` | Original; gradient surfaces |
 | Green_Accents | 16 739 | 11 | `#a9b7c6` | SVG sub-controls |
 | Grey | 18 462 | 0 | — | |
 | Lime_Neon | 12 497 | 0 | — | |
@@ -188,6 +189,11 @@ stylesheet applied.
 | Sublime | 11 830 | 0 | — | |
 | The_Space | 21 723 | 0 | — | |
 | Ubuntu | 18 839 | 11 | `#272727` | SVG sub-controls |
+
+`Fox` is an original theme built for this library: midnight-navy gradient
+surfaces, ember and gold accents, 6–8 px radii and custom SVG sub-controls. Its
+palette comes from a supplied interface template, and `scripts/standardize.py`
+leaves it alone like the app themes.
 
 `Corporate_Blue` and `Sublime` are the JSON themes of `video_barcode_gen`;
 `Dark_Night` is the inline `DARK_THEME_STYLESHEET` of `musicLO`. They are
