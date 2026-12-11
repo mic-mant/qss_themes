@@ -8,13 +8,11 @@ version = "0.1.0"
 description = "Fourteen Qt Style Sheets, normalized, with a small Python API and a live visual editor"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
 authors = [{ name = "mic-mant" }]
 keywords = ["qt", "qss", "qtstylesheet", "themes", "pyside6", "pyqt6"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Topic :: Software Development :: User Interfaces",
