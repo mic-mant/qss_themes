@@ -1,10 +1,10 @@
 # qss_themes
 
 Self-contained Qt Style Sheet (QSS) themes, a small Python API to load and edit
-them, and a visual editor with a live preview. The library bundles thirteen
-themes: ten curated stylesheets (three original, `Fox`, `Polychrome` and
-`The_Viewport`) plus three extracted from the PySide applications they were
-written for.
+them, and a visual editor with a live preview. The library bundles fourteen
+themes: eleven curated stylesheets (four original, `Critical`, `Fox`,
+`Polychrome` and `The_Viewport`) plus three extracted from the PySide
+applications they were written for.
 
 The imported curated stylesheets come from
 [hammam999/Enhanced-Qt-StyleSheets-Collection](https://github.com/hammam999/Enhanced-Qt-StyleSheets-Collection),
@@ -174,14 +174,15 @@ stylesheet applied.
 
 ## Themes
 
-`Clear_Light`, `Corporate_Blue`, `Dark_Night`, `Fox`, `Grey`, `Green_Accents`,
-`Lime_Neon`, `MacOS`, `Polychrome`, `Sublime`, `The_Space`, `The_Viewport`,
-`Ubuntu`.
+`Clear_Light`, `Corporate_Blue`, `Critical`, `Dark_Night`, `Fox`, `Grey`,
+`Green_Accents`, `Lime_Neon`, `MacOS`, `Polychrome`, `Sublime`, `The_Space`,
+`The_Viewport`, `Ubuntu`.
 
 | Theme | Bytes | Icons | Icon color | Notes |
 | --- | ---: | ---: | --- | --- |
 | Clear_Light | 36 787 | 9 | `#000000` | SVG sub-controls |
 | Corporate_Blue | 11 839 | 0 | — | |
+| Critical | 19 270 | 11 | `#00ffa3` | Original; charcoal editorial, mint and orange details |
 | Dark_Night | 10 302 | 0 | — | |
 | Fox | 18 409 | 11 | `#f0d27d` | Original; gradient surfaces |
 | Green_Accents | 16 739 | 11 | `#a9b7c6` | SVG sub-controls |
@@ -209,6 +210,12 @@ the micmant3d site: green-black layered surfaces, soft white text and an acid
 lime (`#b7ef09`) accent that fades to `#78e400` on default buttons, selections
 and progress bars. Hairline lime-tinted borders, 8–12 px radii and Montserrat
 carry the page's web feel into the widgets.
+
+`Critical` is the fourth original theme, derived from the design tokens of the
+Massa Critica site: a charcoal editorial surface, vivid mint (`#00ffa3`) as the
+primary accent and bright orange (`#ff6e34`) for hover details, slider handles,
+LCD digits and tooltips. Mint-tinted hairlines, orange hover states, 6–10 px
+radii and Plus Jakarta Sans reproduce the archive's web interface.
 
 `Corporate_Blue` and `Sublime` are the JSON themes of `video_barcode_gen`;
 `Dark_Night` is the inline `DARK_THEME_STYLESHEET` of `musicLO`. They are

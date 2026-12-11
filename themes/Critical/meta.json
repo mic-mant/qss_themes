@@ -1,0 +1,28 @@
+{
+  "name": "Critical",
+  "slug": "critical",
+  "stylesheet": "Critical.qss",
+  "assets": [
+    "icons/svg/arrow-down.svg",
+    "icons/svg/arrow-up.svg",
+    "icons/svg/checkbox-checked.svg",
+    "icons/svg/checkbox-unchecked-hover.svg",
+    "icons/svg/checkbox-unchecked.svg",
+    "icons/svg/close.svg",
+    "icons/svg/dropdown.svg",
+    "icons/svg/maximize.svg",
+    "icons/svg/radio-checked.svg",
+    "icons/svg/radio-unchecked-hover.svg",
+    "icons/svg/radio-unchecked.svg"
+  ],
+  "icon_count": 11,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {},
+  "palette": {
+    "icon": "#00ffa3",
+    "inner": "#091d15"
+  },
+  "sha256": "34ac3cd50c2f7c07c9a09457c2ec8986d2bedd55fe53926b3da61ea9262b7fb7",
+  "bytes": 19270
+}
