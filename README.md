@@ -4,7 +4,7 @@
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-yellow)](LICENSE.md)
 
-Fourteen self-contained Qt Style Sheets for PySide6 applications, with square previews, a small Python API and a visual editor that changes only the values you edit.
+A collection of self-contained Qt Style Sheets for PySide6 applications, with a small Python API and a visual editor that changes only the values you edit.
 
 ## Theme gallery
 
@@ -13,7 +13,7 @@ Every preview is the same miniature interface on a 300 × 300 canvas, so the the
 | ![Clear_Light](docs/previews/clear_light.png)<br>**Clear_Light** | ![Corporate_Blue](docs/previews/corporate_blue.png)<br>**Corporate_Blue** | ![Critical](docs/previews/critical.png)<br>**Critical** | ![Dark_Night](docs/previews/dark_night.png)<br>**Dark_Night** | ![Fox](docs/previews/fox.png)<br>**Fox** |
 | :-: | :-: | :-: | :-: | :-: |
 | ![Green_Accents](docs/previews/green_accents.png)<br>**Green_Accents** | ![Grey](docs/previews/grey.png)<br>**Grey** | ![Lime_Neon](docs/previews/lime_neon.png)<br>**Lime_Neon** | ![MacOS](docs/previews/macos.png)<br>**MacOS** | ![Polychrome](docs/previews/polychrome.png)<br>**Polychrome** |
-| ![Sublime](docs/previews/sublime.png)<br>**Sublime** | ![The_Space](docs/previews/the_space.png)<br>**The_Space** | ![The_Viewport](docs/previews/the_viewport.png)<br>**The_Viewport** | ![Ubuntu](docs/previews/ubuntu.png)<br>**Ubuntu** | |
+| ![Strawberry](docs/previews/strawberry.png)<br>**Strawberry** | ![Sublime](docs/previews/sublime.png)<br>**Sublime** | ![The_Space](docs/previews/the_space.png)<br>**The_Space** | ![The_Viewport](docs/previews/the_viewport.png)<br>**The_Viewport** | ![Ubuntu](docs/previews/ubuntu.png)<br>**Ubuntu** |
 
 ## Installation (git submodule)
 
@@ -96,4 +96,4 @@ theme = registry["MyTheme"]
 
 MIT — see [LICENSE.md](LICENSE.md). © 2026 mic-mant.
 
-`Critical`, `Fox`, `Polychrome` and `The_Viewport` are original to this library. The other themes are maintained here as normal themes of the collection.
+`Critical`, `Fox`, `Polychrome`, `Strawberry` and `The_Viewport` are original to this library. The other themes are maintained here as normal themes of the collection.
