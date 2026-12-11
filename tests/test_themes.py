@@ -48,7 +48,6 @@ def test_theme_directory_is_complete(name: str) -> None:
     assert stylesheet.is_file(), f"missing stylesheet {stylesheet}"
     assert re.fullmatch(r"[0-9a-f]{64}", meta["sha256"])
     assert meta["bytes"] > 0
-    assert meta["license"], "every theme must declare its license"
 
     for asset in meta["assets"]:
         assert (THEMES / name / asset).is_file(), f"{name}: missing {asset}"
@@ -91,16 +90,6 @@ def test_assets_match_the_stylesheet(name: str) -> None:
         assert "currentColor" not in svg, f"{name}/{reference} still uses currentColor"
         assert palette["icon"] in svg, f"{name}/{reference} lacks the baked icon colour"
         assert "<?xml" not in svg
-
-
-def test_upstream_themes_keep_the_mit_license() -> None:
-    for name in NAMES:
-        meta = meta_for(name)
-        upstream = meta.get("upstream") or {}
-        if str(upstream.get("repository", "")).endswith(
-            "Enhanced-Qt-StyleSheets-Collection"
-        ):
-            assert meta["license"] == "MIT", f"{name}: upstream themes are MIT"
 
 
 def components_for(name: str) -> set[str]:

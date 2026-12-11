@@ -27,7 +27,6 @@ import sys
 from pathlib import Path
 
 THEMES_DIR = Path(__file__).resolve().parent.parent / "themes"
-UPSTREAM = "hammam999/Enhanced-Qt-StyleSheets-Collection"
 TAB = "    "
 
 # icon: colour baked into currentColor; inner: colour for the white detail
@@ -49,9 +48,7 @@ URL_RE = re.compile(r"url\(\s*(['\"]?)([^)'\"]+)\1\s*\)", re.IGNORECASE)
 NON_FILE = ("data:", "http:", "https:", ":/", "qrc:")
 
 HEADER = """\
-/* {name} - Qt Style Sheet
- * Source: {repo} ({name}.qss)
- * License: MIT - original by Jaime A. Quiroga P. (GTRONICK) */
+/* {name} - Qt Style Sheet */
 """
 
 
@@ -79,7 +76,7 @@ def standardize_qss(name: str, original: str) -> str:
     body = tidy(body)
     if not body.strip():
         raise SystemExit(f"{name}: stylesheet is empty after stripping comments")
-    return tidy(HEADER.format(name=name, repo=UPSTREAM)) + "\n" + body
+    return tidy(HEADER.format(name=name)) + "\n" + body
 
 
 def standardize_svg(text: str, palette: dict[str, str]) -> str:
@@ -107,16 +104,6 @@ def theme_palette(theme_dir: Path, meta: dict) -> dict[str, str] | None:
     if isinstance(declared, dict) and declared.get("icon") and declared.get("inner"):
         return {"icon": str(declared["icon"]), "inner": str(declared["inner"])}
     return PALETTES.get(theme_dir.name)
-
-
-def is_upstream_theme(theme_dir: Path) -> bool:
-    """True for themes from the collection this script knows how to rewrite.
-
-    Themes imported from the local PySide apps carry their own attribution and
-    licence, so the upstream header must be left alone for them.
-    """
-    upstream = load_meta(theme_dir).get("upstream") or {}
-    return str(upstream.get("repository", "")).endswith(UPSTREAM)
 
 
 def asset_refs(qss_text: str) -> list[str]:
@@ -190,11 +177,6 @@ def main(argv: list[str] | None = None) -> int:
     theme_dirs = sorted(p for p in THEMES_DIR.iterdir() if (p / "meta.json").is_file())
     if not theme_dirs:
         raise SystemExit(f"no themes found under {THEMES_DIR}")
-
-    app_themes = [d.name for d in theme_dirs if not is_upstream_theme(d)]
-    theme_dirs = [d for d in theme_dirs if is_upstream_theme(d)]
-    if app_themes:
-        print(f"skipping app themes (not from {UPSTREAM}): {', '.join(app_themes)}")
 
     total = sum(process(d, args.check) for d in theme_dirs)
     if args.check:

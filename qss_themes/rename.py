@@ -4,8 +4,8 @@ Renaming touches:
 
 * the theme directory and its stylesheet file name;
 * the attribution header inside the stylesheet;
-* ``meta.json``: ``name``, ``slug``, ``stylesheet``, the upstream path/url and
-  the checksum/size (the stylesheet changed);
+* ``meta.json``: ``name``, ``slug``, ``stylesheet`` and the checksum/size (the
+  stylesheet changed);
 * other themes' ``duplicate_of`` fields that pointed at the old name.
 
 Asset references are relative to the theme directory, so they need no change.
@@ -73,12 +73,6 @@ def _prepare_staging(
     data = target_qss.read_bytes()
     meta["sha256"] = hashlib.sha256(data).hexdigest()
     meta["bytes"] = len(data)
-    upstream = meta.get("upstream")
-    if isinstance(upstream, dict):
-        upstream["path"] = f"{new_name}.qss"
-        url = str(upstream.get("url") or "")
-        if url.endswith(f"{old_name}.qss"):
-            upstream["url"] = url[: -len(f"{old_name}.qss")] + f"{new_name}.qss"
     write_json_atomic(staging / "meta.json", meta)
 
 

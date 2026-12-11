@@ -1,6 +1,4 @@
-/* Fox - Qt Style Sheet
- * Original theme for qss_themes: midnight-navy surfaces with ember accents.
- * Palette derived from the supplied interface template. License: MIT */
+/* Fox - Qt Style Sheet */
 
 QWidget {
     background-color: #0d1520;

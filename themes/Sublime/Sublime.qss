@@ -1,6 +1,4 @@
-/* Sublime - Qt Style Sheet
- * Source: video_barcode_gen (video_barcode_gen/themes/sublime_dark.json)
- * License: Apache-2.0 - from the Movie Barcode Generator app */
+/* Sublime - Qt Style Sheet */
 
 QSlider {
     background-color: transparent;
@@ -688,8 +686,6 @@ QTextBrowser {
     padding-bottom: 3px;
     padding-left: 6px;
 }
-
-/* palette safety net: parts Qt would otherwise paint from the platform palette */
 
 QPushButton:focus {
     outline: none;

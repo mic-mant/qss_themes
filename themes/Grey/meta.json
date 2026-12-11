@@ -5,17 +5,8 @@
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
-  "license": "MIT",
-  "upstream": {
-    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
-    "ref": "main",
-    "path": "Grey.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Grey.qss",
-    "sha256": "f5f15c9027c44d54ee8e35b8187650f59ce0bd59c35379a8f51157f0443a3c82",
-    "bytes": 7630
-  },
   "palette": null,
   "standardized": 1,
-  "sha256": "2fa99608c0274a002491237ba56d750df6ca810061d7b44063716b9655e2c73d",
-  "bytes": 23476
+  "sha256": "c1e243df3be93f50da01991debb85ad0ae685a45a98ce805d38569768e4c835e",
+  "bytes": 23348
 }

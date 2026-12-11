@@ -1,6 +1,4 @@
-/* Lime_Neon - Qt Style Sheet
- * Source: hammam999/Enhanced-Qt-StyleSheets-Collection (Lime_Neon.qss)
- * License: MIT - original by Jaime A. Quiroga P. (GTRONICK) */
+/* Lime_Neon - Qt Style Sheet */
 
 QSlider {
     background-color: transparent;

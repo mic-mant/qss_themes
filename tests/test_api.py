@@ -85,12 +85,10 @@ def test_theme_exposes_its_metadata(registry: ThemeRegistry) -> None:
     meta = theme.meta
 
     assert theme.slug
-    assert theme.license == meta["license"]
     assert theme.palette == meta["palette"]
     assert theme.colour == meta["palette"]["icon"]
     assert len(theme.icons) == meta["icon_count"]
     assert theme.icon("dropdown").name == "dropdown.svg"
-    assert theme.upstream["repository"].endswith("Enhanced-Qt-StyleSheets-Collection")
 
     with pytest.raises(KeyError):
         theme.icon("not-an-icon")

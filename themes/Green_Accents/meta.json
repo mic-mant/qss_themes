@@ -17,20 +17,11 @@
   ],
   "icon_count": 11,
   "duplicate_of": null,
-  "license": "MIT",
-  "upstream": {
-    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
-    "ref": "main",
-    "path": "Green_Accents.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Green_Accents.qss",
-    "sha256": "79ba6d2c70bc1e5388c8c490e197f024b07d5872723d11eb0f9e86baba570b4a",
-    "bytes": 11184
-  },
   "palette": {
     "icon": "#a9b7c6",
     "inner": "#1e1d23"
   },
   "standardized": 1,
-  "sha256": "0eba77627bc2c273901d3da584bb49c4d2b004a64fb291fcf13693892e357c02",
-  "bytes": 17357
+  "sha256": "5c4b8749610df20d7d9b0cf29e875fa8627fb264e708fde69a1dd2d2d8c3493c",
+  "bytes": 17220
 }

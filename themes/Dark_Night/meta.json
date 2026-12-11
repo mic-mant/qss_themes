@@ -5,15 +5,8 @@
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
-  "license": "Apache-2.0",
-  "upstream": {
-    "project": "musicLO",
-    "path": "Dark_Night.qss",
-    "symbol": "DARK_THEME_STYLESHEET",
-    "sha256": "c03bfb553858cc1efd63ac39b268b9724d0791b894a237a721df47781463cb4c",
-    "bytes": 918
-  },
   "palette": null,
-  "sha256": "03b7dc2899b002a4f7813f3a380074d119186050177ab614e34c7d109163a905",
-  "bytes": 15182
+  "sha256": "ef4a5a984dda5d6262effe6eb6c776276f08f14de9423bff4862e1def65179ad",
+  "bytes": 14995,
+  "standardized": 1
 }

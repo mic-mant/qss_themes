@@ -41,16 +41,13 @@ def test_rename_rewrites_header_and_metadata(root: Path) -> None:
     qss = root / "Manjaro" / "Manjaro.qss"
     text = qss.read_text(encoding="utf-8")
 
-    assert text.startswith("/* Manjaro - Qt Style Sheet")
-    assert "(Manjaro.qss)" in text
+    assert text.startswith("/* Manjaro - Qt Style Sheet */")
     assert "Green_Accents" not in text
 
     meta = read_meta(root / "Manjaro")
     assert meta["name"] == "Manjaro"
     assert meta["slug"] == "manjaro"
     assert meta["stylesheet"] == "Manjaro.qss"
-    assert meta["upstream"]["path"] == "Manjaro.qss"
-    assert meta["upstream"]["url"].endswith("/Manjaro.qss")
     assert meta["sha256"] == hashlib.sha256(qss.read_bytes()).hexdigest()
     assert meta["bytes"] == len(qss.read_bytes())
     assert meta["assets"], "assets metadata should survive the rename"

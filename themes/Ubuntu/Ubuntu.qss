@@ -1,6 +1,4 @@
-/* Ubuntu - Qt Style Sheet
- * Source: hammam999/Enhanced-Qt-StyleSheets-Collection (Ubuntu.qss)
- * License: MIT - original by Jaime A. Quiroga P. (GTRONICK) */
+/* Ubuntu - Qt Style Sheet */
 
 QSlider {
     background-color: transparent;

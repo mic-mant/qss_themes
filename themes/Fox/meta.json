@@ -3,26 +3,25 @@
   "slug": "fox",
   "stylesheet": "Fox.qss",
   "assets": [
+    "icons/svg/close.svg",
+    "icons/svg/maximize.svg",
+    "icons/svg/dropdown.svg",
+    "icons/svg/arrow-up.svg",
+    "icons/svg/arrow-down.svg",
     "icons/svg/checkbox-unchecked.svg",
     "icons/svg/checkbox-unchecked-hover.svg",
     "icons/svg/checkbox-checked.svg",
     "icons/svg/radio-unchecked.svg",
     "icons/svg/radio-unchecked-hover.svg",
-    "icons/svg/radio-checked.svg",
-    "icons/svg/dropdown.svg",
-    "icons/svg/arrow-up.svg",
-    "icons/svg/arrow-down.svg",
-    "icons/svg/close.svg",
-    "icons/svg/maximize.svg"
+    "icons/svg/radio-checked.svg"
   ],
   "icon_count": 11,
   "duplicate_of": null,
-  "license": "MIT",
-  "upstream": {},
   "palette": {
     "icon": "#f0d27d",
     "inner": "#0b1320"
   },
-  "sha256": "bd928c18b1ea88d483529b82988f620287b6339e06429826938a86c46a05be96",
-  "bytes": 20442
+  "sha256": "ecacda7baec04688d4839bf89aa39191ab17f5f67ef5b8bef06c9cff59041d3d",
+  "bytes": 20295,
+  "standardized": 1
 }

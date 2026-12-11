@@ -2,16 +2,8 @@
 
 Self-contained Qt Style Sheet (QSS) themes, a small Python API to load and edit
 them, and a visual editor with a live preview. The library bundles fourteen
-themes: eleven curated stylesheets (four original, `Critical`, `Fox`,
-`Polychrome` and `The_Viewport`) plus three extracted from the PySide
-applications they were written for.
-
-The imported curated stylesheets come from
-[hammam999/Enhanced-Qt-StyleSheets-Collection](https://github.com/hammam999/Enhanced-Qt-StyleSheets-Collection),
-an enhanced collection built on the original
-[GTRONICK/QSS](https://github.com/GTRONICK/QSS) by Jaime A. Quiroga P. Both are
-MIT licensed; see the Themes section below for per-theme provenance,
-checksums and attribution.
+themes, four of them original: `Critical`, `Fox`, `Polychrome` and
+`The_Viewport`.
 
 ## Theme previews
 
@@ -64,7 +56,7 @@ themes/                     one directory per theme, self-contained
   <Name>/
     <Name>.qss              standardized stylesheet (comments stripped, LF)
     icons/svg/*.svg         only the icons that stylesheet references, colours baked
-    meta.json               provenance: upstream path, sha256, assets, palette
+    meta.json               name, slug, assets, palette, sha256
 qss_themes/                 package: Theme, ThemeRegistry, loader, in-place rename
 qss_theme_editor/           package: visual QSS editor and document model
 tests/                      pytest suite (theme data, API, document model, designer, editor)
@@ -95,8 +87,7 @@ theme.save("macos.qss")           # export the stylesheet on disk
 overrides the default root, and `load_theme(path)` opens a single theme. An
 unknown name raises `ThemeNotFoundError`; `get()` returns `None` instead. Themes
 keep their file text in `theme.stylesheet` (relative `url()` paths) and expose
-provenance through `theme.meta`, `theme.license`, `theme.duplicate_of` and
-`theme.icons`.
+their metadata through `theme.meta`, `theme.duplicate_of` and `theme.icons`.
 
 Renaming and in-place edits update every reference:
 
@@ -187,9 +178,9 @@ exported with the editor text, unsaved edits included. *Export theme previews…
 *Create new…* writes `themes/<Name>/<Name>.qss` from the neutral starter
 stylesheet (`qss_theme_editor/starter.py`), which has a rule for all 50 supported
 components, so a new theme starts complete. *Rename…* updates the directory,
-`.qss` file, attribution header, `meta.json` (name, slug, stylesheet, upstream
-path and URL, checksum) and any `duplicate_of` entry pointing at it. Closing
-with unsaved edits asks whether to save.
+`.qss` file, header, `meta.json` (name, slug, stylesheet, checksum) and any
+`duplicate_of` entry pointing at it. Closing with unsaved edits asks whether to
+save.
 
 | Action | Menu | Shortcut |
 | --- | --- | --- |
@@ -212,25 +203,24 @@ stylesheet applied.
 
 | Theme | Bytes | Icons | Icon color | Notes |
 | --- | ---: | ---: | --- | --- |
-| Clear_Light | 40 845 | 9 | `#000000` | SVG sub-controls |
-| Corporate_Blue | 16 798 | 0 | — | |
-| Critical | 21 240 | 11 | `#00ffa3` | Original; charcoal editorial, mint and orange details |
-| Dark_Night | 15 182 | 0 | — | |
-| Fox | 20 442 | 11 | `#f0d27d` | Original; gradient surfaces |
-| Green_Accents | 17 357 | 11 | `#a9b7c6` | SVG sub-controls |
-| Grey | 23 476 | 0 | — | |
-| Lime_Neon | 17 705 | 0 | — | |
-| MacOS | 19 121 | 11 | `#272727` | SVG sub-controls |
-| Polychrome | 20 469 | 11 | `#f0d878` | Original; coral, gold and violet accents |
-| Sublime | 16 789 | 0 | — | |
-| The_Space | 27 414 | 0 | — | |
-| The_Viewport | 20 689 | 11 | `#b7ef09` | Original; lime on green-black gradients |
-| Ubuntu | 18 839 | 11 | `#272727` | SVG sub-controls and the geometry template |
+| Clear_Light | 40 710 | 9 | `#000000` | SVG sub-controls |
+| Corporate_Blue | 16 576 | 0 | — | |
+| Critical | 21 074 | 11 | `#00ffa3` | Original; charcoal editorial, mint and orange details |
+| Dark_Night | 14 995 | 0 | — | |
+| Fox | 20 295 | 11 | `#f0d27d` | Original; gradient surfaces |
+| Green_Accents | 17 220 | 11 | `#a9b7c6` | SVG sub-controls |
+| Grey | 23 348 | 0 | — | |
+| Lime_Neon | 17 572 | 0 | — | |
+| MacOS | 18 992 | 11 | `#272727` | SVG sub-controls |
+| Polychrome | 20 302 | 11 | `#f0d878` | Original; coral, gold and violet accents |
+| Sublime | 16 569 | 0 | — | |
+| The_Space | 27 281 | 0 | — | |
+| The_Viewport | 20 532 | 11 | `#b7ef09` | Original; lime on green-black gradients |
+| Ubuntu | 18 709 | 11 | `#272727` | SVG sub-controls and the geometry template |
 
 `Fox` is an original theme built for this library: midnight-navy gradient
 surfaces, ember and gold accents and custom SVG sub-controls. Its palette comes
-from a supplied interface template, and `scripts/standardize.py` leaves it
-alone like the app themes.
+from a supplied interface template.
 
 `Polychrome` is the second original theme: charcoal-plum gradient surfaces with
 coral, gold and violet accents, a sunset default button and progress bar, gold
@@ -248,11 +238,6 @@ Massa Critica site: a charcoal editorial surface, vivid mint (`#00ffa3`) as the
 primary accent and bright orange (`#ff6e34`) for hover details, slider handles,
 LCD digits and tooltips. Mint-tinted hairlines and orange hover states
 reproduce the archive's web interface.
-
-`Corporate_Blue` and `Sublime` are the JSON themes of `video_barcode_gen`;
-`Dark_Night` is the inline `DARK_THEME_STYLESHEET` of `musicLO`. They are
-Apache-2.0 and `scripts/standardize.py` leaves them alone because their
-attribution belongs to those projects.
 
 Every theme styles the same component classes, so switching themes never leaves
 a widget with the platform look:
@@ -310,20 +295,13 @@ themes.
 <Theme>/
   <Theme>.qss       standardized stylesheet (LF, UTF-8)
   icons/svg/*.svg   assets referenced by url(...) in the stylesheet
-  meta.json         name, slug, assets, palette, sha256, license, duplicate_of
+  meta.json         name, slug, assets, palette, sha256, duplicate_of
 ```
 
 `url(...)` targets stay relative to the theme directory (`icons/svg/...`). Qt
 resolves relative `url()` paths against the process working directory, not
 against the `.qss` file, so the loader must rewrite them to absolute paths (or
 `QDir.setCurrent`) before applying the stylesheet.
-
-## License and attribution
-
-Both upstream projects are MIT licensed. The collection declares MIT in its
-README but ships no `LICENSE` file; the stylesheets are the work of
-**Jaime A. Quiroga P. (GTRONICK)** and were enhanced by **hammam999**. Keep
-these notices when redistributing.
 
 ## Standardization
 

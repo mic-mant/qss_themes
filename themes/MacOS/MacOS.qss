@@ -1,6 +1,4 @@
-/* MacOS - Qt Style Sheet
- * Source: hammam999/Enhanced-Qt-StyleSheets-Collection (MacOS.qss)
- * License: MIT - original by Jaime A. Quiroga P. (GTRONICK) */
+/* MacOS - Qt Style Sheet */
 
 QSlider {
     background-color: transparent;

@@ -1,6 +1,4 @@
-/* Dark_Night - Qt Style Sheet
- * Source: musicLO (ui/styles.py, DARK_THEME_STYLESHEET)
- * License: Apache-2.0 - from the musicLO app */
+/* Dark_Night - Qt Style Sheet */
 
 QSlider {
     background-color: transparent;
@@ -570,8 +568,6 @@ QLineEdit, QComboBox, QSpinBox {
 QSplitter::handle {
     background-color: #3a3b3f;
 }
-
-/* palette safety net: parts Qt would otherwise paint from the platform palette */
 
 QPushButton:focus {
     outline: none;

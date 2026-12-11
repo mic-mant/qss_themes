@@ -3,26 +3,25 @@
   "slug": "the_viewport",
   "stylesheet": "The_Viewport.qss",
   "assets": [
-    "icons/svg/arrow-down.svg",
-    "icons/svg/arrow-up.svg",
-    "icons/svg/checkbox-checked.svg",
-    "icons/svg/checkbox-unchecked-hover.svg",
-    "icons/svg/checkbox-unchecked.svg",
     "icons/svg/close.svg",
-    "icons/svg/dropdown.svg",
     "icons/svg/maximize.svg",
-    "icons/svg/radio-checked.svg",
+    "icons/svg/dropdown.svg",
+    "icons/svg/arrow-up.svg",
+    "icons/svg/arrow-down.svg",
+    "icons/svg/checkbox-unchecked.svg",
+    "icons/svg/checkbox-unchecked-hover.svg",
+    "icons/svg/checkbox-checked.svg",
+    "icons/svg/radio-unchecked.svg",
     "icons/svg/radio-unchecked-hover.svg",
-    "icons/svg/radio-unchecked.svg"
+    "icons/svg/radio-checked.svg"
   ],
   "icon_count": 11,
   "duplicate_of": null,
-  "license": "MIT",
-  "upstream": {},
   "palette": {
     "icon": "#b7ef09",
     "inner": "#070a07"
   },
-  "sha256": "ba94a73ce143b9c2b0bf60ad40a3e3e3d3c5055605b8b699cc3e5379400dd8aa",
-  "bytes": 20689
+  "sha256": "bf9cae273d7d83130f9ab9eac3e7ef4a237605f90cfbc98e7a6697d7fd363609",
+  "bytes": 20532,
+  "standardized": 1
 }

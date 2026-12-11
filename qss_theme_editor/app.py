@@ -322,7 +322,7 @@ class MainWindow(QMainWindow):
         self._dirty = False
 
         icons = len(theme.icons)
-        detail = f"{theme.name}\n{icons} icon(s) · {theme.license}"
+        detail = f"{theme.name}\n{icons} icon(s)"
         if theme.duplicate_of:
             detail += f"\nsame rules as {theme.duplicate_of}"
         detail += f"\n{theme.directory}"

@@ -1,7 +1,4 @@
-/* Critical - Qt Style Sheet
- * Original theme for qss_themes: charcoal editorial surfaces, vivid mint
- * primary and bright orange hover details, after the Massa Critica tokens.
- * License: MIT */
+/* Critical - Qt Style Sheet */
 
 QWidget {
     background-color: #18191b;

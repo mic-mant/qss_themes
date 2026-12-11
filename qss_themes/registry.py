@@ -62,7 +62,7 @@ class ThemeRegistry:
         self.refresh()
         return self.require(theme.name)
 
-    def create(self, name: str, stylesheet: str, *, license: str = "MIT") -> Theme:
+    def create(self, name: str, stylesheet: str) -> Theme:
         """Add a theme directory holding ``stylesheet``, then reload.
 
         Writes ``<root>/<Name>/<Name>.qss`` plus a ``meta.json`` in the same
@@ -97,8 +97,6 @@ class ThemeRegistry:
             "assets": [],
             "icon_count": 0,
             "duplicate_of": None,
-            "license": license,
-            "upstream": {},
             "palette": None,
             "sha256": hashlib.sha256(data).hexdigest(),
             "bytes": len(data),

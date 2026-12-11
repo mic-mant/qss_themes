@@ -1,6 +1,4 @@
-/* Clear_Light - Qt Style Sheet
- * Source: hammam999/Enhanced-Qt-StyleSheets-Collection (Clear_Light.qss)
- * License: MIT - original by Jaime A. Quiroga P. (GTRONICK) */
+/* Clear_Light - Qt Style Sheet */
 
 QSlider {
     background-color: transparent;

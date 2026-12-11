@@ -1,7 +1,4 @@
-/* Polychrome - Qt Style Sheet
- * Original theme for qss_themes: charcoal-plum surfaces with coral, gold and
- * violet accents. Palette derived from the supplied interface template.
- * License: MIT */
+/* Polychrome - Qt Style Sheet */
 
 QWidget {
     background-color: #17171e;

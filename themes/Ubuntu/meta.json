@@ -17,20 +17,11 @@
   ],
   "icon_count": 11,
   "duplicate_of": null,
-  "license": "MIT",
-  "upstream": {
-    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
-    "ref": "main",
-    "path": "Ubuntu.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Ubuntu.qss",
-    "sha256": "a30b1581dc4e84e525572dc5b11654bb48aa8d06e8b4410b7c40f4da3c20018f",
-    "bytes": 13880
-  },
   "palette": {
     "icon": "#272727",
     "inner": "#f0f0f0"
   },
   "standardized": 1,
-  "sha256": "d1a042e353fa9e6759ed014dba5a7b338e9711d623f83b5bb3b377c172c5af0d",
-  "bytes": 18839
+  "sha256": "2a5ac918455dbaf7ddec86c12f25782a67c264763281559c22cc07cbd8f241eb",
+  "bytes": 18709
 }

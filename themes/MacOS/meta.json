@@ -17,20 +17,11 @@
   ],
   "icon_count": 11,
   "duplicate_of": null,
-  "license": "MIT",
-  "upstream": {
-    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
-    "ref": "main",
-    "path": "MacOS.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/MacOS.qss",
-    "sha256": "a68d1524cbfe71a569408a8571b6b025ded31b1f29d5edd794389eb622aa3701",
-    "bytes": 14350
-  },
   "palette": {
     "icon": "#272727",
     "inner": "#ececec"
   },
   "standardized": 1,
-  "sha256": "869db8fb63105f412a3fe62cfd9eac29cbd465ffe4651349623275418a639132",
-  "bytes": 19121
+  "sha256": "b4169f612b4a2bfee04a0c3639e1c11fdab44b2a1f2ce1a788ca57fd69c86e5c",
+  "bytes": 18992
 }

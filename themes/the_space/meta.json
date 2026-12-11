@@ -5,17 +5,8 @@
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
-  "license": "MIT",
-  "upstream": {
-    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
-    "ref": "main",
-    "path": "The_Space.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/The_Space.qss",
-    "sha256": "3f42b71f28c5428fec4e0c943f1157e3693eddb9508f2c98e3e78c4127b45732",
-    "bytes": 13708
-  },
   "palette": null,
   "standardized": 1,
-  "sha256": "98c21fde239a0a47d807f94fe10492f472f3fa076f9cfd515ee4e8729770cd6d",
-  "bytes": 27414
+  "sha256": "d883d15cdfd2259b5671315d51ddf687a2fb7809b0ae12d143c3e89d97f898b2",
+  "bytes": 27281
 }

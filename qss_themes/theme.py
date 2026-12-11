@@ -71,18 +71,9 @@ class Theme:
         return dict(palette) if isinstance(palette, Mapping) else None
 
     @property
-    def license(self) -> str:
-        return str(self.meta.get("license") or "unknown")
-
-    @property
     def duplicate_of(self) -> str | None:
         value = self.meta.get("duplicate_of")
         return str(value) if value else None
-
-    @property
-    def upstream(self) -> Mapping[str, Any]:
-        upstream = self.meta.get("upstream")
-        return dict(upstream) if isinstance(upstream, Mapping) else {}
 
     @property
     def assets(self) -> tuple[Path, ...]:

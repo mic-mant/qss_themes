@@ -5,15 +5,8 @@
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
-  "license": "Apache-2.0",
-  "upstream": {
-    "project": "video_barcode_gen",
-    "path": "Corporate_Blue.qss",
-    "id": "corporate_dark",
-    "sha256": "77452569ebfd375196656e85000f0109a5329d97ee01a7a5deb928ab4a43c684",
-    "bytes": 2777
-  },
   "palette": null,
-  "sha256": "1810e01276c4fe0f8a471f7d0a19374ec43f63796d961a919b454de3e9ab4415",
-  "bytes": 16798
+  "sha256": "d0233586433adf59338e01b8358b13b4defe367f50c81e344ec38a5398a4e5e0",
+  "bytes": 16576,
+  "standardized": 1
 }

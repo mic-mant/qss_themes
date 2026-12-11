@@ -5,17 +5,8 @@
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
-  "license": "MIT",
-  "upstream": {
-    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
-    "ref": "main",
-    "path": "Lime_Neon.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Lime_Neon.qss",
-    "sha256": "d904c1513345db519cfb872bde455c9090e0a0c5fe1dfa25f7c61016c4401cfc",
-    "bytes": 1932
-  },
   "palette": null,
   "standardized": 1,
-  "sha256": "e48eb8597ccb2ac21367f87ccd84afd97beac8fd8a4bfe22e752a063393fa5b0",
-  "bytes": 17705
+  "sha256": "f8b860cbc35f1e33b04333a4f66dfa840c6a3e7f8b17806396f1faf1c551cc08",
+  "bytes": 17572
 }

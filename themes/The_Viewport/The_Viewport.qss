@@ -1,7 +1,4 @@
-/* The_Viewport - Qt Style Sheet
- * Original theme for qss_themes: green-black viewport surfaces, acid lime
- * accents and hairline borders, after the micmant3d site tokens.
- * License: MIT */
+/* The_Viewport - Qt Style Sheet */
 
 QWidget {
     background-color: #0a0f0b;

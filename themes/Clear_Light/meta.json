@@ -15,20 +15,11 @@
   ],
   "icon_count": 9,
   "duplicate_of": null,
-  "license": "MIT",
-  "upstream": {
-    "repository": "hammam999/Enhanced-Qt-StyleSheets-Collection",
-    "ref": "main",
-    "path": "Clear_Light.qss",
-    "url": "https://raw.githubusercontent.com/hammam999/Enhanced-Qt-StyleSheets-Collection/main/Clear_Light.qss",
-    "sha256": "33fd07a3677613cd853f2ed82307436165b07aa7fb8c7a27341368ba55b25183",
-    "bytes": 31563
-  },
   "palette": {
     "icon": "#000000",
     "inner": "#ececec"
   },
   "standardized": 1,
-  "sha256": "3727ec3c722e29d97783680a1ee2a8e2fbe27bff6a04543626b250dda201da83",
-  "bytes": 40845
+  "sha256": "9bf1ad7e8c2957b974279c9c900645c980d2604294f97557d1457626ff4c246d",
+  "bytes": 40710
 }
