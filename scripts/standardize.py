@@ -32,8 +32,10 @@ TAB = "    "
 
 # icon: colour baked into currentColor; inner: colour for the white detail
 # strokes of checked indicators (visually a cut-out of the widget background).
+# Fallback for themes that predate ``meta.palette``; the theme's own metadata is
+# authoritative, so renaming a theme never leaves this table stale.
 PALETTES: dict[str, dict[str, str]] = {
-    "Aqua": {"icon": "#000000", "inner": "#ececec"},
+    "Clear_Light": {"icon": "#000000", "inner": "#ececec"},
     "MacOS": {"icon": "#272727", "inner": "#ececec"},
     "Green_Accents": {"icon": "#a9b7c6", "inner": "#1e1d23"},
     "Ubuntu": {"icon": "#272727", "inner": "#f0f0f0"},
@@ -95,6 +97,18 @@ def load_meta(theme_dir: Path) -> dict:
     return json.loads((theme_dir / "meta.json").read_text(encoding="utf-8"))
 
 
+def theme_palette(theme_dir: Path, meta: dict) -> dict[str, str] | None:
+    """Return the palette declared in ``meta.json``, else the legacy fallback.
+
+    The metadata is the single source of truth: the theme directory name can
+    change, while ``meta.palette`` travels with the theme.
+    """
+    declared = meta.get("palette")
+    if isinstance(declared, dict) and declared.get("icon") and declared.get("inner"):
+        return {"icon": str(declared["icon"]), "inner": str(declared["inner"])}
+    return PALETTES.get(theme_dir.name)
+
+
 def is_upstream_theme(theme_dir: Path) -> bool:
     """True for themes from the collection this script knows how to rewrite.
 
@@ -118,6 +132,7 @@ def asset_refs(qss_text: str) -> list[str]:
 def process(theme_dir: Path, check: bool) -> int:
     """Standardize one theme directory. Returns the number of files that differ."""
     name = theme_dir.name
+    meta = load_meta(theme_dir)
     qss_path = theme_dir / f"{name}.qss"
     original = qss_path.read_text(encoding="utf-8")
     standardized = standardize_qss(name, original)
@@ -128,11 +143,11 @@ def process(theme_dir: Path, check: bool) -> int:
         if not check:
             qss_path.write_bytes(standardized.encode("utf-8"))
 
-    palette = PALETTES.get(name)
+    palette = theme_palette(theme_dir, meta)
     refs = asset_refs(standardized)
     icons = [r for r in refs if r.lower().endswith(".svg")]
     if icons and not palette:
-        raise SystemExit(f"{name}: icons referenced but no palette declared")
+        raise SystemExit(f"{name}: icons referenced but no palette declared in meta.json")
     for ref in icons:
         svg_path = theme_dir / ref
         if not svg_path.is_file():
@@ -148,7 +163,6 @@ def process(theme_dir: Path, check: bool) -> int:
         return changed
 
     data = qss_path.read_bytes()
-    meta = load_meta(theme_dir)
     meta["assets"] = refs
     meta["icon_count"] = len(icons)
     meta["palette"] = {"icon": palette["icon"], "inner": palette["inner"]} if palette else None
