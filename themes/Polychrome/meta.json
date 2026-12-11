@@ -1,0 +1,28 @@
+{
+  "name": "Polychrome",
+  "slug": "polychrome",
+  "stylesheet": "Polychrome.qss",
+  "assets": [
+    "icons/svg/arrow-down.svg",
+    "icons/svg/arrow-up.svg",
+    "icons/svg/checkbox-checked.svg",
+    "icons/svg/checkbox-unchecked-hover.svg",
+    "icons/svg/checkbox-unchecked.svg",
+    "icons/svg/close.svg",
+    "icons/svg/dropdown.svg",
+    "icons/svg/maximize.svg",
+    "icons/svg/radio-checked.svg",
+    "icons/svg/radio-unchecked-hover.svg",
+    "icons/svg/radio-unchecked.svg"
+  ],
+  "icon_count": 11,
+  "duplicate_of": null,
+  "license": "MIT",
+  "upstream": {},
+  "palette": {
+    "icon": "#f0d878",
+    "inner": "#191921"
+  },
+  "sha256": "2faea8e97828dcad04054ad582d8e28287c188cd03ef1dcc01b7dd3dab4ddf0d",
+  "bytes": 18436
+}

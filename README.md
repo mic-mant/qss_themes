@@ -1,9 +1,9 @@
 # qss_themes
 
 Self-contained Qt Style Sheet (QSS) themes, a small Python API to load and edit
-them, and a visual editor with a live preview. The library bundles eleven
-themes: eight curated stylesheets (one original, `Fox`) plus three extracted
-from the PySide applications they were written for.
+them, and a visual editor with a live preview. The library bundles twelve
+themes: nine curated stylesheets (two original, `Fox` and `Polychrome`) plus
+three extracted from the PySide applications they were written for.
 
 The imported curated stylesheets come from
 [hammam999/Enhanced-Qt-StyleSheets-Collection](https://github.com/hammam999/Enhanced-Qt-StyleSheets-Collection),
@@ -174,7 +174,7 @@ stylesheet applied.
 ## Themes
 
 `Clear_Light`, `Corporate_Blue`, `Dark_Night`, `Fox`, `Grey`, `Green_Accents`,
-`Lime_Neon`, `MacOS`, `Sublime`, `The_Space`, `Ubuntu`.
+`Lime_Neon`, `MacOS`, `Polychrome`, `Sublime`, `The_Space`, `Ubuntu`.
 
 | Theme | Bytes | Icons | Icon color | Notes |
 | --- | ---: | ---: | --- | --- |
@@ -186,6 +186,7 @@ stylesheet applied.
 | Grey | 18 462 | 0 | — | |
 | Lime_Neon | 12 497 | 0 | — | |
 | MacOS | 19 303 | 11 | `#272727` | SVG sub-controls |
+| Polychrome | 18 436 | 11 | `#f0d878` | Original; coral, gold and violet accents |
 | Sublime | 11 830 | 0 | — | |
 | The_Space | 21 723 | 0 | — | |
 | Ubuntu | 18 839 | 11 | `#272727` | SVG sub-controls |
@@ -194,6 +195,11 @@ stylesheet applied.
 surfaces, ember and gold accents, 6–8 px radii and custom SVG sub-controls. Its
 palette comes from a supplied interface template, and `scripts/standardize.py`
 leaves it alone like the app themes.
+
+`Polychrome` is the second original theme: charcoal-plum gradient surfaces with
+coral, gold and violet accents, a sunset default button and progress bar, gold
+slider handles and violet focus rings. Its palette also comes from a supplied
+interface template.
 
 `Corporate_Blue` and `Sublime` are the JSON themes of `video_barcode_gen`;
 `Dark_Night` is the inline `DARK_THEME_STYLESHEET` of `musicLO`. They are
