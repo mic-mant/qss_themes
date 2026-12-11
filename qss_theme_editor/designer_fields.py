@@ -158,12 +158,13 @@ class BorderField(QWidget):
     def set_value(self, text: str) -> None:
         parts = split_border(text)
         width, style, color = parts if parts else ("", "solid", "")
+        parsed = re.match(r"^(-?\d+)\s*([a-z%]*)$", width or "", re.IGNORECASE)
         self._has_width = bool(width)
-        self._width_suffix = "px" if self._has_width and width.lower().endswith("px") else ""
-        self.width_box.setSuffix(" px" if self._width_suffix else "")
-        digits = re.sub(r"[^0-9]", "", width or "") or "0"
+        # keep the unit the theme used: only the number is edited here
+        self._width_suffix = parsed.group(2).lower() if parsed else ""
+        self.width_box.setSuffix(f" {self._width_suffix}" if self._width_suffix else "")
         self.width_box.blockSignals(True)
-        self.width_box.setValue(int(digits))
+        self.width_box.setValue(int(parsed.group(1)) if parsed else 0)
         self.width_box.blockSignals(False)
         self.style_combo.blockSignals(True)
         self.style_combo.setCurrentText(style)

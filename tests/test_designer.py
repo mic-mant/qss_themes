@@ -32,6 +32,7 @@ from qss_theme_editor.components import SUPPORTED_CLASSES, sample_widget  # noqa
 from qss_theme_editor.app import MainWindow  # noqa: E402
 from qss_theme_editor.designer import (  # noqa: E402
     BorderField,
+    BoxField,
     ColorField,
     DesignerPanel,
     GradientField,
@@ -881,6 +882,87 @@ def test_parsers_never_raise_on_malformed_text(value: str) -> None:
     parse_gradient(value)
     parse_box(value)
     split_border(value)
+
+
+# -- kind conversion edge cases ----------------------------------------------
+
+
+def test_border_field_keeps_a_non_pixel_width_unit(qtbot) -> None:
+    field = BorderField("1em solid #ffffff")
+    qtbot.addWidget(field)
+
+    # the unit belongs to the theme's notation: editing the number keeps it
+    assert field.value() == "1em solid #ffffff"
+    field.width_box.setValue(3)
+    assert field.value() == "3em solid #ffffff"
+
+
+def test_box_field_keeps_mixed_units_and_collapses_equal_sides(qtbot) -> None:
+    field = BoxField("1px 2em 1px 2em")
+    qtbot.addWidget(field)
+
+    assert field.value() == "1px 2em"
+    field.spins[3].setValue(4)
+    assert field.value() == "1px 2em 1px 4em"
+
+
+def test_kind_switch_keeps_mixed_unit_sides(qtbot) -> None:
+    field = PropertyField("padding", "1px 2em 1px 2em")
+    qtbot.addWidget(field)
+    assert field.mode == "box"
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("number"))
+    assert field.value() == "1px"
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("box"))
+    assert field.value() == "1px 2em"
+
+
+def test_invalid_alpha_is_shown_as_a_broken_colour(qtbot) -> None:
+    assert parse_color("rgba(10, 20, 30, nope)") is None
+
+    field = ColorField("rgba(10, 20, 30, nope)")
+    qtbot.addWidget(field)
+    assert field.value() == "rgba(10, 20, 30, nope)"
+    assert "not a colour value" in field.swatch.toolTip()
+
+
+def test_none_to_colour_starts_black_and_none_comes_back(qtbot) -> None:
+    field = PropertyField("background", "none")
+    qtbot.addWidget(field)
+    assert field.mode == "none"
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("color"))
+    assert field.value() == "#000000"
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("none"))
+    assert field.value() == "none"
+
+
+def test_icon_to_none_and_back_keeps_the_reference(qtbot) -> None:
+    icons = ("icons/svg/chevron-down.svg", "icons/svg/chevron-up.svg")
+    field = PropertyField("background-image", "url(icons/svg/chevron-up.svg)", icons)
+    qtbot.addWidget(field)
+    assert field.mode == "icon"
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("none"))
+    assert field.value() == "none"
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("icon"))
+    assert field.value() == "url(icons/svg/chevron-up.svg)"
+
+
+def test_colour_to_gradient_and_back_restores_the_colour(qtbot) -> None:
+    field = PropertyField("background-color", "rgba(10, 20, 30, 128)")
+    qtbot.addWidget(field)
+    assert field.mode == "color"
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("gradient"))
+    assert field.mode == "gradient"
+    assert "rgba(10, 20, 30, 128)" in field.value()
+
+    field.kind_combo.setCurrentIndex(field.kind_combo.findData("color"))
+    assert field.value() == "rgba(10, 20, 30, 128)"
 
 
 # -- keyboard and accessibility ----------------------------------------------
