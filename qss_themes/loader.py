@@ -23,6 +23,7 @@ from typing import Any, Iterator
 __all__ = [
     "ENV_VAR",
     "default_theme_root",
+    "validate_theme_root",
     "discover_themes",
     "is_theme_dir",
     "iter_theme_dirs",
@@ -52,7 +53,7 @@ def default_theme_root() -> Path:
         root = Path(env).expanduser()
         if not root.is_dir():
             raise FileNotFoundError(f"{ENV_VAR} points to a missing directory: {root}")
-        return root
+        return validate_theme_root(root)
 
     here = Path(__file__).resolve()
     for candidate in (here.parent / "themes", here.parent.parent / "themes"):
@@ -64,15 +65,38 @@ def default_theme_root() -> Path:
     )
 
 
+def validate_theme_root(root: str | Path) -> Path:
+    """Return ``root`` as a readable directory, or raise before any write.
+
+    The editor uses this for ``--themes-dir`` and ``QSS_THEMES_DIR``: a missing
+    path, a file, or a folder we cannot list must fail loudly instead of
+    silently editing an empty set of themes.
+    """
+    path = Path(root).expanduser()
+    if not path.exists():
+        raise FileNotFoundError(f"themes root does not exist: {path}")
+    if not path.is_dir():
+        raise NotADirectoryError(f"themes root is not a directory: {path}")
+    try:
+        next(path.iterdir(), None)
+    except PermissionError as exc:
+        raise PermissionError(f"cannot read the themes root: {path}") from exc
+    return path
+
+
 def is_theme_dir(path: str | Path) -> bool:
     """True when ``path`` is a directory holding a ``meta.json``."""
     candidate = Path(path)
+    if candidate.name.startswith("."):
+        return False  # staging folders of an interrupted rename
     return candidate.is_dir() and (candidate / "meta.json").is_file()
 
 
 def iter_theme_dirs(root: str | Path) -> Iterator[Path]:
     """Yield every theme directory under ``root``, sorted by name."""
     root_path = Path(root)
+    if not root_path.exists():
+        raise FileNotFoundError(f"themes root does not exist: {root_path}")
     if not root_path.is_dir():
         raise NotADirectoryError(f"themes root is not a directory: {root_path}")
     yield from sorted(

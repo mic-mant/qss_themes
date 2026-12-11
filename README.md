@@ -116,6 +116,11 @@ qss-theme-editor --theme Green_Accents     # start on a given theme (name or slu
 qss-theme-editor --themes-dir themez    # browse another directory of themes
 ```
 
+A missing or unreadable `--themes-dir` stops the editor before it writes
+anything. Saves replace the stylesheet and `meta.json` atomically, and a rename
+builds the new theme first and swaps it in, so an interrupted save or rename
+leaves the original theme readable.
+
 The window has three panes. Left: every bundled theme. Middle: the **Designer**
 and **Stylesheet** tabs. Right: a component gallery, laid out in cards and
 repainted 250 ms after the stylesheet changes. Every class a theme styles has a
@@ -171,8 +176,9 @@ designer when it changes.
 - **Library** — *Reload from disk* rereads the open theme and drops edits;
   *Export all themes…* copies every theme into a chosen folder as
   `<folder>/<Theme>/<Theme>.qss` plus `meta.json` and its icons, ready to be
-  dropped back into a themes directory. The open theme is exported with the
-  editor text, unsaved edits included. *Export theme previews…* writes a square
+dropped back into a themes directory. The folder must be outside the themes
+directory, so a copy never overwrites the theme it came from. The open theme is
+exported with the editor text, unsaved edits included. *Export theme previews…* writes a square
   300 × 300 PNG per theme (`<slug>.png`, e.g. `critical.png`) into a chosen
   folder, using the same miniature interface for every theme; the open theme is
   rendered from the editor text.

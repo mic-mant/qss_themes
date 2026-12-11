@@ -33,15 +33,39 @@ from PySide6.QtWidgets import (
 )
 
 from qss_themes import ThemeRegistry, ThemeNotFoundError, rewrite_urls
+from qss_themes.persist import write_text_atomic
 from qss_theme_editor.designer import DesignerPanel
 from qss_theme_editor.preview import PreviewPanel
 from qss_theme_editor.qss_doc import QssDocument
 from qss_theme_editor.starter import starter_stylesheet
 from qss_theme_editor.thumbnails import generate_theme_thumbnails
 
-__all__ = ["MainWindow", "main", "validate_qss", "PREVIEW_DELAY_MS"]
+__all__ = [
+    "MainWindow",
+    "main",
+    "validate_qss",
+    "validate_export_target",
+    "PREVIEW_DELAY_MS",
+]
 
 PREVIEW_DELAY_MS = 250
+
+
+def validate_export_target(directory: str | Path, source_root: str | Path) -> Path:
+    """Return the folder to export into, refusing the live themes directory.
+
+    Copying a theme on top of itself would rewrite its files while the editor
+    still holds them open, so an export target inside ``source_root`` is an
+    error, not a silent skip.
+    """
+    root = Path(directory).expanduser()
+    source = Path(source_root).resolve()
+    target = root.resolve()
+    if target == source or source in target.parents:
+        raise ValueError(f"export into a folder outside the themes directory: {source}")
+    if root.exists() and not root.is_dir():
+        raise NotADirectoryError(f"export target is not a folder: {root}")
+    return root
 
 
 def validate_qss(text: str) -> str | None:
@@ -382,20 +406,16 @@ class MainWindow(QMainWindow):
         The open theme is written with the text in the editor, so exporting does
         not silently leave unsaved edits behind.
         """
-        root = Path(directory)
+        root = validate_export_target(directory, self.registry.root)
         root.mkdir(parents=True, exist_ok=True)
         written: list[Path] = []
         for theme in self.registry:
             destination = root / theme.name
-            if destination.resolve() == theme.directory.resolve():
-                # exporting into the live themes folder: nothing to copy
-                continue
             shutil.copytree(theme.directory, destination, dirs_exist_ok=True)
             written.append(destination)
         if self.current_theme is not None and self._dirty:
-            target = root / self.current_theme.name / self.current_theme.stylesheet_path.name
-            with target.open("w", encoding="utf-8", newline="\n") as fh:
-                fh.write(self.stylesheet_text)
+            target_qss = root / self.current_theme.name / self.current_theme.stylesheet_path.name
+            write_text_atomic(target_qss, self.stylesheet_text)
         return written
 
     def export_all_themes_dialog(self) -> list[Path] | None:
@@ -407,7 +427,7 @@ class MainWindow(QMainWindow):
             return None
         try:
             written = self.export_all_themes(directory)
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
             QMessageBox.warning(self, "Export failed", str(exc))
             return None
 
@@ -582,7 +602,7 @@ class MainWindow(QMainWindow):
         name = self.current_theme.name
         try:
             theme = self.registry.save(name, self.stylesheet_text)
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
             if self._ask_before_discard:
                 QMessageBox.warning(self, "Save failed", str(exc))
             self.statusBar().showMessage(f"Save failed: {exc}")
@@ -598,9 +618,7 @@ class MainWindow(QMainWindow):
     def save_to(self, path: str | Path) -> Path:
         """Write the editor contents to ``path`` (relative urls, LF, UTF-8)."""
         target = Path(path)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with target.open("w", encoding="utf-8", newline="\n") as fh:
-            fh.write(self.stylesheet_text)
+        write_text_atomic(target, self.stylesheet_text)
         self._dirty = False
         self._update_title()
         self.statusBar().showMessage(f"Saved {target}")
@@ -672,7 +690,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         registry = ThemeRegistry(args.themes_dir)
-    except (FileNotFoundError, NotADirectoryError) as exc:
+    except (FileNotFoundError, NotADirectoryError, PermissionError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

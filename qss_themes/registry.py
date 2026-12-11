@@ -23,7 +23,11 @@ class ThemeRegistry:
     """
 
     def __init__(self, root: str | Path | None = None, *, strict: bool = True) -> None:
-        self._root = Path(root) if root is not None else loader.default_theme_root()
+        self._root = (
+            loader.validate_theme_root(root)
+            if root is not None
+            else loader.default_theme_root()
+        )
         self._strict = strict
         self._themes: dict[str, Theme] = {}
         self._keys: dict[str, str] = {}
@@ -67,8 +71,8 @@ class ThemeRegistry:
         already-used name and ``FileExistsError`` if the directory is taken.
         """
         import hashlib
-        import json
 
+        from .persist import remove_tree, write_json_atomic, write_text_atomic
         from .rename import validate_theme_name
 
         theme_name = validate_theme_name(name)
@@ -86,7 +90,6 @@ class ThemeRegistry:
 
         directory.mkdir(parents=True)
         qss_path = directory / f"{theme_name}.qss"
-        qss_path.write_bytes(data)
         meta = {
             "name": theme_name,
             "slug": theme_name.lower(),
@@ -100,9 +103,12 @@ class ThemeRegistry:
             "sha256": hashlib.sha256(data).hexdigest(),
             "bytes": len(data),
         }
-        (directory / "meta.json").write_bytes(
-            (json.dumps(meta, indent=2) + "\n").encode("utf-8")
-        )
+        try:
+            write_text_atomic(qss_path, text)
+            write_json_atomic(directory / "meta.json", meta)
+        except BaseException:
+            remove_tree(directory)
+            raise
 
         self.refresh()
         return self.require(theme_name)

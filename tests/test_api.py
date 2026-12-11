@@ -178,5 +178,5 @@ def test_registry_accepts_another_root(registry: ThemeRegistry) -> None:
     custom = ThemeRegistry(registry.root)
     assert custom.names() == registry.names()
     assert len(ThemeRegistry(first_theme(registry).directory)) == 0  # no theme dirs inside
-    with pytest.raises(NotADirectoryError):
+    with pytest.raises(FileNotFoundError):
         ThemeRegistry(registry.root / "missing")

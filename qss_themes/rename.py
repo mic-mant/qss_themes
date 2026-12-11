@@ -9,6 +9,8 @@ Renaming touches:
 * other themes' ``duplicate_of`` fields that pointed at the old name.
 
 Asset references are relative to the theme directory, so they need no change.
+The new directory is built next to the old one and only swapped in when it is
+complete, so an interrupted rename leaves the original theme readable.
 """
 
 from __future__ import annotations
@@ -16,7 +18,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 from pathlib import Path
+
+from .persist import remove_tree, write_json_atomic, write_text_atomic
 
 __all__ = ["rename_theme", "validate_theme_name", "NAME_PATTERN"]
 
@@ -48,9 +53,33 @@ def _rewrite_header(text: str, old: str, new: str) -> str:
     return header + rest
 
 
-def _write_json(path: Path, data: dict) -> None:
-    with path.open("w", encoding="utf-8", newline="\n") as fh:
-        fh.write(json.dumps(data, indent=2) + "\n")
+def _prepare_staging(
+    staging: Path, old_name: str, new_name: str, meta: dict, stylesheet_name: str
+) -> None:
+    """Build the renamed theme inside ``staging``; touch nothing outside it."""
+    qss_path = staging / stylesheet_name
+    if not qss_path.is_file():
+        raise FileNotFoundError(f"theme {old_name}: stylesheet not found: {qss_path}")
+    target_qss = staging / f"{new_name}.qss"
+    if qss_path != target_qss:
+        qss_path.rename(target_qss)
+
+    text = _rewrite_header(target_qss.read_text(encoding="utf-8"), old_name, new_name)
+    write_text_atomic(target_qss, text)
+
+    meta["name"] = new_name
+    meta["slug"] = new_name.lower()
+    meta["stylesheet"] = target_qss.name
+    data = target_qss.read_bytes()
+    meta["sha256"] = hashlib.sha256(data).hexdigest()
+    meta["bytes"] = len(data)
+    upstream = meta.get("upstream")
+    if isinstance(upstream, dict):
+        upstream["path"] = f"{new_name}.qss"
+        url = str(upstream.get("url") or "")
+        if url.endswith(f"{old_name}.qss"):
+            upstream["url"] = url[: -len(f"{old_name}.qss")] + f"{new_name}.qss"
+    write_json_atomic(staging / "meta.json", meta)
 
 
 def rename_theme(root: str | Path, old: str, new: str) -> Path:
@@ -79,34 +108,30 @@ def rename_theme(root: str | Path, old: str, new: str) -> Path:
 
     stylesheet_name = str(meta.get("stylesheet") or f"{old_name}.qss")
 
-    old_dir.rename(new_dir)
+    staging = root_path / f".{new_name}.rename-tmp"
+    backup = root_path / f".{old_name}.rename-backup"
+    for leftover in (staging, backup):
+        if leftover.exists():
+            raise FileExistsError(f"leftover from an earlier rename: {leftover}")
 
-    qss_path = new_dir / stylesheet_name
-    if not qss_path.is_file():
-        raise FileNotFoundError(f"theme {old_name}: stylesheet not found: {qss_path}")
-    target_qss = new_dir / f"{new_name}.qss"
-    if qss_path != target_qss:
-        if target_qss.exists():
-            raise FileExistsError(f"refusing to overwrite {target_qss}")
-        qss_path.rename(target_qss)
+    shutil.copytree(old_dir, staging)
+    try:
+        _prepare_staging(staging, old_name, new_name, meta, stylesheet_name)
+    except BaseException:
+        remove_tree(staging)
+        raise
 
-    text = _rewrite_header(target_qss.read_text(encoding="utf-8"), old_name, new_name)
-    with target_qss.open("w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
-
-    meta["name"] = new_name
-    meta["slug"] = new_name.lower()
-    meta["stylesheet"] = target_qss.name
-    data = target_qss.read_bytes()
-    meta["sha256"] = hashlib.sha256(data).hexdigest()
-    meta["bytes"] = len(data)
-    upstream = meta.get("upstream")
-    if isinstance(upstream, dict):
-        upstream["path"] = f"{new_name}.qss"
-        url = str(upstream.get("url") or "")
-        if url.endswith(f"{old_name}.qss"):
-            upstream["url"] = url[: -len(f"{old_name}.qss")] + f"{new_name}.qss"
-    _write_json(new_dir / "meta.json", meta)
+    try:
+        old_dir.rename(backup)
+        try:
+            staging.rename(new_dir)
+        except BaseException:
+            backup.rename(old_dir)
+            raise
+    except BaseException:
+        remove_tree(staging)
+        raise
+    remove_tree(backup)
 
     for other in sorted(root_path.iterdir()):
         if other == new_dir or not (other / "meta.json").is_file():
@@ -118,6 +143,6 @@ def rename_theme(root: str | Path, old: str, new: str) -> Path:
             continue
         if other_meta.get("duplicate_of") == old_name:
             other_meta["duplicate_of"] = new_name
-            _write_json(other_meta_path, other_meta)
+            write_json_atomic(other_meta_path, other_meta)
 
     return new_dir
