@@ -41,6 +41,9 @@ __all__ = [
     "GradientPreview",
 ]
 
+#: Inline swatch styles replace the widget style, so the focus ring is drawn here.
+FOCUS_RING = "QPushButton:focus { border: 2px solid #1a73e8; }"
+
 class ColorField(QWidget):
     """A swatch that opens the colour picker: no text copy of what it holds."""
 
@@ -57,7 +60,8 @@ class ColorField(QWidget):
         self.swatch = QPushButton()
         self.swatch.setFixedSize(64, 22)
         self.swatch.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.swatch.setToolTip("Pick a colour")
+        self.swatch.setToolTip("Pick a colour (press Space or Enter to open the picker)")
+        self.swatch.setAccessibleName("Colour")
         self.swatch.clicked.connect(self._pick_color)
         layout.addWidget(self.swatch, 0)
         layout.addStretch(1)
@@ -75,16 +79,17 @@ class ColorField(QWidget):
     def _update_swatch(self) -> None:
         color = parse_color(self._value)
         if color is None:
-            self.swatch.setStyleSheet(
-                "QPushButton { background: #cccccc; border: 1px solid #888; }"
-            )
+            self.swatch.setStyleSheet(FOCUS_RING + "QPushButton { background: #cccccc; border: 1px solid #888; }")
             self.swatch.setToolTip(f"{self._value or 'no colour'} (not a colour value)")
+            self.swatch.setAccessibleDescription(self._value or "no colour")
             return
         self.swatch.setStyleSheet(
-            "QPushButton { border: 1px solid #666; background: "
+            FOCUS_RING
+            + "QPushButton { border: 1px solid #666; background: "
             f"rgba({color.red()}, {color.green()}, {color.blue()}, {color.alpha()}); }}"
         )
         self.swatch.setToolTip(f"{self._value} — click to pick a colour")
+        self.swatch.setAccessibleDescription(self._value)
 
     def _pick_color(self) -> None:
         initial = parse_color(self._value) or QColor("#ffffff")
@@ -110,14 +115,17 @@ class BorderField(QWidget):
         self.width_box = QSpinBox()
         self.width_box.setRange(0, 64)
         self.width_box.setMaximumWidth(72)
+        self.width_box.setAccessibleName("Border width")
         self.style_combo = QComboBox()
         self.style_combo.setMinimumWidth(88)
         self.style_combo.setEditable(True)
         self.style_combo.addItems(BORDER_STYLES)
+        self.style_combo.setAccessibleName("Border style")
         self.color_field = ColorField()
         self.mode_combo = QComboBox()
         self.mode_combo.addItems(("Colour", "Gradient"))
         self.mode_combo.setToolTip("Edit the border colour as one colour or as a gradient")
+        self.mode_combo.setAccessibleName("Border colour kind")
         self.mode_combo.setMaximumWidth(102)
 
         row = QHBoxLayout()
@@ -258,6 +266,7 @@ class GradientPreview(QWidget):
         self.setFixedHeight(26)
         self.setMinimumWidth(140)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self.setAccessibleName("Gradient preview")
         self._gradient: LinearGradient | None = None
 
     def set_gradient(self, gradient: LinearGradient | None) -> None:
@@ -285,9 +294,22 @@ class GradientDirection(QWidget):
         super().__init__(parent)
         self.setFixedSize(74, 74)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setToolTip("Drag the handles to change the gradient direction")
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.setToolTip(
+            "Drag the handles to change the gradient direction; Space selects a "
+            "handle and the arrow keys move it"
+        )
+        self.setAccessibleName("Gradient direction")
         self._gradient: LinearGradient | None = None
         self._dragging: str | None = None
+        self._active = "start"
+        self._update_description()
+
+    def _update_description(self) -> None:
+        self.setAccessibleDescription(
+            f"Selected handle: {self._active}. Space switches handle, the arrow "
+            "keys move it by 0.05, Shift moves it by 0.2."
+        )
 
     def set_gradient(self, gradient: LinearGradient | None) -> None:
         self._gradient = gradient
@@ -323,6 +345,8 @@ class GradientDirection(QWidget):
         nearest = min(distances, key=distances.get)
         if distances[nearest] <= 18:
             self._dragging = nearest
+            self._active = nearest
+            self._update_description()
             self.setFocus()
 
     def mouseMoveEvent(self, event) -> None:  # noqa: N802 - Qt name
@@ -333,6 +357,35 @@ class GradientDirection(QWidget):
 
     def mouseReleaseEvent(self, event) -> None:  # noqa: N802 - Qt name
         self._dragging = None
+
+    def keyPressEvent(self, event) -> None:  # noqa: N802 - Qt name
+        """Move the selected handle with the arrow keys; Space switches handle."""
+        if self._gradient is None:
+            super().keyPressEvent(event)
+            return
+        key = event.key()
+        if key in (Qt.Key.Key_Space, Qt.Key.Key_Return, Qt.Key.Key_Enter):
+            self._active = "end" if self._active == "start" else "start"
+            self._update_description()
+            self.update()
+            event.accept()
+            return
+        step = 0.2 if event.modifiers() & Qt.KeyboardModifier.ShiftModifier else 0.05
+        moves = {
+            Qt.Key.Key_Left: (-step, 0.0),
+            Qt.Key.Key_Right: (step, 0.0),
+            Qt.Key.Key_Up: (0.0, -step),
+            Qt.Key.Key_Down: (0.0, step),
+        }
+        if key not in moves:
+            super().keyPressEvent(event)
+            return
+        dx, dy = moves[key]
+        point = self._gradient.start if self._active == "start" else self._gradient.end
+        x = round(max(0.0, min(1.0, point[0] + dx)), 2)
+        y = round(max(0.0, min(1.0, point[1] + dy)), 2)
+        self.dragged.emit(self._active, x, y)
+        event.accept()
 
     def paintEvent(self, event) -> None:  # noqa: N802 - Qt name
         painter = QPainter(self)
@@ -348,6 +401,9 @@ class GradientDirection(QWidget):
         painter.setPen(QColor("#666"))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         painter.drawRect(canvas)
+        if self.hasFocus():
+            painter.setPen(Qt.PenStyle.DashLine)
+            painter.drawRect(self.rect().adjusted(0, 0, -1, -1))
 
 
 class GradientField(QWidget):
@@ -383,6 +439,7 @@ class GradientField(QWidget):
         self.spread_combo.setEditable(True)
         self.spread_combo.addItems(("pad", "repeat", "reflect"))
         self.spread_combo.setToolTip("spread: what the gradient does beyond its stops")
+        self.spread_combo.setAccessibleName("Gradient spread")
         self.spread_combo.setMaximumWidth(110)
         self.spread_combo.currentTextChanged.connect(self._on_spread_changed)
         column.addWidget(self.spread_combo, 0, Qt.AlignmentFlag.AlignLeft)
@@ -395,6 +452,7 @@ class GradientField(QWidget):
 
         self.add_button = QPushButton("Add stop")
         self.add_button.setToolTip("Insert a stop halfway in the widest gap")
+        self.add_button.setAccessibleName("Add gradient stop")
         self.add_button.clicked.connect(self.add_stop)
         column.addWidget(self.add_button, 0, Qt.AlignmentFlag.AlignLeft)
         column.addStretch(1)
@@ -534,6 +592,7 @@ class GradientField(QWidget):
             position.setValue(stop.position)
             position.setFixedWidth(72)
             position.setToolTip("Position of this stop, 0 at the start, 1 at the end")
+            position.setAccessibleName(f"Stop {index + 1} position")
             position.valueChanged.connect(
                 lambda number, index=index: self._on_position_changed(index, number)
             )
@@ -541,9 +600,12 @@ class GradientField(QWidget):
             swatch = QPushButton()
             swatch.setFixedSize(22, 22)
             swatch.setToolTip("Pick this stop's colour")
+            swatch.setAccessibleName(f"Stop {index + 1} colour")
+            swatch.setAccessibleDescription(stop.text)
             swatch.setStyleSheet(
-                "border: 1px solid #666; background: "
-                f"{stop.color.name(QColor.NameFormat.HexArgb)};"
+                FOCUS_RING
+                + "QPushButton { border: 1px solid #666; background: "
+                f"{stop.color.name(QColor.NameFormat.HexArgb)}; }}"
             )
             swatch.clicked.connect(
                 lambda _checked=False, index=index: self._pick_stop_color(index)
@@ -553,6 +615,7 @@ class GradientField(QWidget):
             remove.setFixedSize(22, 22)
             remove.setEnabled(removable)
             remove.setToolTip("Remove this stop")
+            remove.setAccessibleName(f"Remove stop {index + 1}")
             remove.clicked.connect(
                 lambda _checked=False, index=index: self.remove_stop(index)
             )
@@ -567,6 +630,7 @@ class GradientField(QWidget):
         self._updating = True
         try:
             self.preview.set_gradient(self._gradient)
+            self.preview.setAccessibleDescription(self.value())
             self.direction.set_gradient(self._gradient)
             if self._gradient is not None:
                 self.spread_combo.setCurrentText(self._gradient.spread)
@@ -640,6 +704,7 @@ class BoxField(QWidget):
             spin.setRange(-999, 999)
             spin.setMaximumWidth(64)
             spin.setToolTip(f"{side} length")
+            spin.setAccessibleName(f"{side} length")
             self.spins.append(spin)
             layout.addWidget(spin)
         self.unit = QLabel()

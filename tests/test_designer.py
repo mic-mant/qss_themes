@@ -14,10 +14,13 @@ pytest.importorskip("PySide6")
 
 from PySide6.QtCore import Qt  # noqa: E402
 from PySide6.QtGui import QColor  # noqa: E402
+from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import (  # noqa: E402
+    QApplication,
     QColorDialog,
     QDialogButtonBox,
     QFileDialog,
+    QLabel,
     QLineEdit,
     QMessageBox,
     QPushButton,
@@ -836,3 +839,101 @@ def test_rename_from_the_editor(qtbot, tmp_path: Path) -> None:
     assert original not in names
     assert "Renamed" in editor.statusBar().currentMessage()
     assert json.loads((root / renamed / "meta.json").read_text(encoding="utf-8"))["name"] == renamed
+
+
+# -- keyboard and accessibility ----------------------------------------------
+
+#: one value per editable kind the designer offers
+KIND_SAMPLES = (
+    ("background-color", "#ff0000"),
+    ("background-color", GRADIENT),
+    ("padding", "4px"),
+    ("padding", "1px 2px"),
+    ("border", "1px solid #ff0000"),
+    ("font-weight", "bold"),
+    ("background-image", "url(icons/svg/chevron-down.svg)"),
+)
+
+
+def test_colour_swatch_names_its_value_and_shows_focus(qtbot) -> None:
+    field = ColorField("#FF00FF")
+    qtbot.addWidget(field)
+
+    assert field.swatch.accessibleName() == "Colour"
+    assert field.swatch.accessibleDescription() == "#FF00FF"
+    # the inline swatch style replaces the widget style, so it carries its own ring
+    assert "QPushButton:focus" in field.swatch.styleSheet()
+    assert field.swatch.focusPolicy() != Qt.FocusPolicy.NoFocus
+
+
+def test_gradient_direction_moves_handles_with_the_keyboard(qtbot) -> None:
+    field = GradientField(GRADIENT)
+    qtbot.addWidget(field)
+    field.show()
+    direction = field.direction
+    direction.setFocus()
+    assert direction.focusPolicy() == Qt.FocusPolicy.StrongFocus
+    assert direction.accessibleName() == "Gradient direction"
+
+    x1, y1, x2, y2 = field.points()
+    QTest.keyClick(direction, Qt.Key.Key_Left)
+    assert field.points()[0] == pytest.approx(x1 - 0.05)
+    assert "start" in direction.accessibleDescription()
+
+    # Space selects the other handle; the arrow keys then move that one
+    QTest.keyClick(direction, Qt.Key.Key_Space)
+    assert "end" in direction.accessibleDescription()
+    QTest.keyClick(direction, Qt.Key.Key_Down)
+    assert field.points()[3] == pytest.approx(min(1.0, y2 + 0.05))
+
+
+def test_gradient_stops_are_named_for_assistive_tech(qtbot) -> None:
+    field = GradientField(GRADIENT)
+    qtbot.addWidget(field)
+    names = {child.accessibleName() for child in field.findChildren(QPushButton)}
+
+    assert "Stop 1 colour" in names
+    assert "Remove stop 1" in names
+    assert "Add gradient stop" in names
+    assert field.preview.accessibleName() == "Gradient preview"
+    assert field.preview.accessibleDescription() == field.value()
+
+
+@pytest.mark.parametrize(("prop", "value"), KIND_SAMPLES)
+def test_every_kind_focuses_a_named_editor(qtbot, prop: str, value: str) -> None:
+    field = PropertyField(prop, value, ("icons/svg/chevron-down.svg",))
+    qtbot.addWidget(field)
+    field.show()
+    field.activateWindow()
+    QApplication.processEvents()
+    assert field.mode != "none"
+    assert field.kind_combo.accessibleName() == f"{prop} kind"
+
+    field.focus_editor()
+    focused = QApplication.focusWidget()
+    assert focused is not None and field.isAncestorOf(focused), (
+        f"{field.mode}: focus_editor() did not reach this field"
+    )
+    assert focused.accessibleName(), f"{field.mode}: focused control has no accessible name"
+
+
+def test_none_kind_shows_the_cleared_value(qtbot) -> None:
+    field = PropertyField("background", "none")
+    qtbot.addWidget(field)
+    field.show()
+
+    assert field.mode == "none"
+    assert field.value() == "none"
+    assert field.findChild(QLabel, "noneValue") is not None
+
+
+def test_designer_pickers_and_sample_are_named(qtbot) -> None:
+    panel = DesignerPanel()
+    qtbot.addWidget(panel)
+    panel.load(QssDocument.parse("QPushButton {\n    color: #abcdef;\n}\n"))
+
+    assert panel.component_combo.accessibleName() == "Component"
+    assert panel.rule_combo.accessibleName() == "Rule"
+    assert panel.find_combo.accessibleName() == "Find property"
+    assert panel.sample_host.accessibleName() == "QPushButton sample"
+    assert panel.sample_host.accessibleDescription()

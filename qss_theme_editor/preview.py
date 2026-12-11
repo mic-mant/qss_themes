@@ -296,6 +296,8 @@ class PreviewPanel(QWidget):
 
         #: class names represented by the gallery (see ``GALLERY_CLASSES``)
         self.covered_classes: set[str] = set()
+        #: the widgets the cards display, in build order (used by the a11y tests)
+        self._samples: list[QWidget] = []
         self._cards: list[_Card] = []
         self._columns = 0
 
@@ -351,16 +353,34 @@ class PreviewPanel(QWidget):
             _secondary(label)
             rows_layout.addWidget(label, index, 0)
             if isinstance(row_content, QWidget):
+                widgets = [row_content]
                 rows_layout.addWidget(row_content, index, 1)
             else:
+                widgets = list(row_content)
                 holder = QWidget()
                 row = QHBoxLayout(holder)
                 row.setContentsMargins(0, 0, 0, 0)
                 row.setSpacing(8)
-                for widget in row_content:
+                for widget in widgets:
                     row.addWidget(widget)
                 row.addStretch(1)
                 rows_layout.addWidget(holder, index, 1)
+            self._samples.extend(widgets)
+            # the caption is the sample's label: make it its buddy (no Alt mnemonic
+            # here), so a screen reader announces what the sample stands for
+            labelled = False
+            for widget in widgets:
+                if (
+                    widget.focusPolicy() == Qt.FocusPolicy.NoFocus
+                    or widget.accessibleName()
+                ):
+                    continue
+                if not labelled:
+                    label.setBuddy(widget)
+                    labelled = True
+                else:
+                    # one label can buddy a single widget; name the rest after it
+                    widget.setAccessibleName(caption)
 
         self._card_widget(
             title, note, content, classes, full_width=full_width
@@ -377,6 +397,9 @@ class PreviewPanel(QWidget):
     ) -> None:
         frame = QFrame()
         frame.setObjectName("previewCard")
+        frame.setAccessibleName(title)
+        if note:
+            frame.setAccessibleDescription(note)
         frame.setFrameShape(QFrame.Shape.StyledPanel)
         layout = QVBoxLayout(frame)
         layout.setContentsMargins(14, 12, 14, 14)

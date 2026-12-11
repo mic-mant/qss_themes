@@ -312,6 +312,33 @@ def test_preview_panel_is_a_gallery(qtbot) -> None:
     assert len(panel.findChildren(QPushButton)) >= 3
 
 
+def test_gallery_samples_are_labelled_for_assistive_tech(qtbot) -> None:
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QFrame, QLabel
+
+    panel = PreviewPanel()
+    qtbot.addWidget(panel)
+    buddies = {
+        label.buddy()
+        for label in panel.findChildren(QLabel)
+        if label.buddy() is not None
+    }
+
+    unnamed = [
+        sample
+        for sample in panel._samples
+        if sample.focusPolicy() != Qt.FocusPolicy.NoFocus
+        and not sample.accessibleName()
+        and sample not in buddies
+    ]
+    assert not unnamed, (
+        "focusable gallery samples without a label: "
+        f"{sorted({type(w).__name__ for w in unnamed})}"
+    )
+    cards = panel.findChildren(QFrame, "previewCard")
+    assert cards and all(card.accessibleName() for card in cards)
+
+
 def test_gallery_shows_every_component_the_themes_style(
     registry: ThemeRegistry, qtbot
 ) -> None:

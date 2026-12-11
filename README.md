@@ -123,7 +123,9 @@ busy) appear next to the normal one, so a screenshot covers the whole sheet.
 `:hover`, `:pressed`, `:focus` and open-menu rules appear as soon as the samples
 are used. The gallery reflows from two columns to one as the pane is resized and
 can be used directly as a source for screenshots. `url()` paths resolve against
-the open theme, so icons keep working while editing.
+ the open theme, so icons keep working while editing. Each card is named after
+ its title and every sample takes its caption as its label, so a screen reader
+ announces what each sample stands for.
 
 ### Designer tab (default)
 
@@ -152,6 +154,10 @@ No hand-written QSS is needed:
    - a spin box for a single length, or four linked spin boxes for a one-to-four
      value shorthand (`padding`, `margin`, `border-width`, `border-radius`);
    - combo boxes for keywords and an icon picker for `image: url(...)`.
+
+   Every control is reachable with `Tab`. The swatch and the gradient canvas
+   carry an accessible name, the canvas draws a focus ring, `Space` selects one
+   of its two handles and the arrow keys move it (`Shift` moves further).
 4. Watch the result: every change reaches the component sample immediately and
    the gallery within a quarter of a second, **before any commit**.
 5. Press **Commit changes**: only the edited values are patched into the theme

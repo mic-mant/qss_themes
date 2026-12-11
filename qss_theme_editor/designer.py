@@ -133,6 +133,7 @@ class PropertyField(QWidget):
         self.kind_combo = QComboBox()
         self.kind_combo.setObjectName("kindCombo")
         self.kind_combo.setToolTip("The kind of value this property holds here")
+        self.kind_combo.setAccessibleName(f"{prop} kind")
         self.kind_combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
         self.kind_combo.setMaximumWidth(130)
         for kind in self._kinds:
@@ -232,6 +233,8 @@ class PropertyField(QWidget):
             editor = self.line
 
         self._editor = editor
+        if not editor.accessibleName():
+            editor.setAccessibleName(self.property_name)
         self._host_layout.addWidget(editor, 1)
         if isinstance(editor, (ColorField, GradientField, BorderField, BoxField)):
             editor.changed.connect(self._on_edited)
@@ -389,13 +392,16 @@ class DesignerPanel(QWidget):
         picker = QFormLayout()
         self.component_combo = QComboBox()
         self.component_combo.setObjectName("componentCombo")
+        self.component_combo.setAccessibleName("Component")
         self.rule_combo = QComboBox()
         self.rule_combo.setObjectName("ruleCombo")
+        self.rule_combo.setAccessibleName("Rule")
         self.rule_combo.setToolTip(
             "Each state is a separate rule: :hover, :pressed, :disabled, ::indicator…"
         )
         self.find_combo = QComboBox()
         self.find_combo.setObjectName("findCombo")
+        self.find_combo.setAccessibleName("Find property")
         self.find_combo.setEditable(True)
         self.find_combo.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         self.find_combo.setToolTip(
@@ -417,6 +423,10 @@ class DesignerPanel(QWidget):
 
         self.sample_host = QFrame()
         self.sample_host.setObjectName("sampleHost")
+        self.sample_host.setAccessibleName("Component preview")
+        self.sample_host.setAccessibleDescription(
+            "Live sample of the selected component, styled with the current stylesheet"
+        )
         self.sample_host.setFrameShape(QFrame.Shape.StyledPanel)
         self.sample_host.setMinimumHeight(120)
         self._sample_layout = QVBoxLayout(self.sample_host)
@@ -426,6 +436,10 @@ class DesignerPanel(QWidget):
 
         self.form_scroll = QScrollArea()
         self.form_scroll.setObjectName("propertyScroll")
+        self.form_scroll.setAccessibleName("Property controls")
+        self.form_scroll.setAccessibleDescription(
+            "Scrollable controls for every property of the selected rule"
+        )
         self.form_scroll.setWidgetResizable(True)
         self._form_host = QWidget()
         self._form_layout = QFormLayout(self._form_host)
@@ -647,6 +661,7 @@ class DesignerPanel(QWidget):
         self._clear_sample()
         sample = sample_widget(name)
         sample.setStyleSheet(self._qss)
+        self.sample_host.setAccessibleName(f"{name} sample")
         self._sample_layout.addWidget(sample)
         self._sample = sample
 
