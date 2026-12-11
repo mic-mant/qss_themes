@@ -71,6 +71,7 @@ tests/                      pytest suite (theme data, API, document model, desig
 scripts/standardize.py      normalizer, with --check for verification only
 scripts/complete_themes.py  fills a theme's missing component rules, with --check
 scripts/make_previews.py    renders the square theme previews in docs/previews/
+scripts/uniform_metrics.py  aligns every theme's widget sizes and paddings with Ubuntu
 docs/previews/*.png         one 300 x 300 thumbnail per theme, shown above
 ```
 
@@ -205,25 +206,25 @@ stylesheet applied.
 
 | Theme | Bytes | Icons | Icon color | Notes |
 | --- | ---: | ---: | --- | --- |
-| Clear_Light | 36 787 | 9 | `#000000` | SVG sub-controls |
-| Corporate_Blue | 11 839 | 0 | — | |
-| Critical | 19 270 | 11 | `#00ffa3` | Original; charcoal editorial, mint and orange details |
-| Dark_Night | 10 302 | 0 | — | |
-| Fox | 18 409 | 11 | `#f0d27d` | Original; gradient surfaces |
-| Green_Accents | 16 739 | 11 | `#a9b7c6` | SVG sub-controls |
-| Grey | 18 462 | 0 | — | |
-| Lime_Neon | 12 497 | 0 | — | |
-| MacOS | 19 303 | 11 | `#272727` | SVG sub-controls |
-| Polychrome | 18 436 | 11 | `#f0d878` | Original; coral, gold and violet accents |
-| Sublime | 11 830 | 0 | — | |
-| The_Space | 21 723 | 0 | — | |
-| The_Viewport | 18 714 | 11 | `#b7ef09` | Original; lime on green-black gradients |
-| Ubuntu | 18 839 | 11 | `#272727` | SVG sub-controls |
+| Clear_Light | 40 845 | 9 | `#000000` | SVG sub-controls |
+| Corporate_Blue | 16 798 | 0 | — | |
+| Critical | 21 240 | 11 | `#00ffa3` | Original; charcoal editorial, mint and orange details |
+| Dark_Night | 15 182 | 0 | — | |
+| Fox | 20 442 | 11 | `#f0d27d` | Original; gradient surfaces |
+| Green_Accents | 17 357 | 11 | `#a9b7c6` | SVG sub-controls |
+| Grey | 23 476 | 0 | — | |
+| Lime_Neon | 17 705 | 0 | — | |
+| MacOS | 19 121 | 11 | `#272727` | SVG sub-controls |
+| Polychrome | 20 469 | 11 | `#f0d878` | Original; coral, gold and violet accents |
+| Sublime | 16 789 | 0 | — | |
+| The_Space | 27 414 | 0 | — | |
+| The_Viewport | 20 689 | 11 | `#b7ef09` | Original; lime on green-black gradients |
+| Ubuntu | 18 839 | 11 | `#272727` | SVG sub-controls and the geometry template |
 
 `Fox` is an original theme built for this library: midnight-navy gradient
-surfaces, ember and gold accents, 6–8 px radii and custom SVG sub-controls. Its
-palette comes from a supplied interface template, and `scripts/standardize.py`
-leaves it alone like the app themes.
+surfaces, ember and gold accents and custom SVG sub-controls. Its palette comes
+from a supplied interface template, and `scripts/standardize.py` leaves it
+alone like the app themes.
 
 `Polychrome` is the second original theme: charcoal-plum gradient surfaces with
 coral, gold and violet accents, a sunset default button and progress bar, gold
@@ -233,14 +234,14 @@ interface template.
 `The_Viewport` is the third original theme, derived from the design tokens of
 the micmant3d site: green-black layered surfaces, soft white text and an acid
 lime (`#b7ef09`) accent that fades to `#78e400` on default buttons, selections
-and progress bars. Hairline lime-tinted borders, 8–12 px radii and Montserrat
-carry the page's web feel into the widgets.
+and progress bars. Hairline lime-tinted borders carry the page's web feel into
+the widgets.
 
 `Critical` is the fourth original theme, derived from the design tokens of the
 Massa Critica site: a charcoal editorial surface, vivid mint (`#00ffa3`) as the
 primary accent and bright orange (`#ff6e34`) for hover details, slider handles,
-LCD digits and tooltips. Mint-tinted hairlines, orange hover states, 6–10 px
-radii and Plus Jakarta Sans reproduce the archive's web interface.
+LCD digits and tooltips. Mint-tinted hairlines and orange hover states
+reproduce the archive's web interface.
 
 `Corporate_Blue` and `Sublime` are the JSON themes of `video_barcode_gen`;
 `Dark_Night` is the inline `DARK_THEME_STYLESHEET` of `musicLO`. They are
@@ -254,6 +255,12 @@ a widget with the platform look:
 python scripts/complete_themes.py          # append the missing rules
 python scripts/complete_themes.py --check  # exit 1 while any theme has a gap
 ```
+
+Every theme also uses the widget geometry of `Ubuntu`: the same padding,
+margins, border radius, border width, sizes, spacing, font size and font family
+for the same selector. Only the colours change between themes, so switching
+theme never moves the layout. `python scripts/uniform_metrics.py` applies the
+template and `--check` reports a theme that drifted from it.
 
 The appended rules use the theme's own palette (base, panel, field, text,
 border, accent, inferred from existing rules), so a partial stylesheet such as

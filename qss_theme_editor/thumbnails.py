@@ -86,8 +86,8 @@ class ThumbnailPreview(QWidget):
 
     def _build(self) -> None:
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(10, 10, 10, 10)
-        outer.setSpacing(6)
+        outer.setContentsMargins(8, 8, 8, 8)
+        outer.setSpacing(4)
 
         header = QHBoxLayout()
         header.setContentsMargins(0, 0, 0, 0)
@@ -171,7 +171,9 @@ class ThumbnailPreview(QWidget):
 
         listing = QListWidget()
         listing.setObjectName("thumbnailList")
-        listing.addItems(["Theme preview", "Component gallery"])
+        # One row: themes with larger paddings cannot fit two in the canvas, and
+        # a cut row would hide the theme's selection colour.
+        listing.addItem("Component gallery")
         listing.setCurrentRow(0)
         listing.setAlternatingRowColors(True)
         listing.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
