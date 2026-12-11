@@ -99,6 +99,52 @@ registry.save("MacOS", edited_qss)           # write in place + refresh the chec
 
 Applying a theme needs a Qt binding (PySide6, PyQt6 or PyQt5).
 
+## Downstream integration
+
+The sibling Qt apps use this repository as a git submodule. They must not copy
+stylesheets, icons or theme-loading code; use this sequence once, at start-up:
+
+```python
+import sys
+from pathlib import Path
+
+SUBMODULE = Path(__file__).resolve().parents[2] / "qss_themes"
+if SUBMODULE.is_dir():
+    sys.path.insert(0, str(SUBMODULE))
+
+try:
+    from qss_themes import ThemeRegistry
+except ImportError:                      # submodule not checked out
+    ThemeRegistry = None
+
+DEFAULT_THEME = "Ubuntu"
+
+def load_theme(root=None):
+    """The preferred theme, any theme, or None to keep the platform style."""
+    if ThemeRegistry is None:
+        return None
+    try:
+        registry = ThemeRegistry(root, strict=False)
+    except (FileNotFoundError, NotADirectoryError, ValueError):
+        return None
+    theme = registry.get(DEFAULT_THEME)
+    return theme if theme is not None else next(iter(registry), None)
+
+theme = load_theme()
+if theme is not None:
+    theme.apply()                        # after QApplication exists
+```
+
+- `strict=False` loads a theme directory even when a stylesheet references an
+  icon it does not ship.
+- `get()` returns `None` for an unknown name; `next(iter(registry), None)` is the
+  fallback when the default theme was renamed or removed.
+- A missing submodule, an empty folder or an import error gives `None`: the app
+  runs with the platform style and does not crash. Do not add local copies.
+- Apply the theme once, after `QApplication`; `theme.apply(widget)` styles a
+  single widget instead.
+- Keep `QSS_THEMES_DIR` for development builds that point at another checkout.
+
 ## Editor
 
 ```bash
