@@ -13,6 +13,25 @@ an enhanced collection built on the original
 MIT licensed; see the Themes section below for per-theme provenance,
 checksums and attribution.
 
+## Theme previews
+
+Every theme is rendered with the same miniature interface — a title row, tabs,
+a search field, a combo box, buttons, toggles, a slider, a progress bar and a
+list — on a 300 × 300 canvas, so the images compare directly. They are stored in
+`docs/previews/` and the editor writes them again from *Library → Export theme
+previews…*; `python scripts/make_previews.py` regenerates this folder from a
+checkout.
+
+| Clear_Light | Corporate_Blue | Critical | Dark_Night |
+| :-: | :-: | :-: | :-: |
+| ![Clear_Light](docs/previews/clear_light.png) | ![Corporate_Blue](docs/previews/corporate_blue.png) | ![Critical](docs/previews/critical.png) | ![Dark_Night](docs/previews/dark_night.png) |
+| **Fox** | **Green_Accents** | **Grey** | **Lime_Neon** |
+| ![Fox](docs/previews/fox.png) | ![Green_Accents](docs/previews/green_accents.png) | ![Grey](docs/previews/grey.png) | ![Lime_Neon](docs/previews/lime_neon.png) |
+| **MacOS** | **Polychrome** | **Sublime** | **The_Space** |
+| ![MacOS](docs/previews/macos.png) | ![Polychrome](docs/previews/polychrome.png) | ![Sublime](docs/previews/sublime.png) | ![The_Space](docs/previews/the_space.png) |
+| **The_Viewport** | **Ubuntu** | | |
+| ![The_Viewport](docs/previews/the_viewport.png) | ![Ubuntu](docs/previews/ubuntu.png) | | |
+
 ## Tech Stack & Architecture
 
 - **Library**: Python package `qss_themes`, which provides theme loading,
@@ -51,6 +70,8 @@ qss_theme_editor/           package: visual QSS editor and document model
 tests/                      pytest suite (theme data, API, document model, designer, editor)
 scripts/standardize.py      normalizer, with --check for verification only
 scripts/complete_themes.py  fills a theme's missing component rules, with --check
+scripts/make_previews.py    renders the square theme previews in docs/previews/
+docs/previews/*.png         one 300 x 300 thumbnail per theme, shown above
 ```
 
 ## Python API
@@ -150,7 +171,10 @@ designer when it changes.
   *Export all themes…* copies every theme into a chosen folder as
   `<folder>/<Theme>/<Theme>.qss` plus `meta.json` and its icons, ready to be
   dropped back into a themes directory. The open theme is exported with the
-  editor text, unsaved edits included.
+  editor text, unsaved edits included. *Export theme previews…* writes a square
+  300 × 300 PNG per theme (`<slug>.png`, e.g. `critical.png`) into a chosen
+  folder, using the same miniature interface for every theme; the open theme is
+  rendered from the editor text.
 - **Theme** — *Create new…*, *Save*, *Rename…* and *Export copy…*.
 
 *Create new…* writes `themes/<Name>/<Name>.qss` from the neutral starter
@@ -166,6 +190,7 @@ with unsaved edits asks whether to save.
 | Save the theme in place (stylesheet + meta checksum) | Theme | `Ctrl+S` |
 | Export a copy elsewhere | Theme | `Ctrl+Shift+S` |
 | Export every theme into a folder | Library | — |
+| Export a square preview per theme | Library | — |
 | Reload the theme from disk | Library | `F5` / `Ctrl+R` |
 
 QSS fails silently in Qt, so the status bar reports the structural problems it

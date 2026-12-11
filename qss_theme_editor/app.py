@@ -37,6 +37,7 @@ from qss_theme_editor.designer import DesignerPanel
 from qss_theme_editor.preview import PreviewPanel
 from qss_theme_editor.qss_doc import QssDocument
 from qss_theme_editor.starter import starter_stylesheet
+from qss_theme_editor.thumbnails import generate_theme_thumbnails
 
 __all__ = ["MainWindow", "main", "validate_qss", "PREVIEW_DELAY_MS"]
 
@@ -182,6 +183,13 @@ class MainWindow(QMainWindow):
         self.export_all_action.setToolTip("Copy every theme into a folder of your choice")
         self.export_all_action.triggered.connect(self.export_all_themes_dialog)
         self.library_menu.addAction(self.export_all_action)
+
+        self.export_previews_action = QAction("Export theme previews…", self)
+        self.export_previews_action.setToolTip(
+            "Write a square 300 x 300 PNG thumbnail for every theme"
+        )
+        self.export_previews_action.triggered.connect(self.export_theme_previews_dialog)
+        self.library_menu.addAction(self.export_previews_action)
 
         self.theme_menu = QMenu("Theme", self)
 
@@ -408,6 +416,49 @@ class MainWindow(QMainWindow):
             self,
             "Export complete",
             f"Exported {len(written)} themes to\n{directory}",
+        )
+        return written
+
+    def export_theme_previews(
+        self,
+        directory: str | Path,
+        *,
+        image_format: str = "PNG",
+    ) -> list[Path]:
+        """Write one square 300 x 300 thumbnail per theme into ``directory``.
+
+        The open theme is rendered from the text in the editor, so its thumbnail
+        includes edits that are not saved yet.
+        """
+        overrides = None
+        if self.current_theme is not None and self._dirty:
+            overrides = {
+                self.current_theme.name: rewrite_urls(
+                    self.stylesheet_text, self.current_theme.directory, strict=False
+                )
+            }
+        return generate_theme_thumbnails(
+            self.registry,
+            directory,
+            image_format=image_format,
+            overrides=overrides,
+        )
+
+    def export_theme_previews_dialog(self) -> list[Path] | None:
+        """Ask for a folder and write a thumbnail per theme into it."""
+        directory = QFileDialog.getExistingDirectory(
+            self, "Export theme previews", str(Path.cwd())
+        )
+        if not directory:
+            return None
+        try:
+            written = self.export_theme_previews(directory)
+        except (OSError, RuntimeError) as exc:
+            QMessageBox.warning(self, "Preview export failed", str(exc))
+            return None
+
+        self.statusBar().showMessage(
+            f"Exported {len(written)} theme previews to {directory}"
         )
         return written
 

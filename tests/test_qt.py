@@ -18,6 +18,7 @@ from qss_theme_editor.app import MainWindow, validate_qss  # noqa: E402
 from qss_theme_editor.preview import PreviewPanel  # noqa: E402
 from qss_theme_editor.qss_doc import QssDocument  # noqa: E402
 from qss_theme_editor.starter import starter_stylesheet  # noqa: E402
+from qss_theme_editor.thumbnails import THUMBNAIL_SIZE  # noqa: E402
 
 THEMES = Path(__file__).resolve().parent.parent / "themes"
 
@@ -206,7 +207,11 @@ def test_toolbar_groups_the_actions_into_two_menus(window: MainWindow) -> None:
         action.text() for action in window.theme_menu.actions() if not action.isSeparator()
     ]
 
-    assert library == ["Reload from disk", "Export all themes…"]
+    assert library == [
+        "Reload from disk",
+        "Export all themes…",
+        "Export theme previews…",
+    ]
     assert theme == ["Create new…", "Save", "Rename…", "Export copy…"]
     assert window.library_menu.title() == "Library"
     assert window.theme_menu.title() == "Theme"
@@ -284,6 +289,19 @@ def test_export_all_themes_includes_unsaved_edits(
 
     exported = target / theme.name / theme.stylesheet_path.name
     assert exported.read_text(encoding="utf-8") == "QWidget { color: #abcdef; }"
+
+
+def test_export_theme_previews_writes_a_square_png_per_theme(
+    scratch_window: MainWindow, tmp_path: Path
+) -> None:
+    written = scratch_window.export_theme_previews(tmp_path / "previews")
+
+    assert len(written) == len(scratch_window.registry)
+    for path in written:
+        assert path.suffix == ".png"
+        assert path.is_file()
+        pixmap = QPixmap(str(path))
+        assert (pixmap.width(), pixmap.height()) == (THUMBNAIL_SIZE, THUMBNAIL_SIZE)
 
 
 def test_preview_panel_is_a_gallery(qtbot) -> None:
