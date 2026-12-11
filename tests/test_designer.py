@@ -39,6 +39,7 @@ from qss_theme_editor.designer import (  # noqa: E402
     format_color,
     format_gradient,
     infer_kind,
+    parse_box,
     parse_color,
     parse_gradient,
     split_border,
@@ -839,6 +840,47 @@ def test_rename_from_the_editor(qtbot, tmp_path: Path) -> None:
     assert original not in names
     assert "Renamed" in editor.statusBar().currentMessage()
     assert json.loads((root / renamed / "meta.json").read_text(encoding="utf-8"))["name"] == renamed
+
+
+# -- malformed values ---------------------------------------------------------
+
+
+def test_gradient_rejects_non_finite_numbers() -> None:
+    template = (
+        "qlineargradient(x1:{value}, y1:0, x2:1, y2:0, stop:0 #fff, stop:1 #000)"
+    )
+    for value in ("nan", "inf", "-inf", "1e999"):
+        assert parse_gradient(template.format(value=value)) is None
+
+    assert parse_gradient(
+        "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:nan #fff, stop:1 #000)"
+    ) is None
+    assert parse_gradient(template.format(value="0.25")) is not None
+
+
+def test_malformed_gradient_keeps_its_text_and_clears_the_preview(qtbot) -> None:
+    field = GradientField(GRADIENT)
+    qtbot.addWidget(field)
+    malformed = "qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 notacolour, stop:1 #000)"
+
+    field.set_value(malformed)
+
+    assert field.value() == malformed
+    assert field.points() == (0.0, 0.0, 1.0, 0.0)
+    assert "not a gradient value" in field.preview.toolTip()
+    assert field.preview.accessibleDescription() == malformed
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["", "   ", "qlineargradient(", "rgba(", "#", "1px solid", "url(", "rgb(a, b, c)"],
+)
+def test_parsers_never_raise_on_malformed_text(value: str) -> None:
+    color = parse_color(value)
+    assert color is None or color.isValid()
+    parse_gradient(value)
+    parse_box(value)
+    split_border(value)
 
 
 # -- keyboard and accessibility ----------------------------------------------

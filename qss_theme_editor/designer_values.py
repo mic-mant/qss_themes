@@ -8,6 +8,7 @@ rest of the stylesheet byte-identical.
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field as dataclass_field
 
@@ -142,6 +143,20 @@ def parse_box(value: str) -> list[tuple[int, str]] | None:
     if not text or _BOX_RE.match(text) is None:
         return None
     return [(int(number), unit.lower()) for number, unit in _NUMBER_PART_RE.findall(text)]
+
+
+def _finite_number(text: str) -> float | None:
+    """``text`` as a finite float; ``None`` when it is not a QSS number.
+
+    ``float()`` also accepts ``nan`` and ``inf``, which no Qt coordinate or stop
+    position can hold, so they count as malformed here instead of reaching the
+    painter.
+    """
+    try:
+        number = float(text)
+    except ValueError:
+        return None
+    return number if math.isfinite(number) else None
 
 
 def _alpha_byte(text: str) -> int | None:
@@ -357,19 +372,16 @@ def parse_gradient(value: str) -> LinearGradient | None:
             gradient.spread = raw.lower()
             gradient.written.add(key)
         elif key in _GRADIENT_KEYS:
-            try:
-                gradient.coords[key] = float(raw)
-            except ValueError:
+            number = _finite_number(raw)
+            if number is None:
                 return None
+            gradient.coords[key] = number
             gradient.written.add(key)
         elif key == "stop":
             position_text, _, colour_text = raw.partition(" ")
             colour = parse_color(colour_text.strip())
-            try:
-                position = float(position_text)
-            except ValueError:
-                return None
-            if colour is None:
+            position = _finite_number(position_text)
+            if position is None or colour is None:
                 return None
             gradient.stops.append(GradientStop(position, colour, colour_text.strip()))
         else:

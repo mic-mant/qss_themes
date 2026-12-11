@@ -472,10 +472,16 @@ class GradientField(QWidget):
     def set_value(self, text: str) -> None:
         self._text = text
         gradient = parse_gradient(text)
-        if gradient is not None:
-            self._gradient = gradient
+        if gradient is None:
+            # keep the text as written, but do not leave the previous gradient
+            # painted as if it were this value
+            self._gradient = None
             self._rebuild_stops()
             self._refresh()
+            return
+        self._gradient = gradient
+        self._rebuild_stops()
+        self._refresh()
 
     def points(self) -> tuple[float, float, float, float]:
         if self._gradient is None:
@@ -631,6 +637,11 @@ class GradientField(QWidget):
         try:
             self.preview.set_gradient(self._gradient)
             self.preview.setAccessibleDescription(self.value())
+            self.preview.setToolTip(
+                "The gradient this value holds"
+                if self._gradient is not None
+                else f"{self._text or 'no value'} (not a gradient value)"
+            )
             self.direction.set_gradient(self._gradient)
             if self._gradient is not None:
                 self.spread_combo.setCurrentText(self._gradient.spread)
