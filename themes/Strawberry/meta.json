@@ -1,0 +1,21 @@
+{
+  "name": "Strawberry",
+  "slug": "strawberry",
+  "stylesheet": "Strawberry.qss",
+  "assets": [
+    "icons/svg/checkbox-checked.svg",
+    "icons/svg/radio-checked.svg",
+    "icons/svg/checkbox-unchecked.svg",
+    "icons/svg/radio-unchecked.svg",
+    "icons/svg/dropdown.svg"
+  ],
+  "icon_count": 5,
+  "duplicate_of": null,
+  "palette": {
+    "icon": "#d92b5c",
+    "inner": "#ffffff"
+  },
+  "standardized": 1,
+  "sha256": "99429aadd455343687563dfe8b29f27d01eddde7e0927b2b8ef92d35eafdec72",
+  "bytes": 16967
+}
