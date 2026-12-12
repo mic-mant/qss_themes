@@ -2,6 +2,7 @@
   "name": "Green_Accents",
   "slug": "green_accents",
   "stylesheet": "Green_Accents.qss",
+  "license": "MIT",
   "assets": [
     "icons/svg/checkbox-unchecked.svg",
     "icons/svg/checkbox-checked.svg",

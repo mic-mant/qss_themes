@@ -2,6 +2,7 @@
   "name": "Polychrome",
   "slug": "polychrome",
   "stylesheet": "Polychrome.qss",
+  "license": "MIT",
   "assets": [
     "icons/svg/close.svg",
     "icons/svg/maximize.svg",
@@ -21,7 +22,7 @@
     "icon": "#f0d878",
     "inner": "#191921"
   },
+  "standardized": 1,
   "sha256": "3943bfb3eb720f6df18bde2fbc0edaeee4aff72c3888882761b43edff76fec7b",
-  "bytes": 20302,
-  "standardized": 1
+  "bytes": 20302
 }

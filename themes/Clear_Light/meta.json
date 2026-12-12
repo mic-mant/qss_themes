@@ -2,6 +2,7 @@
   "name": "Clear_Light",
   "slug": "clear_light",
   "stylesheet": "Clear_Light.qss",
+  "license": "MIT",
   "assets": [
     "icons/svg/dropdown.svg",
     "icons/svg/arrow-right.svg",

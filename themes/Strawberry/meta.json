@@ -2,6 +2,7 @@
   "name": "Strawberry",
   "slug": "strawberry",
   "stylesheet": "Strawberry.qss",
+  "license": "MIT",
   "assets": [
     "icons/svg/checkbox-checked.svg",
     "icons/svg/radio-checked.svg",

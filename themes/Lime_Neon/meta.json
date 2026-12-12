@@ -2,6 +2,7 @@
   "name": "Lime_Neon",
   "slug": "lime_neon",
   "stylesheet": "Lime_Neon.qss",
+  "license": "MIT",
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,

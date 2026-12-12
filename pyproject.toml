@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "qss-themes"
-version = "0.1.0"
+version = "1.0.0"
 description = "Qt Style Sheets, normalized, with a small Python API and a live visual editor"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -12,7 +12,7 @@ license = { file = "LICENSE.md" }
 authors = [{ name = "mic-mant" }]
 keywords = ["qt", "qss", "qtstylesheet", "themes", "pyside6", "pyqt6"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",

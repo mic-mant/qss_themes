@@ -8,8 +8,6 @@ A collection of self-contained Qt Style Sheets for PySide6 applications, with a 
 
 ## Theme gallery
 
-Every preview is the same miniature interface on a 300 × 300 canvas, so the themes compare directly.
-
 | ![Clear_Light](docs/previews/clear_light.png)<br>**Clear_Light** | ![Corporate_Blue](docs/previews/corporate_blue.png)<br>**Corporate_Blue** | ![Critical](docs/previews/critical.png)<br>**Critical** | ![Dark_Night](docs/previews/dark_night.png)<br>**Dark_Night** | ![Fox](docs/previews/fox.png)<br>**Fox** |
 | :-: | :-: | :-: | :-: | :-: |
 | ![Green_Accents](docs/previews/green_accents.png)<br>**Green_Accents** | ![Grey](docs/previews/grey.png)<br>**Grey** | ![Lime_Neon](docs/previews/lime_neon.png)<br>**Lime_Neon** | ![MacOS](docs/previews/macos.png)<br>**MacOS** | ![Polychrome](docs/previews/polychrome.png)<br>**Polychrome** |
@@ -29,6 +27,15 @@ Update it later:
 ```bash
 git submodule update --remote qss_themes
 ```
+
+That command follows the head of `main`. To stay on a tested version, pin a release tag:
+
+```bash
+git -C qss_themes checkout v1.0.0
+```
+
+Then commit the new submodule pointer in your project. The [changelog](CHANGELOG.md) lists what
+changed in each version.
 
 Keep the themes in the submodule. Do not copy stylesheets or icons into the app.
 
@@ -74,13 +81,13 @@ A theme is one directory:
 themes/
   MyTheme/
     MyTheme.qss          the stylesheet
-    meta.json            name, slug, stylesheet, palette, assets, checksum
+    meta.json            name, slug, stylesheet, license, palette, assets, checksum
     icons/svg/*.svg      only the icons the stylesheet references
 ```
 
 1. In the editor, choose **Theme → Create new…**. It writes `themes/MyTheme/MyTheme.qss` with a rule for every supported component. Or copy a bundled folder (`themes/Ubuntu`, for example) and rename the `.qss` file.
 2. Edit the colours in the designer. Every theme uses the geometry of `Ubuntu` — the same padding, margins, radii, sizes, spacing and fonts — so a new theme changes colours, not layout.
-3. `meta.json` holds `name`, `slug`, `stylesheet`, `palette`, `assets`, `sha256` and `bytes`. The editor refreshes the checksum and size when it saves. Icons referenced as `url(icons/svg/...)` stay relative to the theme folder.
+3. `meta.json` holds `name`, `slug`, `stylesheet`, `license`, `palette`, `assets`, `sha256` and `bytes`. The editor refreshes the checksum and size when it saves. `license` is always `"MIT"`: `scripts/standardize.py` writes it and CI fails without it. Icons referenced as `url(icons/svg/...)` stay relative to the theme folder.
 4. Keep the stylesheet text you did not edit. The designer reads the current notation (`rgba()` alpha on the QSS 0–255 scale, hex, named colours, `qlineargradient(...)`) and writes back the same spelling.
 
 To load a theme from outside the bundled folder, point the registry at it:
@@ -92,8 +99,29 @@ registry = ThemeRegistry("path/to/themes")   # or set QSS_THEMES_DIR
 theme = registry["MyTheme"]
 ```
 
+## Contributing
+
+Themes and code are welcome. Every theme in this repository is MIT, and every new theme must be
+MIT too. [CONTRIBUTING.md](CONTRIBUTING.md) has the full rules. The short version:
+
+1. Fork the repository, clone your fork, then open **Actions → Enable workflows** once.
+2. Make a branch: `git switch -c my-theme`.
+3. Start from `themes/Ubuntu`, or open the editor and choose **Theme → Create new…**.
+4. Change the colours and keep the geometry of `Ubuntu`. Keep the header comment
+   `/* Name - Qt Style Sheet */` and the existing QSS notation.
+5. Generate the preview with `python scripts/make_previews.py` and keep
+   `docs/previews/<slug>.png`.
+6. Run the checks: `python -m pytest`, then `standardize.py`, `complete_themes.py` and
+   `uniform_metrics.py` with `--check`.
+7. Push the branch and open a pull request. One theme per pull request. Say which checks you ran.
+8. The `tests` job must be green before the merge.
+
+Send only a theme you wrote yourself, or one that is public domain or CC0. Do not send a theme
+copied from a project with another licence. Write in the pull request: "I wrote this theme and I
+license it under MIT."
+
 ## Licence and credits
 
 MIT — see [LICENSE.md](LICENSE.md). © 2026 mic-mant.
 
-`Critical`, `Fox`, `Polychrome`, `Strawberry` and `The_Viewport` are original to this library. The other themes are maintained here as normal themes of the collection.
+Current version: 1.0.0. See [CHANGELOG.md](CHANGELOG.md).

@@ -2,11 +2,12 @@
   "name": "Dark_Night",
   "slug": "dark_night",
   "stylesheet": "Dark_Night.qss",
+  "license": "MIT",
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
   "palette": null,
+  "standardized": 1,
   "sha256": "ef4a5a984dda5d6262effe6eb6c776276f08f14de9423bff4862e1def65179ad",
-  "bytes": 14995,
-  "standardized": 1
+  "bytes": 14995
 }

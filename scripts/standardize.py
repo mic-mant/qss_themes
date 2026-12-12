@@ -9,7 +9,7 @@ Phase 3 of the project:
   ``currentColor`` (it paints black), so bake the theme's icon colour into each
   icon, and the theme's background colour into the inner white strokes of the
   checked indicators;
-* refresh the checksums in ``themes/<Name>/meta.json``.
+* refresh the checksums in ``themes/<Name>/meta.json`` and declare the MIT licence there.
 
 Usage::
 
@@ -28,6 +28,25 @@ from pathlib import Path
 
 THEMES_DIR = Path(__file__).resolve().parent.parent / "themes"
 TAB = "    "
+
+#: Every theme ships under the repository licence, so ``meta.json`` says so and
+#: ``--check`` fails when a theme lacks the field or declares another licence.
+LICENSE = "MIT"
+
+#: The canonical ``meta.json`` key order; unknown keys follow, in their own order.
+META_ORDER = (
+    "name",
+    "slug",
+    "stylesheet",
+    "license",
+    "assets",
+    "icon_count",
+    "duplicate_of",
+    "palette",
+    "standardized",
+    "sha256",
+    "bytes",
+)
 
 # icon: colour baked into currentColor; inner: colour for the white detail
 # strokes of checked indicators (visually a cut-out of the widget background).
@@ -106,6 +125,13 @@ def theme_palette(theme_dir: Path, meta: dict) -> dict[str, str] | None:
     return PALETTES.get(theme_dir.name)
 
 
+def ordered_meta(meta: dict) -> dict:
+    """The metadata in the canonical key order, with unknown keys kept at the end."""
+    ordered = {key: meta[key] for key in META_ORDER if key in meta}
+    ordered.update({key: value for key, value in meta.items() if key not in ordered})
+    return ordered
+
+
 def asset_refs(qss_text: str) -> list[str]:
     refs: list[str] = []
     for match in URL_RE.finditer(qss_text):
@@ -147,15 +173,23 @@ def process(theme_dir: Path, check: bool) -> int:
                 svg_path.write_bytes(new_svg.encode("utf-8"))
 
     if check:
+        if meta.get("license") != LICENSE:
+            print(
+                f"{name:<13} meta.json license={meta.get('license')!r} "
+                f"expected {LICENSE!r}"
+            )
+            changed += 1
         return changed
 
     data = qss_path.read_bytes()
+    meta["license"] = LICENSE
     meta["assets"] = refs
     meta["icon_count"] = len(icons)
     meta["palette"] = {"icon": palette["icon"], "inner": palette["inner"]} if palette else None
     meta["standardized"] = 1
     meta["sha256"] = sha256(data)
     meta["bytes"] = len(data)
+    meta = ordered_meta(meta)
     with (theme_dir / "meta.json").open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(meta, indent=2) + "\n")
     print(

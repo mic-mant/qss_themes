@@ -45,6 +45,7 @@ def test_theme_directory_is_complete(name: str) -> None:
 
     assert meta["name"] == name, "meta.name must match the directory"
     assert meta["slug"] == str(meta["slug"]).lower()
+    assert meta.get("license") == "MIT", "every theme ships under the repository licence"
     assert stylesheet.is_file(), f"missing stylesheet {stylesheet}"
     assert re.fullmatch(r"[0-9a-f]{64}", meta["sha256"])
     assert meta["bytes"] > 0
