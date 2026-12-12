@@ -2,6 +2,7 @@
   "name": "Fox",
   "slug": "fox",
   "stylesheet": "Fox.qss",
+  "license": "MIT",
   "assets": [
     "icons/svg/close.svg",
     "icons/svg/maximize.svg",
@@ -21,7 +22,7 @@
     "icon": "#f0d27d",
     "inner": "#0b1320"
   },
+  "standardized": 1,
   "sha256": "ecacda7baec04688d4839bf89aa39191ab17f5f67ef5b8bef06c9cff59041d3d",
-  "bytes": 20295,
-  "standardized": 1
+  "bytes": 20295
 }

@@ -2,11 +2,12 @@
   "name": "Sublime",
   "slug": "sublime",
   "stylesheet": "Sublime.qss",
+  "license": "MIT",
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
   "palette": null,
+  "standardized": 1,
   "sha256": "0c8f511ecfe7c8999e07bf884a9e71fa1233223bc38caf24b496dd1835b336cb",
-  "bytes": 16569,
-  "standardized": 1
+  "bytes": 16569
 }

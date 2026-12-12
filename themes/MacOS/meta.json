@@ -2,6 +2,7 @@
   "name": "MacOS",
   "slug": "macos",
   "stylesheet": "MacOS.qss",
+  "license": "MIT",
   "assets": [
     "icons/svg/checkbox-unchecked.svg",
     "icons/svg/checkbox-checked.svg",

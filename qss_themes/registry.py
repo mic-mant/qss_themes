@@ -94,6 +94,8 @@ class ThemeRegistry:
             "name": theme_name,
             "slug": theme_name.lower(),
             "stylesheet": qss_path.name,
+            # Bundled and created themes are MIT, like the repository itself.
+            "license": "MIT",
             "assets": [],
             "icon_count": 0,
             "duplicate_of": None,

@@ -2,6 +2,7 @@
   "name": "The_Space",
   "slug": "the_space",
   "stylesheet": "The_Space.qss",
+  "license": "MIT",
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,

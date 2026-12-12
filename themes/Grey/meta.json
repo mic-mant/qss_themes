@@ -2,6 +2,7 @@
   "name": "Grey",
   "slug": "grey",
   "stylesheet": "Grey.qss",
+  "license": "MIT",
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,

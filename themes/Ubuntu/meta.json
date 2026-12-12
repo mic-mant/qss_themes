@@ -2,6 +2,7 @@
   "name": "Ubuntu",
   "slug": "ubuntu",
   "stylesheet": "Ubuntu.qss",
+  "license": "MIT",
   "assets": [
     "icons/svg/checkbox-unchecked.svg",
     "icons/svg/checkbox-checked.svg",

@@ -79,10 +79,12 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# Documentation: only README.md and the licence are versioned Markdown files.
-# AGENTS.md and roadmap.md are local, gitignored working documents.
+# Documentation: only README.md, CONTRIBUTING.md, CHANGELOG.md and the licence are versioned
+# Markdown files. AGENTS.md and roadmap.md are local, gitignored working documents.
 *.md
 !README.md
+!CONTRIBUTING.md
+!CHANGELOG.md
 !LICENSE.md
 
 # IPython

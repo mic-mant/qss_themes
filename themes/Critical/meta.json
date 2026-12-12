@@ -2,6 +2,7 @@
   "name": "Critical",
   "slug": "critical",
   "stylesheet": "Critical.qss",
+  "license": "MIT",
   "assets": [
     "icons/svg/close.svg",
     "icons/svg/maximize.svg",
@@ -21,7 +22,7 @@
     "icon": "#00ffa3",
     "inner": "#091d15"
   },
+  "standardized": 1,
   "sha256": "132caef462d622105e77c9c613363110ffd7cd669612bc590fcf791452b02eef",
-  "bytes": 21074,
-  "standardized": 1
+  "bytes": 21074
 }

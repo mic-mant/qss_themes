@@ -2,6 +2,7 @@
   "name": "The_Viewport",
   "slug": "the_viewport",
   "stylesheet": "The_Viewport.qss",
+  "license": "MIT",
   "assets": [
     "icons/svg/close.svg",
     "icons/svg/maximize.svg",
@@ -21,7 +22,7 @@
     "icon": "#b7ef09",
     "inner": "#070a07"
   },
+  "standardized": 1,
   "sha256": "bf9cae273d7d83130f9ab9eac3e7ef4a237605f90cfbc98e7a6697d7fd363609",
-  "bytes": 20532,
-  "standardized": 1
+  "bytes": 20532
 }

@@ -2,11 +2,12 @@
   "name": "Corporate_Blue",
   "slug": "corporate_blue",
   "stylesheet": "Corporate_Blue.qss",
+  "license": "MIT",
   "assets": [],
   "icon_count": 0,
   "duplicate_of": null,
   "palette": null,
+  "standardized": 1,
   "sha256": "d0233586433adf59338e01b8358b13b4defe367f50c81e344ec38a5398a4e5e0",
-  "bytes": 16576,
-  "standardized": 1
+  "bytes": 16576
 }
