@@ -7,6 +7,10 @@ behaviour. Each section uses the headings from [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
+### Fixed
+
+- `Dark_Night`: added hover, focus and popup item hover/selected styles for `QComboBox` and list views so dropdown items remain legible on hover.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added
